@@ -9,6 +9,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
   cupertino_icons: ^1.0.8
 
   # Presse-papiers
@@ -18,7 +21,7 @@ dependencies:
   receive_sharing_intent: ^1.8.0
 
   # Widget écran d'accueil
-  home_widget: ^0.6.0
+  home_widget: ^0.9.1
 
   # WebSocket
   socket_io_client: ^2.0.3+1
@@ -35,7 +38,7 @@ dependencies:
   flutter_background_service: ^5.0.10
 
   # Notifications
-  flutter_local_notifications: ^17.2.3
+  flutter_local_notifications: ^19.5.0
 
   # Auth OAuth
   google_sign_in: ^6.2.1

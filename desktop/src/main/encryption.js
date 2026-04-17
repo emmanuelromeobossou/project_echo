@@ -31,4 +31,15 @@ function decrypt(payload) {
   return plaintext.toString('utf8')
 }
 
-module.exports = { encrypt, decrypt }
+function keyFingerprint() {
+  const key = getOrCreateKey()
+  return crypto.createHash('sha256').update(key).digest('hex').slice(0, 16).toUpperCase().match(/.{1,4}/g).join(' ')
+}
+
+function rotateKey() {
+  const fresh = crypto.randomBytes(32).toString('base64')
+  store.set('encryptionKey', fresh)
+  return Buffer.from(fresh, 'base64')
+}
+
+module.exports = { encrypt, decrypt, keyFingerprint, rotateKey }

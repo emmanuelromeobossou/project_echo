@@ -40,7 +40,9 @@ router.post('/register', async (req, res, next) => {
     const token = signJWT({ userId, deviceId })
     res.status(201).json({ token, userId, deviceId })
   } catch (err) {
-    if (err.code === '23505') return res.status(409).json({ error: 'email_taken' })
+    if (err.code === '23505') {
+      return res.status(409).json({ error: 'email_taken', message: req.t('errors.email_taken') })
+    }
     next(err)
   }
 })
@@ -60,11 +62,11 @@ router.post('/login', async (req, res, next) => {
   try {
     const { email, password, device } = loginSchema.parse(req.body)
     const result = await db.query('SELECT id, password_hash FROM users WHERE email = $1', [email])
-    if (!result.rows.length) return res.status(401).json({ error: 'invalid_credentials' })
+    if (!result.rows.length) return res.status(401).json({ error: 'invalid_credentials', message: req.t('errors.invalid_credentials') })
 
     const user = result.rows[0]
     const ok = await bcrypt.compare(password, user.password_hash || '')
-    if (!ok) return res.status(401).json({ error: 'invalid_credentials' })
+    if (!ok) return res.status(401).json({ error: 'invalid_credentials', message: req.t('errors.invalid_credentials') })
 
     const upsert = await db.query(
       `INSERT INTO devices (user_id, name, type, os, device_fingerprint, last_seen)

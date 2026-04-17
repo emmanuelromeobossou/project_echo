@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" fill="none" role="img" aria-label="Echo">
+  <title>Echo</title>
+  <defs>
+    <linearGradient id="echo-g-lockup" x1="15%" y1="20%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#1a2b4d"/>
+      <stop offset="55%" stop-color="#2a75bb"/>
+      <stop offset="100%" stop-color="#5cb4e6"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(32 16)">
+    <path d="M 40 184 A 88 88 0 0 1 216 184" stroke="url(#echo-g-lockup)" stroke-width="34" stroke-linecap="round"/>
+    <path d="M 80 184 A 48 48 0 0 1 176 184" stroke="url(#echo-g-lockup)" stroke-width="22" stroke-linecap="round"/>
+    <path d="M 114 184 A 14 14 0 0 1 142 184" stroke="url(#echo-g-lockup)" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <text x="160" y="332" text-anchor="middle"
+        font-family="Nunito, 'Montserrat', 'Helvetica Neue', Arial, sans-serif"
+        font-weight="800" font-size="72" letter-spacing="-2"
+        fill="#1a2b4d">echo</text>
+</svg>

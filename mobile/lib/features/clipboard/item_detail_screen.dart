@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/storage_service.dart';
+import '../../l10n/app_localizations.dart';
 
 class ItemDetailScreen extends ConsumerWidget {
   const ItemDetailScreen({super.key, required this.id});
@@ -11,6 +12,7 @@ class ItemDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final storage = ref.watch(storageServiceProvider);
+    final l10n = context.l10n;
     final item = storage.getHistory().firstWhere(
           (e) => e.id == id,
           orElse: () => throw StateError('Item not found'),
@@ -25,7 +27,7 @@ class ItemDetailScreen extends ConsumerWidget {
             onPressed: () {
               Clipboard.setData(ClipboardData(text: item.content));
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Copié dans le presse-papiers')),
+                SnackBar(content: Text(l10n.t('history.copied'))),
               );
             },
           ),

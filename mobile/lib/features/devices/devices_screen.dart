@@ -1,31 +1,34 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
+
 class DevicesScreen extends StatelessWidget {
   const DevicesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: const Text('Appareils')),
+      appBar: AppBar(title: Text(l10n.t('devices.title'))),
       body: ListView(
-        children: const [
+        children: [
           ListTile(
-            leading: Icon(Icons.laptop_mac),
-            title: Text('MacBook Pro'),
-            subtitle: Text('Actif — il y a 2 min'),
-            trailing: Icon(Icons.circle, color: Colors.green, size: 12),
+            leading: const Icon(Icons.laptop_mac),
+            title: const Text('MacBook Pro'),
+            subtitle: Text(l10n.t('devices.active', {'n': 2})),
+            trailing: const Icon(Icons.circle, color: Colors.green, size: 12),
           ),
           ListTile(
-            leading: Icon(Icons.phone_iphone),
-            title: Text('iPhone 14 Pro'),
-            subtitle: Text('Connecté'),
-            trailing: Icon(Icons.circle, color: Colors.green, size: 12),
+            leading: const Icon(Icons.phone_iphone),
+            title: const Text('iPhone 14 Pro'),
+            subtitle: Text(l10n.t('devices.connected')),
+            trailing: const Icon(Icons.circle, color: Colors.green, size: 12),
           ),
           ListTile(
-            leading: Icon(Icons.desktop_windows),
-            title: Text('Windows Desktop'),
-            subtitle: Text('Hors ligne'),
-            trailing: Icon(Icons.circle, color: Colors.grey, size: 12),
+            leading: const Icon(Icons.desktop_windows),
+            title: const Text('Windows Desktop'),
+            subtitle: Text(l10n.t('devices.offline')),
+            trailing: const Icon(Icons.circle, color: Colors.grey, size: 12),
           ),
         ],
       ),

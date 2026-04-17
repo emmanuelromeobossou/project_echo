@@ -1,0 +1,6 @@
+"widget.displayName" = "Echo";
+"widget.description" = "Last copied item";
+"widget.emptyContent" = "Nothing copied yet";
+"widget.emptyTime" = "just now";
+"widget.placeholderContent" = "Recently copied example";
+"widget.sync" = "Sync →";

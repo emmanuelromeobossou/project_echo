@@ -1,0 +1,191 @@
+{
+  "nav": {
+    "features": "Features",
+    "pricing": "Pricing",
+    "download": "Download",
+    "docs": "Docs",
+    "signIn": "Sign In",
+    "getStarted": "Get Started"
+  },
+  "footer": {
+    "tagline": "The seamless conduit for your digital workflow.",
+    "copyright": "© {year} Echo.",
+    "status": "All systems operational",
+    "security": "Security",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "home": {
+    "badge": "Echo v1.0 is available",
+    "headline1": "Copy once.",
+    "headline2": "Paste everywhere.",
+    "lead": "The seamless conduit for your digital workflow. Sync your clipboard instantly across every device — no setup required.",
+    "ctaDownload": "Download",
+    "ctaDocs": "Read the docs",
+    "platforms": {
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "mobile": "iOS & Android"
+    },
+    "terminal": {
+      "snippetCopied": "Snippet copied",
+      "syncedTo": "Synced to 2 devices"
+    }
+  },
+  "features": {
+    "title1": "Invisible utility.",
+    "title2": "Infinite capacity.",
+    "subtitle": "Designed to disappear into your workflow until the moment you need it.",
+    "lowLatency": {
+      "title": "Zero-latency sync",
+      "body": "Our custom protocol has your clipboard history ready on every device before you even switch screens."
+    },
+    "e2e": {
+      "title": "End-to-end encrypted",
+      "body": "Snippets are encrypted locally before they leave your device. We never see your data."
+    },
+    "history": {
+      "title": "Infinite history",
+      "body": "Browse months of history instantly thanks to our optimized local store."
+    },
+    "devFirst": {
+      "title": "Developer First",
+      "body": "Built for terminal lovers. CLI, JSON formatting on the fly, rich text stripped automatically."
+    }
+  },
+  "pricing": {
+    "headline1": "Start free,",
+    "headline2": "upgrade anytime.",
+    "lead": "Simple, transparent pricing for individuals and teams. Scale your clipboard workflow across every device seamlessly.",
+    "billing": {
+      "monthly": "Monthly",
+      "yearly": "Annually",
+      "yearlyBadge": "Save 20%"
+    },
+    "popular": "POPULAR",
+    "perMonth": "/mo",
+    "perYear": "/yr",
+    "perUserMonth": "/user/mo",
+    "perUserYear": "/user/yr",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "desc": "Essential features to get started with seamless syncing.",
+        "cta": "Get Started",
+        "features": [
+          "Up to 2 connected devices",
+          "Text and link syncing",
+          "24-hour clipboard history",
+          "Max 50 items saved"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "desc": "For power users who need complete device freedom.",
+        "cta": "Upgrade to Pro",
+        "features": [
+          "Unlimited devices",
+          "Text, links, images, and files",
+          "Unlimited history search",
+          "Unlimited items saved"
+        ]
+      },
+      "team": {
+        "name": "Team",
+        "desc": "Shared workspaces and admin controls for teams.",
+        "cta": "Contact Sales",
+        "features": [
+          "Everything in Pro",
+          "Shared Team Snippets",
+          "SSO & SCIM provisioning",
+          "Centralized billing"
+        ]
+      }
+    },
+    "compareTitle": "Compare Features",
+    "compareHeaders": {
+      "feature": "Feature",
+      "free": "Free",
+      "pro": "Pro",
+      "team": "Team"
+    },
+    "compareRows": [
+      { "feature": "Connected devices", "free": "2", "pro": "Unlimited", "team": "Unlimited" },
+      { "feature": "Clipboard history", "free": "24 hours", "pro": "Unlimited", "team": "Unlimited" },
+      { "feature": "Saved items limit", "free": "50", "pro": "Unlimited", "team": "Unlimited" },
+      { "feature": "Media types", "free": "Text, links", "pro": "Text, links, images, files", "team": "All media types" },
+      { "feature": "End-to-end encryption", "free": "✓", "pro": "✓", "team": "✓" },
+      { "feature": "Admin dashboard", "free": "—", "pro": "—", "team": "✓" }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faqs": [
+      {
+        "q": "How secure is my copied data?",
+        "a": "All your clips are encrypted end-to-end. Your data is encrypted on-device before leaving and only decrypted on another authorized device. Nobody else — not even us — can read it."
+      },
+      {
+        "q": "Can I switch plans later?",
+        "a": "Yes, you can upgrade or downgrade at any time. Prorated charges or credits are applied automatically."
+      },
+      {
+        "q": "What happens to my history if I downgrade?",
+        "a": "If you switch to Free, history older than 24 hours is hidden but securely stored for 30 days. After 30 days it is permanently deleted."
+      }
+    ]
+  },
+  "download": {
+    "detected": "We detected {platform}",
+    "title": "Install Echo",
+    "lead": "The universal clipboard, end-to-end encrypted. Copy once. Paste everywhere. Download the latest stable release.",
+    "cta": {
+      "macos": "Download for macOS",
+      "windows": "Download for Windows",
+      "linux": "Download for Linux",
+      "ios": "Open App Store",
+      "android": "Open Google Play",
+      "generic": "Download"
+    },
+    "otherPlatforms": "Other platforms",
+    "otherLead": "Extend Echo to every device in your ecosystem.",
+    "windowsDesc": "Windows 10 and 11 (64-bit) · NSIS / portable",
+    "linuxDesc": "Debian, Ubuntu, Fedora · AppImage, deb",
+    "iosDesc": "iOS 15+",
+    "androidDesc": "Android 10+",
+    "downloadAction": "Download",
+    "requirementsTitle": "Requirements",
+    "requirementsLead": "Minimum specs for the smoothest experience.",
+    "req": {
+      "os": "OS",
+      "memory": "Memory",
+      "storage": "Storage",
+      "network": "Network",
+      "osValue": "macOS 12+ / Windows 10+ / Ubuntu 20.04+",
+      "memoryValue": "4 GB minimum, 8 GB recommended",
+      "storageValue": "250 MB available space",
+      "networkValue": "Broadband connection for initial sync"
+    },
+    "historyTitle": "Release history",
+    "fullChangelog": "Full changelog",
+    "release": {
+      "v010Title": "First public release",
+      "v010Date": "April 17, 2026",
+      "v010Sync": "<strong>Real-time sync:</strong> end-to-end propagation over WebSocket with AES-256-GCM encryption.",
+      "v010Devices": "<strong>5 platforms:</strong> macOS, Windows, Linux, iOS and Android shipping simultaneously.",
+      "v010E2E": "<strong>E2E encryption:</strong> your key never leaves your devices."
+    },
+    "platforms": {
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "ios": "iOS",
+      "android": "Android",
+      "device": "your device"
+    }
+  },
+  "lang": {
+    "label": "Language",
+    "fr": "Français",
+    "en": "English"
+  }
+}

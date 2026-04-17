@@ -1,53 +1,477 @@
+const body = document.body
 const historyEl = document.getElementById('history')
+const favoritesEl = document.getElementById('favorites-list')
+const devicesEl = document.getElementById('devices-grid')
 const searchEl = document.getElementById('search')
-const refreshEl = document.getElementById('refresh')
+const countLabel = document.getElementById('count-label')
+const kbdModifier = document.getElementById('kbd-modifier')
 
 let items = []
+let activeFilter = 'all'
+let selectedId = null
+let currentRoute = 'history'
 
-function render(filter = '') {
-  const needle = filter.trim().toLowerCase()
-  const filtered = needle
-    ? items.filter((i) => (i.preview || i.content || '').toLowerCase().includes(needle))
-    : items
+const t = (k, p) => window.echoI18n?.t(k, p) ?? k
+
+const platform = window.echo?.platform || 'darwin'
+body.classList.add(`platform-${platform}`)
+if (platform !== 'darwin') kbdModifier.textContent = 'Ctrl'
+
+document.querySelectorAll('[data-win-action]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    window.echo?.window?.(btn.dataset.winAction)
+  })
+})
+
+function setView(view) {
+  body.classList.remove('view-onboarding', 'view-app')
+  body.classList.add(`view-${view}`)
+}
+
+async function boot() {
+  await window.echoI18n?.ready
+  syncLangSwitcher()
+  await hydrateTheme()
+  const hasToken = await window.echo.hasToken()
+  setView(hasToken ? 'app' : 'onboarding')
+  if (hasToken) {
+    await refresh()
+    await hydrateSettings()
+  }
+}
+
+document.getElementById('btn-google').addEventListener('click', async () => {
+  await window.echo.saveToken('dev-token')
+  setView('app')
+  await refresh()
+  await hydrateSettings()
+})
+
+document.getElementById('btn-skip').addEventListener('click', async () => {
+  await window.echo.saveToken('anonymous')
+  setView('app')
+  await refresh()
+  await hydrateSettings()
+})
+
+document.querySelectorAll('.nav-item').forEach((item) => {
+  item.addEventListener('click', (e) => {
+    e.preventDefault()
+    goRoute(item.dataset.route)
+  })
+})
+
+// Shortcut buttons that jump to a route
+document.querySelectorAll('[data-goto-route]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault()
+    goRoute(el.dataset.gotoRoute)
+  })
+})
+
+function typeIcon(type) {
+  switch (type) {
+    case 'text': return '≡'
+    case 'url':
+    case 'link': return '↗'
+    case 'image': return '▥'
+    case 'file': return '▢'
+    default: return '·'
+  }
+}
+
+function itemHtml(item, { withRemove = true } = {}) {
+  const isImage = item.type === 'image' && item.thumbnail
+  const name = escapeHtml(item.name || item.preview?.slice(0, 40) || t('history.encrypted'))
+  const content = escapeHtml(item.preview || t('history.encrypted'))
+  const time = relativeTime(item.timestamp)
+  const selected = item.id === selectedId ? ' selected' : ''
+  const bodyHtml = isImage
+    ? `<div class="item-thumb"><img src="${item.thumbnail}" alt="${name}" /></div>`
+    : `<div class="item-content">${content}</div>`
+  return `
+  <div class="item${selected}" data-id="${item.id}">
+    <div class="item-ico">${typeIcon(item.type)}</div>
+    <div class="item-body">
+      <div class="item-meta">
+        <span class="name">${name}</span>
+        <span>${time}</span>
+      </div>
+      ${bodyHtml}
+    </div>
+    <div class="item-actions">
+      <button class="icon-btn fav${item.favorite ? ' active' : ''}" data-act="fav" data-id="${item.id}" title="${t('history.toggleFavorite')}">${item.favorite ? '★' : '☆'}</button>
+      ${withRemove ? `<button class="icon-btn" data-act="remove" data-id="${item.id}" title="${t('history.removeItem')}">✕</button>` : ''}
+    </div>
+  </div>`
+}
+
+function render() {
+  const needle = (searchEl.value || '').trim().toLowerCase()
+  const filterType = activeFilter === 'link' ? 'url' : activeFilter
+  let filtered = activeFilter === 'all' ? items : items.filter((i) => i.type === filterType)
+  if (needle) {
+    filtered = filtered.filter((i) => (i.preview || i.content || '').toLowerCase().includes(needle))
+  }
+
+  const countKey = filtered.length > 1 ? 'history.countMany' : 'history.countOne'
+  countLabel.textContent = t(countKey, { count: filtered.length })
 
   if (!filtered.length) {
-    historyEl.innerHTML = '<p class="empty">Aucun élément synchronisé pour le moment.</p>'
+    historyEl.innerHTML = `<p class="empty">${escapeHtml(t('history.empty'))}</p>`
     return
   }
 
-  historyEl.innerHTML = filtered
-    .map(
-      (item) => `
-      <article class="item" data-id="${item.id}">
-        <div class="item-meta">
-          <span>${item.type}</span>
-          <span>${new Date(item.timestamp).toLocaleTimeString()}</span>
-        </div>
-        <div class="item-content">${escapeHtml(item.preview || '(chiffré)')}</div>
-      </article>`
-    )
-    .join('')
+  historyEl.innerHTML = filtered.map((it) => itemHtml(it)).join('')
+}
+
+function renderFavorites() {
+  const favs = items.filter((it) => it.favorite)
+  if (!favs.length) {
+    favoritesEl.innerHTML = `<p class="empty">${escapeHtml(t('favorites.empty'))}</p>`
+    return
+  }
+  favoritesEl.innerHTML = favs.map((it) => itemHtml(it, { withRemove: false })).join('')
+}
+
+async function renderDevices() {
+  const list = await window.echo.listDevices()
+  if (!list.length) {
+    devicesEl.innerHTML = `<p class="empty">${escapeHtml(t('devices.empty'))}</p>`
+    return
+  }
+  devicesEl.innerHTML = list.map((d) => {
+    const ico = d.platform === 'darwin' ? 'laptop_mac'
+      : d.platform === 'win32' ? 'desktop_windows'
+      : d.platform === 'linux' ? 'computer'
+      : d.type?.startsWith('mobile') ? 'smartphone' : 'devices'
+    const statusClass = d.online ? 'online' : 'offline'
+    const statusLabel = d.online ? t('devices.online') : t('devices.offline')
+    const tag = d.current ? `<span class="chip-this">${escapeHtml(t('devices.thisDevice'))}</span>` : ''
+    return `
+      <div class="device-card">
+        <div class="device-ico"><span class="material-icon">${ico}</span></div>
+        <h3>${escapeHtml(d.name || '—')} ${tag}</h3>
+        <div class="device-status ${statusClass}"><span></span><span>${escapeHtml(statusLabel)}</span></div>
+        <div class="device-meta">${escapeHtml(relativeTime(d.lastSeen) || '—')}</div>
+      </div>`
+  }).join('')
+}
+
+async function renderSecurity() {
+  const info = await window.echo.securityInfo()
+  setText('sec-algo', info.algorithm)
+  setText('sec-fingerprint', info.keyFingerprint)
+  setText('sec-storage', info.keyStorage)
+}
+
+async function hydrateSettings() {
+  // About
+  const info = await window.echo.appInfo()
+  setText('about-version', `${info.name} ${info.version}`)
+  setText('about-platform', `${info.os} · ${info.arch}`)
+  setText('about-engine', `Electron ${info.electron} · Node ${info.node}`)
+
+  // Autostart
+  const autoStart = await window.echo.getAutostart()
+  const auto = document.getElementById('opt-autostart')
+  if (auto) auto.checked = !!autoStart
+
+  // Sync toggles
+  const settings = await window.echo.getSettings()
+  const autoSync = document.getElementById('opt-autosync')
+  const autoCopy = document.getElementById('opt-autocopy')
+  if (autoSync) autoSync.checked = settings.autoSync !== false
+  if (autoCopy) autoCopy.checked = settings.autoCopy !== false
+
+  // Account
+  const hasToken = await window.echo.hasToken()
+  const signOut = document.getElementById('btn-signout')
+  const status = document.getElementById('acct-status')
+  const statusDesc = document.getElementById('acct-status-desc')
+  if (hasToken) {
+    status.textContent = t('settings.account.statusSignedIn')
+    statusDesc.textContent = t('settings.account.statusSignedInDesc')
+    signOut.hidden = false
+  } else {
+    status.textContent = t('settings.account.statusAnonymous')
+    statusDesc.textContent = t('settings.account.statusAnonymousDesc')
+    signOut.hidden = true
+  }
+}
+
+function setText(id, value) {
+  const el = document.getElementById(id)
+  if (el) el.textContent = value
 }
 
 function escapeHtml(str) {
-  return String(str)
+  return String(str ?? '')
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
 }
 
-async function refresh() {
-  items = await window.echo.getHistory()
-  render(searchEl.value)
+function relativeTime(ts) {
+  if (!ts) return ''
+  const delta = Math.floor((Date.now() - new Date(ts).getTime()) / 1000)
+  if (delta < 60) return t('history.justNow')
+  if (delta < 3600) return t('history.minutesAgo', { n: Math.floor(delta / 60) })
+  if (delta < 86400) return t('history.hoursAgo', { n: Math.floor(delta / 3600) })
+  return new Date(ts).toLocaleDateString(window.echoI18n?.getLocale() || 'en')
 }
 
-searchEl.addEventListener('input', () => render(searchEl.value))
-refreshEl.addEventListener('click', refresh)
+async function refresh() {
+  items = (await window.echo.getHistory()) || []
+  render()
+  if (currentRoute === 'favorites') renderFavorites()
+}
+
+searchEl.addEventListener('input', render)
+
+document.querySelectorAll('.filter').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach((b) => b.classList.toggle('active', b === btn))
+    activeFilter = btn.dataset.filter
+    render()
+  })
+})
+
+function attachItemClicks(root) {
+  root.addEventListener('click', async (e) => {
+    const actBtn = e.target.closest('[data-act]')
+    if (actBtn) {
+      e.stopPropagation()
+      const id = actBtn.dataset.id
+      if (actBtn.dataset.act === 'fav') {
+        await window.echo.toggleFavorite(id)
+        await refresh()
+        if (currentRoute === 'favorites') renderFavorites()
+      } else if (actBtn.dataset.act === 'remove') {
+        await window.echo.removeItem(id)
+        await refresh()
+      }
+      return
+    }
+    const target = e.target.closest('.item')
+    if (!target) return
+    selectedId = target.dataset.id
+    render()
+    if (currentRoute === 'favorites') renderFavorites()
+    openPreview(target.dataset.id)
+  })
+}
+attachItemClicks(historyEl)
+attachItemClicks(favoritesEl)
 
 window.echo.onNewItem((item) => {
   items.unshift(item)
   if (items.length > 200) items.pop()
-  render(searchEl.value)
+  render()
+  if (currentRoute === 'favorites') renderFavorites()
 })
 
-refresh()
+window.echo.onHistoryCleared?.(() => {
+  items = []
+  render()
+  renderFavorites()
+})
+
+function goRoute(route) {
+  currentRoute = route
+  document.querySelectorAll('.nav-item').forEach((n) => n.classList.toggle('active', n.dataset.route === route))
+  document.querySelectorAll('.route').forEach((r) => r.classList.toggle('route-visible', r.id === `route-${route}`))
+  if (route === 'favorites') renderFavorites()
+  if (route === 'devices') renderDevices()
+  if (route === 'security') renderSecurity()
+  if (route === 'settings') hydrateSettings()
+}
+
+window.echo.onRoute?.((route) => {
+  if (!body.classList.contains('view-app')) setView('app')
+  goRoute(route)
+})
+
+// --- Settings: tab switching ---
+document.querySelectorAll('.settings-tab[data-tab]').forEach((tab) => {
+  tab.addEventListener('click', (e) => {
+    e.preventDefault()
+    const key = tab.dataset.tab
+    document.querySelectorAll('.settings-tab').forEach((t) => t.classList.toggle('active', t === tab))
+    document.querySelectorAll('.settings-section').forEach((s) => {
+      s.hidden = s.dataset.section !== key
+    })
+  })
+})
+
+// --- Theme ---
+async function hydrateTheme() {
+  const theme = await window.echo.getTheme?.()
+  applyThemeClass(theme)
+  document.querySelectorAll('#theme-switch [data-theme]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.theme === theme)
+  })
+}
+function applyThemeClass(theme) {
+  body.classList.remove('theme-light', 'theme-dark', 'theme-system')
+  body.classList.add(`theme-${theme || 'system'}`)
+}
+document.querySelectorAll('#theme-switch [data-theme]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const next = btn.dataset.theme
+    await window.echo.setTheme(next)
+    applyThemeClass(next)
+    document.querySelectorAll('#theme-switch [data-theme]').forEach((b) => {
+      b.classList.toggle('active', b === btn)
+    })
+  })
+})
+
+// --- Autostart ---
+document.getElementById('opt-autostart')?.addEventListener('change', async (e) => {
+  const wanted = e.target.checked
+  const res = await window.echo.setAutostart(wanted)
+  if (res && res.ok === false) {
+    e.target.checked = !!res.value
+    const msg = res.reason === 'dev-unsigned'
+      ? t('settings.general.autostartDevOnly')
+      : t('settings.general.autostartFailed')
+    alert(msg)
+  }
+})
+
+// --- Sync toggles ---
+document.getElementById('opt-autosync')?.addEventListener('change', async (e) => {
+  await window.echo.updateSettings({ autoSync: e.target.checked })
+})
+document.getElementById('opt-autocopy')?.addEventListener('change', async (e) => {
+  await window.echo.updateSettings({ autoCopy: e.target.checked })
+})
+
+// --- Clear history ---
+document.getElementById('btn-clear-history')?.addEventListener('click', async () => {
+  if (!confirm(t('settings.sync.clearHistoryConfirm'))) return
+  await window.echo.clearHistory()
+  items = []
+  render()
+  renderFavorites()
+})
+
+// --- Rotate key ---
+document.getElementById('btn-rotate-key')?.addEventListener('click', async () => {
+  if (!confirm(t('security.rotateConfirm'))) return
+  await window.echo.rotateKey()
+  await refresh()
+  await renderSecurity()
+})
+
+// --- Sign out ---
+document.getElementById('btn-signout')?.addEventListener('click', async () => {
+  await window.echo.clearToken()
+  await window.echo.clearHistory()
+  setView('onboarding')
+})
+
+// --- Language switcher ---
+function syncLangSwitcher() {
+  const current = window.echoI18n?.getLocale()
+  document.querySelectorAll('#lang-switch [data-locale]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.locale === current)
+  })
+}
+
+document.querySelectorAll('#lang-switch [data-locale]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    await window.echoI18n?.setLocale(btn.dataset.locale)
+  })
+})
+
+document.addEventListener('echo:locale-changed', () => {
+  syncLangSwitcher()
+  render()
+  if (currentRoute === 'favorites') renderFavorites()
+  if (currentRoute === 'devices') renderDevices()
+  if (currentRoute === 'security') renderSecurity()
+  if (currentRoute === 'settings') hydrateSettings()
+})
+
+// --- Preview modal ---
+const previewModal = document.getElementById('preview-modal')
+const previewBody = document.getElementById('preview-body')
+const previewIcon = document.getElementById('preview-icon')
+const previewName = document.getElementById('preview-name')
+const previewMeta = document.getElementById('preview-meta')
+const previewCopy = document.getElementById('preview-copy')
+const previewFav = document.getElementById('preview-fav')
+const previewRemove = document.getElementById('preview-remove')
+let previewItemId = null
+
+function closePreview() {
+  previewModal.hidden = true
+  previewItemId = null
+  previewBody.innerHTML = ''
+}
+
+async function openPreview(id) {
+  const item = items.find((i) => i.id === id)
+  if (!item) return
+  previewItemId = id
+  const data = await window.echo.getItemPlain(id)
+  const iconMap = { text: 'notes', url: 'link', link: 'link', image: 'image', file: 'folder' }
+  previewIcon.textContent = iconMap[item.type] || 'description'
+  previewName.textContent = item.name || t(`history.filters.${item.type === 'url' ? 'link' : item.type}`) || item.type
+  previewMeta.textContent = `${relativeTime(item.timestamp)} · ${item.device || ''}`.trim().replace(/·\s*$/, '')
+  previewFav.textContent = item.favorite ? t('preview.unfavorite') : t('preview.favorite')
+
+  if (!data || data.plain == null) {
+    previewBody.innerHTML = `<p class="empty">${escapeHtml(t('history.encrypted'))}</p>`
+  } else if (item.type === 'image') {
+    const meta = item.metadata || {}
+    const size = meta.width && meta.height ? ` · ${meta.width}×${meta.height}` : ''
+    previewMeta.textContent = `${previewMeta.textContent}${size}`
+    previewBody.innerHTML = `<img src="${data.plain}" alt="${escapeHtml(previewName.textContent)}" />`
+  } else if (item.type === 'url' || item.type === 'link') {
+    const safe = escapeHtml(data.plain)
+    previewBody.innerHTML = `<pre>${safe}</pre><a class="link-open" href="#" id="preview-open-url">${escapeHtml(t('preview.openLink'))}</a>`
+    document.getElementById('preview-open-url').addEventListener('click', (e) => {
+      e.preventDefault()
+      window.echo.openExternal(data.plain)
+    })
+  } else {
+    previewBody.innerHTML = `<pre>${escapeHtml(data.plain)}</pre>`
+  }
+
+  previewModal.hidden = false
+}
+
+document.querySelectorAll('[data-modal-close]').forEach((el) => {
+  el.addEventListener('click', closePreview)
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !previewModal.hidden) closePreview()
+})
+
+previewCopy.addEventListener('click', async () => {
+  if (!previewItemId) return
+  const ok = await window.echo.copyItem(previewItemId)
+  previewCopy.textContent = ok ? t('preview.copied') : t('preview.copyFailed')
+  setTimeout(() => { previewCopy.textContent = t('preview.copy') }, 1400)
+})
+
+previewFav.addEventListener('click', async () => {
+  if (!previewItemId) return
+  await window.echo.toggleFavorite(previewItemId)
+  await refresh()
+  const item = items.find((i) => i.id === previewItemId)
+  previewFav.textContent = item?.favorite ? t('preview.unfavorite') : t('preview.favorite')
+  if (currentRoute === 'favorites') renderFavorites()
+})
+
+previewRemove.addEventListener('click', async () => {
+  if (!previewItemId) return
+  await window.echo.removeItem(previewItemId)
+  await refresh()
+  closePreview()
+})
+
+boot()

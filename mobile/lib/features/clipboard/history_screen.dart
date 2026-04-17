@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/storage_service.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/clipboard_item.dart';
 
 class HistoryScreen extends ConsumerWidget {
@@ -12,10 +13,11 @@ class HistoryScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final storage = ref.watch(storageServiceProvider);
     final items = storage.getHistory();
+    final l10n = context.l10n;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Echo'),
+        title: Text(l10n.t('history.title')),
         actions: [
           IconButton(
             icon: const Icon(Icons.devices_other),
@@ -83,6 +85,7 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -92,12 +95,12 @@ class _EmptyState extends StatelessWidget {
             Icon(Icons.content_copy, size: 64, color: Theme.of(context).colorScheme.primary),
             const SizedBox(height: 16),
             Text(
-              'Aucun élément synchronisé',
+              l10n.t('history.emptyTitle'),
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Copiez quelque chose sur un autre appareil et retrouvez-le ici.',
+            Text(
+              l10n.t('history.emptyBody'),
               textAlign: TextAlign.center,
             ),
           ],

@@ -1,6 +1,7 @@
 const { clipboard, nativeImage } = require('electron')
 const crypto = require('node:crypto')
 const { encrypt, decrypt } = require('./encryption')
+const store = require('./store')
 
 let lastText = ''
 let lastImageHash = ''
@@ -57,6 +58,8 @@ function stopClipboardWatcher() {
 }
 
 function onClipboardReceived(item) {
+  const { autoCopy = true } = store.get('settings', {})
+  if (!autoCopy) return
   try {
     const plaintext = decrypt(item.content)
     if (item.type === 'text' || item.type === 'url') {

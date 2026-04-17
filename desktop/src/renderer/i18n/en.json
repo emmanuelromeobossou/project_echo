@@ -1,0 +1,169 @@
+{
+  "app": {
+    "title": "Echo",
+    "connected": "Connected",
+    "disconnected": "Offline"
+  },
+  "titlebar": {
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "close": "Close"
+  },
+  "onboarding": {
+    "welcome": "Welcome to Echo",
+    "subtitle": "Sync your clipboard everywhere, end-to-end.",
+    "google": "Sign in with Google",
+    "skip": "Continue without an account",
+    "hint": "AES-256-GCM encryption enabled by default. Your key never leaves your devices."
+  },
+  "preview": {
+    "copy": "Copy",
+    "copied": "Copied ✓",
+    "copyFailed": "Failed",
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "remove": "Delete",
+    "openLink": "Open link"
+  },
+  "sidenav": {
+    "history": "History",
+    "devices": "Devices",
+    "favorites": "Favorites",
+    "security": "Security",
+    "settings": "Settings",
+    "upgrade": "Upgrade to Pro",
+    "plan": "Free plan"
+  },
+  "history": {
+    "searchPlaceholder": "Search in history...",
+    "filters": {
+      "all": "All",
+      "text": "Text",
+      "link": "Links",
+      "image": "Images",
+      "file": "Files"
+    },
+    "empty": "No synced items yet.",
+    "encrypted": "(encrypted)",
+    "countOne": "{count} item",
+    "countMany": "{count} items",
+    "justNow": "just now",
+    "minutesAgo": "{n} min ago",
+    "hoursAgo": "{n} h ago",
+    "plan": "Free",
+    "toggleFavorite": "Toggle favorite",
+    "removeItem": "Remove"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "subtitle": "Items you've pinned for quick access.",
+    "empty": "No favorites. Click ☆ on a history item to add one."
+  },
+  "devices": {
+    "title": "Devices",
+    "subtitle": "Devices currently synced with your Echo account.",
+    "empty": "No devices.",
+    "thisDevice": "This device",
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "security": {
+    "title": "Security",
+    "subtitle": "End-to-end encryption. Your key never leaves this device.",
+    "algorithmTitle": "Algorithm",
+    "enabled": "Active",
+    "fingerprintTitle": "Key fingerprint",
+    "fingerprintDesc": "Compare it on each device to verify the key is identical.",
+    "storageTitle": "Key storage",
+    "rotateTitle": "Generate a new key",
+    "rotateDesc": "Regenerate the local key. All existing encrypted history will be erased.",
+    "rotateAction": "Regenerate",
+    "rotateConfirm": "Rotating the key will erase all local history. Continue?"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage Echo preferences, your devices and global configuration.",
+    "tabs": {
+      "general": "General",
+      "sync": "Sync",
+      "privacy": "Privacy",
+      "account": "Account",
+      "about": "About"
+    },
+    "general": {
+      "title": "General",
+      "subtitle": "Basic behavior and startup preferences.",
+      "autostartTitle": "Launch at startup",
+      "autostartDesc": "Start Echo automatically when you sign in.",
+      "autostartDevOnly": "Launch at startup is only available in the installed (signed) app.",
+      "autostartFailed": "Could not change the launch-at-startup setting.",
+      "shortcutTitle": "Global shortcut",
+      "shortcutDesc": "Open the history panel from anywhere.",
+      "themeTitle": "Theme",
+      "themeDesc": "Pick your interface preference.",
+      "themeLight": "Light",
+      "themeDark": "Dark",
+      "themeSystem": "System",
+      "languageTitle": "Language",
+      "languageDesc": "Pick the Echo interface language."
+    },
+    "sync": {
+      "title": "Sync",
+      "subtitle": "Control how Echo watches and broadcasts clipboard items.",
+      "autoSyncTitle": "Automatic sync",
+      "autoSyncDesc": "Broadcast every copy to your other devices.",
+      "autoCopyTitle": "Auto-paste",
+      "autoCopyDesc": "Put received items straight into the system clipboard.",
+      "clearHistoryTitle": "Clear history",
+      "clearHistoryDesc": "Wipe every local item (irreversible).",
+      "clearHistoryAction": "Clear",
+      "clearHistoryConfirm": "Delete all local history? This cannot be undone."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "subtitle": "All data is encrypted locally before being sent.",
+      "e2eTitle": "End-to-end encryption",
+      "e2eDesc": "AES-256-GCM. The key never leaves your devices.",
+      "telemetryTitle": "Telemetry",
+      "telemetryDesc": "Echo does not send any usage data to third parties.",
+      "disabled": "Disabled",
+      "openSecurity": "Manage encryption key",
+      "openSecurityDesc": "Verify the fingerprint or rotate the local key.",
+      "openSecurityAction": "Open Security"
+    },
+    "account": {
+      "title": "Account",
+      "subtitle": "Manage the Echo session tied to this device.",
+      "statusAnonymous": "Local mode",
+      "statusAnonymousDesc": "No account linked. History stays on this device.",
+      "statusSignedIn": "Signed in",
+      "statusSignedInDesc": "Your Echo account is active on this device.",
+      "signOut": "Sign out"
+    },
+    "about": {
+      "title": "About",
+      "subtitle": "Information about this Echo build.",
+      "versionTitle": "Version",
+      "platformTitle": "Platform",
+      "engineTitle": "Engine",
+      "licenseTitle": "License",
+      "licenseDesc": "© Echo — all rights reserved."
+    }
+  },
+  "tray": {
+    "statusSynced": "Synced (online)",
+    "statusPaused": "Sync paused",
+    "statusHeader": "Echo — {status}",
+    "openHistory": "Open history",
+    "pause": "Pause sync",
+    "resume": "Resume sync",
+    "settings": "Settings",
+    "quit": "Quit Echo",
+    "tooltipSynced": "Echo — Synced",
+    "tooltipPaused": "Echo — Paused"
+  },
+  "lang": {
+    "fr": "French",
+    "en": "English"
+  }
+}

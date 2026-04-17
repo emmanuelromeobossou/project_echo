@@ -14,9 +14,9 @@ struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> EchoEntry {
         EchoEntry(
             date: Date(),
-            lastItem: "Exemple copié récemment",
+            lastItem: NSLocalizedString("widget.placeholderContent", comment: ""),
             lastType: "text",
-            lastTime: "à l'instant"
+            lastTime: NSLocalizedString("widget.emptyTime", comment: "")
         )
     }
 
@@ -34,7 +34,8 @@ struct Provider: TimelineProvider {
         let defaults = UserDefaults(suiteName: appGroupId)
         return EchoEntry(
             date: Date(),
-            lastItem: defaults?.string(forKey: "last_clip_content") ?? "Rien copié",
+            lastItem: defaults?.string(forKey: "last_clip_content")
+                ?? NSLocalizedString("widget.emptyContent", comment: ""),
             lastType: defaults?.string(forKey: "last_clip_type") ?? "text",
             lastTime: defaults?.string(forKey: "last_clip_time") ?? ""
         )
@@ -46,10 +47,14 @@ struct EchoWidgetView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack {
+            HStack(spacing: 6) {
+                Image("EchoLogo")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 18, height: 18)
                 Image(systemName: iconForType(entry.lastType))
                     .foregroundColor(.blue)
-                Text("Echo")
+                Text(NSLocalizedString("widget.displayName", comment: ""))
                     .font(.caption)
                     .foregroundColor(.secondary)
                 Spacer()
@@ -66,7 +71,7 @@ struct EchoWidgetView: View {
             Spacer(minLength: 0)
 
             Link(destination: URL(string: "echo://sync")!) {
-                Text("Synchroniser →")
+                Text(NSLocalizedString("widget.sync", comment: ""))
                     .font(.caption)
                     .foregroundColor(.blue)
             }
@@ -91,8 +96,8 @@ struct EchoWidget: Widget {
         StaticConfiguration(kind: "EchoWidget", provider: Provider()) { entry in
             EchoWidgetView(entry: entry)
         }
-        .configurationDisplayName("Echo")
-        .description("Dernier élément copié")
+        .configurationDisplayName(NSLocalizedString("widget.displayName", comment: ""))
+        .description(NSLocalizedString("widget.description", comment: ""))
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }

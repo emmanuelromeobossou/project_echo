@@ -1,0 +1,18 @@
+{
+  "errors": {
+    "internal_error": "Erreur interne du serveur.",
+    "validation_failed": "Les données fournies sont invalides.",
+    "invalid_credentials": "Email ou mot de passe incorrect.",
+    "email_taken": "Cet email est déjà utilisé.",
+    "unauthorized": "Authentification requise.",
+    "forbidden": "Accès refusé.",
+    "not_found": "Ressource introuvable.",
+    "rate_limited": "Trop de requêtes, réessayez plus tard.",
+    "payload_too_large": "Charge utile trop volumineuse.",
+    "upload_failed": "Échec de l'envoi du fichier."
+  },
+  "status": {
+    "ok": "OK",
+    "created": "Ressource créée."
+  }
+}

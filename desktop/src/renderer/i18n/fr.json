@@ -1,0 +1,169 @@
+{
+  "app": {
+    "title": "Echo",
+    "connected": "Connecté",
+    "disconnected": "Hors ligne"
+  },
+  "titlebar": {
+    "minimize": "Réduire",
+    "maximize": "Agrandir",
+    "close": "Fermer"
+  },
+  "onboarding": {
+    "welcome": "Bienvenue sur Echo",
+    "subtitle": "Synchronisez votre presse-papiers partout, de bout en bout.",
+    "google": "Se connecter avec Google",
+    "skip": "Continuer sans compte",
+    "hint": "Chiffrement AES-256-GCM activé par défaut. Votre clé ne quitte jamais vos appareils."
+  },
+  "preview": {
+    "copy": "Copier",
+    "copied": "Copié ✓",
+    "copyFailed": "Échec",
+    "favorite": "Ajouter aux favoris",
+    "unfavorite": "Retirer des favoris",
+    "remove": "Supprimer",
+    "openLink": "Ouvrir le lien"
+  },
+  "sidenav": {
+    "history": "Historique",
+    "devices": "Appareils",
+    "favorites": "Favoris",
+    "security": "Sécurité",
+    "settings": "Paramètres",
+    "upgrade": "Passer à Pro",
+    "plan": "Plan Free"
+  },
+  "history": {
+    "searchPlaceholder": "Rechercher dans l'historique...",
+    "filters": {
+      "all": "Tout",
+      "text": "Texte",
+      "link": "Liens",
+      "image": "Images",
+      "file": "Fichiers"
+    },
+    "empty": "Aucun élément synchronisé pour le moment.",
+    "encrypted": "(chiffré)",
+    "countOne": "{count} élément",
+    "countMany": "{count} éléments",
+    "justNow": "à l'instant",
+    "minutesAgo": "il y a {n} min",
+    "hoursAgo": "il y a {n} h",
+    "plan": "Free",
+    "toggleFavorite": "Basculer favori",
+    "removeItem": "Supprimer"
+  },
+  "favorites": {
+    "title": "Favoris",
+    "subtitle": "Les éléments que vous avez épinglés pour les retrouver rapidement.",
+    "empty": "Aucun favori. Cliquez sur ☆ dans l'historique pour en ajouter."
+  },
+  "devices": {
+    "title": "Appareils",
+    "subtitle": "Les appareils synchronisés avec votre compte Echo.",
+    "empty": "Aucun appareil.",
+    "thisDevice": "Cet appareil",
+    "online": "En ligne",
+    "offline": "Hors ligne"
+  },
+  "security": {
+    "title": "Sécurité",
+    "subtitle": "Chiffrement de bout en bout. Votre clé ne quitte jamais cet appareil.",
+    "algorithmTitle": "Algorithme",
+    "enabled": "Actif",
+    "fingerprintTitle": "Empreinte de la clé",
+    "fingerprintDesc": "Comparez-la sur chaque appareil pour vérifier que la clé est bien identique.",
+    "storageTitle": "Stockage de la clé",
+    "rotateTitle": "Générer une nouvelle clé",
+    "rotateDesc": "Régénère la clé locale. Tout l'historique chiffré existant sera effacé.",
+    "rotateAction": "Régénérer",
+    "rotateConfirm": "Régénérer la clé va effacer tout l'historique local. Continuer ?"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "subtitle": "Gérez les préférences d'Echo, vos appareils et la configuration globale.",
+    "tabs": {
+      "general": "Général",
+      "sync": "Synchronisation",
+      "privacy": "Confidentialité",
+      "account": "Compte",
+      "about": "À propos"
+    },
+    "general": {
+      "title": "Général",
+      "subtitle": "Comportement de base et préférences de démarrage.",
+      "autostartTitle": "Lancer au démarrage",
+      "autostartDesc": "Démarrer Echo automatiquement à l'ouverture de session.",
+      "autostartDevOnly": "Le lancement automatique est disponible uniquement dans la version installée (application signée).",
+      "autostartFailed": "Impossible de modifier le lancement au démarrage.",
+      "shortcutTitle": "Raccourci global",
+      "shortcutDesc": "Ouvrir l'historique depuis n'importe où.",
+      "themeTitle": "Thème",
+      "themeDesc": "Choisissez votre préférence d'interface.",
+      "themeLight": "Clair",
+      "themeDark": "Sombre",
+      "themeSystem": "Système",
+      "languageTitle": "Langue",
+      "languageDesc": "Choisissez la langue de l'interface Echo."
+    },
+    "sync": {
+      "title": "Synchronisation",
+      "subtitle": "Contrôlez comment Echo surveille et diffuse vos éléments copiés.",
+      "autoSyncTitle": "Synchronisation automatique",
+      "autoSyncDesc": "Diffuser chaque copie vers vos autres appareils.",
+      "autoCopyTitle": "Copier automatiquement",
+      "autoCopyDesc": "Mettre les éléments reçus directement dans le presse-papiers.",
+      "clearHistoryTitle": "Vider l'historique",
+      "clearHistoryDesc": "Supprime tous les éléments locaux (irréversible).",
+      "clearHistoryAction": "Vider",
+      "clearHistoryConfirm": "Supprimer tout l'historique local ? Cette action est irréversible."
+    },
+    "privacy": {
+      "title": "Confidentialité",
+      "subtitle": "Toutes les données sont chiffrées localement avant d'être envoyées.",
+      "e2eTitle": "Chiffrement de bout en bout",
+      "e2eDesc": "AES-256-GCM. La clé ne quitte jamais vos appareils.",
+      "telemetryTitle": "Télémétrie",
+      "telemetryDesc": "Echo n'envoie aucune donnée d'usage à des tiers.",
+      "disabled": "Désactivée",
+      "openSecurity": "Gérer la clé de chiffrement",
+      "openSecurityDesc": "Vérifier l'empreinte ou régénérer la clé locale.",
+      "openSecurityAction": "Ouvrir Sécurité"
+    },
+    "account": {
+      "title": "Compte",
+      "subtitle": "Gérez la session Echo associée à cet appareil.",
+      "statusAnonymous": "Mode local",
+      "statusAnonymousDesc": "Aucun compte lié. L'historique reste sur cet appareil.",
+      "statusSignedIn": "Connecté",
+      "statusSignedInDesc": "Votre compte Echo est actif sur cet appareil.",
+      "signOut": "Se déconnecter"
+    },
+    "about": {
+      "title": "À propos",
+      "subtitle": "Informations sur cette version d'Echo.",
+      "versionTitle": "Version",
+      "platformTitle": "Plateforme",
+      "engineTitle": "Moteur",
+      "licenseTitle": "Licence",
+      "licenseDesc": "© Echo — tous droits réservés."
+    }
+  },
+  "tray": {
+    "statusSynced": "Synchronisé (en ligne)",
+    "statusPaused": "Synchronisation en pause",
+    "statusHeader": "Echo — {status}",
+    "openHistory": "Ouvrir l'historique",
+    "pause": "Pause synchronisation",
+    "resume": "Reprendre la synchronisation",
+    "settings": "Paramètres",
+    "quit": "Quitter Echo",
+    "tooltipSynced": "Echo — Synchronisé",
+    "tooltipPaused": "Echo — En pause"
+  },
+  "lang": {
+    "fr": "Français",
+    "en": "Anglais"
+  }
+}

@@ -12,6 +12,7 @@ const clipboardRoutes = require('./api/routes/clipboard.routes')
 const deviceRoutes = require('./api/routes/device.routes')
 const uploadRoutes = require('./api/routes/upload.routes')
 const errorHandler = require('./api/middleware/error.middleware')
+const localeMiddleware = require('./api/middleware/locale.middleware')
 
 const app = express()
 const httpServer = createServer(app)
@@ -22,8 +23,9 @@ app.use(helmet())
 app.use(cors({ origin: allowedOrigins.length ? allowedOrigins : true, credentials: true }))
 app.use(express.json({ limit: '10mb' }))
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'))
+app.use(localeMiddleware)
 
-app.get('/health', (_req, res) => res.json({ status: 'ok', ts: Date.now() }))
+app.get('/health', (req, res) => res.json({ status: req.t('status.ok'), ts: Date.now() }))
 
 app.use('/api/auth', authRoutes)
 app.use('/api/clipboard', clipboardRoutes)

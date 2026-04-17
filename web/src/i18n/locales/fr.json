@@ -1,0 +1,191 @@
+{
+  "nav": {
+    "features": "Fonctionnalités",
+    "pricing": "Tarifs",
+    "download": "Télécharger",
+    "docs": "Docs",
+    "signIn": "Se connecter",
+    "getStarted": "Commencer"
+  },
+  "footer": {
+    "tagline": "Le conduit transparent de votre workflow numérique.",
+    "copyright": "© {year} Echo.",
+    "status": "Tous les systèmes opérationnels",
+    "security": "Sécurité",
+    "privacy": "Confidentialité",
+    "terms": "Conditions"
+  },
+  "home": {
+    "badge": "Echo v1.0 est disponible",
+    "headline1": "Copiez une fois.",
+    "headline2": "Collez partout.",
+    "lead": "Le conduit transparent de votre workflow numérique. Synchronisez votre presse-papiers instantanément sur tous vos appareils, sans configuration.",
+    "ctaDownload": "Télécharger",
+    "ctaDocs": "Voir la documentation",
+    "platforms": {
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "mobile": "iOS & Android"
+    },
+    "terminal": {
+      "snippetCopied": "Snippet copié",
+      "syncedTo": "Synchronisé sur 2 appareils"
+    }
+  },
+  "features": {
+    "title1": "Utilitaire invisible.",
+    "title2": "Capacité infinie.",
+    "subtitle": "Conçu pour disparaître dans votre workflow jusqu'à l'instant précis où vous en avez besoin.",
+    "lowLatency": {
+      "title": "Synchronisation sans latence",
+      "body": "Notre protocole custom rend votre historique de presse-papiers disponible sur tous vos appareils avant même que vous ne changiez d'écran."
+    },
+    "e2e": {
+      "title": "Chiffré de bout en bout",
+      "body": "Vos snippets sont chiffrés localement avant de quitter votre appareil. Nous ne voyons jamais vos données."
+    },
+    "history": {
+      "title": "Historique infini",
+      "body": "Parcourez des mois d'historique instantanément grâce à notre base locale optimisée."
+    },
+    "devFirst": {
+      "title": "Developer First",
+      "body": "Conçu pour les amoureux du terminal. CLI, formatage JSON à la volée, rich text strippé automatiquement."
+    }
+  },
+  "pricing": {
+    "headline1": "Commencez gratuitement,",
+    "headline2": "évoluez quand vous voulez.",
+    "lead": "Un prix simple et transparent pour les individus comme pour les équipes. Votre presse-papiers, partout, sans friction.",
+    "billing": {
+      "monthly": "Mensuel",
+      "yearly": "Annuel",
+      "yearlyBadge": "-20%"
+    },
+    "popular": "POPULAIRE",
+    "perMonth": "/mois",
+    "perYear": "/an",
+    "perUserMonth": "/utilisateur/mois",
+    "perUserYear": "/utilisateur/an",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "desc": "Les fonctions essentielles pour démarrer la synchronisation.",
+        "cta": "Commencer",
+        "features": [
+          "2 appareils connectés",
+          "Texte et liens",
+          "Historique 24 h",
+          "50 éléments max"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "desc": "Pour les power users qui veulent la liberté totale.",
+        "cta": "Passer à Pro",
+        "features": [
+          "Appareils illimités",
+          "Texte, liens, images, fichiers",
+          "Historique illimité",
+          "Éléments illimités"
+        ]
+      },
+      "team": {
+        "name": "Team",
+        "desc": "Espaces partagés et contrôles admin pour les équipes.",
+        "cta": "Contacter",
+        "features": [
+          "Tout le plan Pro",
+          "Snippets partagés",
+          "SSO et SCIM",
+          "Facturation centralisée"
+        ]
+      }
+    },
+    "compareTitle": "Comparer les fonctionnalités",
+    "compareHeaders": {
+      "feature": "Fonctionnalité",
+      "free": "Free",
+      "pro": "Pro",
+      "team": "Team"
+    },
+    "compareRows": [
+      { "feature": "Appareils connectés", "free": "2", "pro": "Illimité", "team": "Illimité" },
+      { "feature": "Historique presse-papiers", "free": "24 h", "pro": "Illimité", "team": "Illimité" },
+      { "feature": "Limite d'éléments", "free": "50", "pro": "Illimité", "team": "Illimité" },
+      { "feature": "Types de médias", "free": "Texte, liens", "pro": "Texte, liens, images, fichiers", "team": "Tous types" },
+      { "feature": "Chiffrement E2E", "free": "✓", "pro": "✓", "team": "✓" },
+      { "feature": "Dashboard admin", "free": "—", "pro": "—", "team": "✓" }
+    ],
+    "faqTitle": "Questions fréquentes",
+    "faqs": [
+      {
+        "q": "Mes données copiées sont-elles sécurisées ?",
+        "a": "Tous vos clips sont chiffrés de bout en bout. Les données sont chiffrées sur votre appareil avant transit et déchiffrées uniquement sur un appareil autorisé. Personne d'autre ne peut les lire, pas même nous."
+      },
+      {
+        "q": "Puis-je changer de plan plus tard ?",
+        "a": "Oui, vous pouvez monter ou descendre de plan à tout moment. Les crédits ou charges au prorata sont appliqués automatiquement."
+      },
+      {
+        "q": "Que devient mon historique si je rétrograde ?",
+        "a": "Si vous passez au plan Free, votre historique de plus de 24 h est masqué mais conservé 30 jours de façon sécurisée. Après 30 jours, il est définitivement supprimé."
+      }
+    ]
+  },
+  "download": {
+    "detected": "Nous avons détecté {platform}",
+    "title": "Installez Echo",
+    "lead": "Le presse-papiers universel, chiffré de bout en bout. Copiez une fois. Collez partout. Téléchargez la dernière version stable.",
+    "cta": {
+      "macos": "Télécharger pour macOS",
+      "windows": "Télécharger pour Windows",
+      "linux": "Télécharger pour Linux",
+      "ios": "Ouvrir l'App Store",
+      "android": "Ouvrir Google Play",
+      "generic": "Télécharger"
+    },
+    "otherPlatforms": "Autres plateformes",
+    "otherLead": "Prolongez Echo sur chacun de vos appareils.",
+    "windowsDesc": "Windows 10 et 11 (64-bit) · NSIS / portable",
+    "linuxDesc": "Debian, Ubuntu, Fedora · AppImage, deb",
+    "iosDesc": "iOS 15+",
+    "androidDesc": "Android 10+",
+    "downloadAction": "Télécharger",
+    "requirementsTitle": "Pré-requis",
+    "requirementsLead": "Le minimum pour une expérience fluide.",
+    "req": {
+      "os": "OS",
+      "memory": "Mémoire",
+      "storage": "Stockage",
+      "network": "Réseau",
+      "osValue": "macOS 12+ / Windows 10+ / Ubuntu 20.04+",
+      "memoryValue": "4 Go minimum, 8 Go recommandé",
+      "storageValue": "250 Mo d'espace libre",
+      "networkValue": "Connexion haut-débit pour la synchro initiale"
+    },
+    "historyTitle": "Historique des versions",
+    "fullChangelog": "Changelog complet",
+    "release": {
+      "v010Title": "Premier déploiement public",
+      "v010Date": "17 avril 2026",
+      "v010Sync": "<strong>Sync temps réel :</strong> propagation de bout en bout via WebSocket avec chiffrement AES-256-GCM.",
+      "v010Devices": "<strong>5 plateformes :</strong> macOS, Windows, Linux, iOS et Android livrés simultanément.",
+      "v010E2E": "<strong>Chiffrement E2E :</strong> votre clé ne quitte jamais vos appareils."
+    },
+    "platforms": {
+      "macos": "macOS",
+      "windows": "Windows",
+      "linux": "Linux",
+      "ios": "iOS",
+      "android": "Android",
+      "device": "votre appareil"
+    }
+  },
+  "lang": {
+    "label": "Langue",
+    "fr": "Français",
+    "en": "English"
+  }
+}

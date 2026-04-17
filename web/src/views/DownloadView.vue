@@ -1,33 +1,241 @@
 <script setup>
-const platforms = [
-  { name: 'macOS', icon: 'laptop_mac', ext: 'DMG · Intel & Apple Silicon' },
-  { name: 'Windows', icon: 'desktop_windows', ext: 'NSIS · x64' },
-  { name: 'Linux', icon: 'terminal', ext: 'AppImage · deb · rpm' },
-  { name: 'iOS', icon: 'phone_iphone', ext: 'App Store' },
-  { name: 'Android', icon: 'android', ext: 'Google Play' }
-]
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
+const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
+
+const detected = computed(() => {
+  if (/Mac/i.test(ua)) return { key: 'macos', icon: 'laptop_mac', requirement: `Version 0.1.0 · macOS 12+` }
+  if (/Windows/i.test(ua)) return { key: 'windows', icon: 'desktop_windows', requirement: 'Version 0.1.0 · Windows 10+' }
+  if (/Linux/i.test(ua)) return { key: 'linux', icon: 'terminal', requirement: 'Version 0.1.0 · Ubuntu 20.04+' }
+  if (/iPhone|iPad/i.test(ua)) return { key: 'ios', icon: 'phone_iphone', requirement: 'iOS 15+' }
+  if (/Android/i.test(ua)) return { key: 'android', icon: 'android', requirement: 'Android 10+' }
+  return { key: 'device', icon: 'devices', requirement: t('download.req.osValue') }
+})
+
+const detectedName = computed(() => t(`download.platforms.${detected.value.key}`))
+const detectedCta = computed(() => t(`download.cta.${detected.value.key === 'device' ? 'generic' : detected.value.key}`))
+
+const releases = computed(() => [
+  {
+    version: 'v0.1.0',
+    date: t('download.release.v010Date'),
+    title: t('download.release.v010Title'),
+    latest: true,
+    items: [
+      { icon: 'bolt', accent: 'tertiary', body: t('download.release.v010Sync') },
+      { icon: 'devices', accent: 'outline', body: t('download.release.v010Devices') },
+      { icon: 'lock', accent: 'outline', body: t('download.release.v010E2E') }
+    ]
+  }
+])
 </script>
 
 <template>
-  <section class="max-w-screen-xl mx-auto px-8 py-20">
-    <div class="text-center mb-16">
-      <h1 class="font-headline font-bold text-5xl text-white mb-4">Télécharger Echo</h1>
-      <p class="text-lg text-on-surface-variant">Disponible sur toutes vos plateformes.</p>
-    </div>
+  <main class="flex-grow pt-4 pb-24 px-6 md:px-12 lg:px-24 max-w-screen-2xl mx-auto w-full">
+    <section class="mb-32 relative">
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/10 blur-[120px] rounded-full pointer-events-none"></div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <article
-        v-for="p in platforms"
-        :key="p.name"
-        class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/10 hover:bg-surface-container-high transition-colors duration-300"
-      >
-        <span class="material-symbols-outlined text-3xl text-primary mb-4 block">{{ p.icon }}</span>
-        <h3 class="font-headline font-semibold text-xl text-white">{{ p.name }}</h3>
-        <p class="text-sm text-on-surface-variant mt-1">{{ p.ext }}</p>
-        <button class="mt-6 w-full py-3 rounded-md font-semibold bg-gradient-to-r from-primary to-primary-fixed-dim text-on-primary hover:shadow-[0_0_20px_rgba(185,195,255,0.5)] transition-all">
-          Télécharger
-        </button>
-      </article>
+      <div class="flex flex-col lg:flex-row gap-16 items-center">
+        <div class="flex-1 space-y-8 z-10">
+          <div class="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-sm font-medium">
+            <span class="material-symbols-outlined text-[18px]">{{ detected.icon }}</span>
+            {{ $t('download.detected', { platform: detectedName }) }}
+          </div>
+          <h1 class="text-5xl lg:text-7xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white to-zinc-500 font-headline">
+            {{ $t('download.title') }}
+          </h1>
+          <p class="text-xl text-on-surface-variant leading-relaxed max-w-xl font-body">
+            {{ $t('download.lead') }}
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center pt-4">
+            <button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-4 rounded-xl font-semibold text-lg flex items-center justify-center gap-3 hover:scale-[1.02] transition-transform shadow-[0_0_30px_rgba(185,195,255,0.2)]">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">download</span>
+              {{ detectedCta }}
+            </button>
+            <p class="text-sm text-on-surface-variant flex items-center gap-2 justify-center sm:justify-start">
+              {{ detected.requirement }}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex-1 relative w-full aspect-square max-w-lg lg:max-w-none ml-auto">
+          <div class="absolute inset-0 bg-surface-container-highest rounded-full blur-[80px] opacity-50"></div>
+          <div class="relative w-full h-full bg-surface-container-low rounded-xl border border-outline-variant/15 overflow-hidden flex flex-col shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)]">
+            <div class="h-12 bg-surface-container border-b border-outline-variant/15 flex items-center px-4 gap-2">
+              <div class="w-3 h-3 rounded-full bg-error"></div>
+              <div class="w-3 h-3 rounded-full bg-tertiary"></div>
+              <div class="w-3 h-3 rounded-full bg-primary"></div>
+            </div>
+            <div class="flex-1 p-8 space-y-6 flex flex-col justify-center relative">
+              <div class="absolute inset-0 bg-[linear-gradient(135deg,rgba(185,195,255,0.05),rgba(0,27,114,0.05))] pointer-events-none"></div>
+              <div class="bg-surface-container-high rounded-xl p-6 transform -rotate-2 hover:rotate-0 transition-transform duration-500 shadow-xl border border-outline-variant/10">
+                <div class="flex items-center gap-4 mb-4">
+                  <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined">content_copy</span>
+                  </div>
+                  <div class="h-4 w-32 bg-surface-container-lowest rounded-full"></div>
+                </div>
+                <div class="space-y-2">
+                  <div class="h-3 w-full bg-surface-container-lowest rounded-full"></div>
+                  <div class="h-3 w-4/5 bg-surface-container-lowest rounded-full"></div>
+                </div>
+              </div>
+              <div class="w-12 h-12 mx-auto rounded-full bg-surface-container-lowest flex items-center justify-center border border-outline-variant/15 z-10">
+                <span class="material-symbols-outlined text-outline">arrow_downward</span>
+              </div>
+              <div class="bg-surface-container-highest rounded-xl p-6 transform rotate-2 hover:rotate-0 transition-transform duration-500 shadow-xl border border-outline-variant/10">
+                <div class="flex items-center gap-4 mb-4">
+                  <div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center text-tertiary">
+                    <span class="material-symbols-outlined">content_paste</span>
+                  </div>
+                  <div class="h-4 w-24 bg-surface rounded-full"></div>
+                </div>
+                <div class="space-y-2">
+                  <div class="h-3 w-full bg-surface rounded-full"></div>
+                  <div class="h-3 w-3/4 bg-surface rounded-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-32">
+      <h2 class="text-3xl font-bold tracking-tight mb-2 font-headline">{{ $t('download.otherPlatforms') }}</h2>
+      <p class="text-on-surface-variant mb-12 font-body text-lg">{{ $t('download.otherLead') }}</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-surface-container-low rounded-xl p-8 hover:bg-surface-container-high transition-colors duration-300 group flex flex-col justify-between min-h-[240px]">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">desktop_windows</span>
+              <span class="text-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">v0.1.0</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">{{ $t('download.platforms.windows') }}</h3>
+            <p class="text-sm text-on-surface-variant">{{ $t('download.windowsDesc') }}</p>
+          </div>
+          <button class="mt-8 text-primary font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+            {{ $t('download.downloadAction') }} <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </button>
+        </div>
+
+        <div class="bg-surface-container-low rounded-xl p-8 hover:bg-surface-container-high transition-colors duration-300 group flex flex-col justify-between min-h-[240px]">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">terminal</span>
+              <span class="text-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">v0.1.0</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">{{ $t('download.platforms.linux') }}</h3>
+            <p class="text-sm text-on-surface-variant">{{ $t('download.linuxDesc') }}</p>
+          </div>
+          <div class="mt-8 flex gap-4">
+            <button class="text-primary font-medium flex items-center gap-1 hover:text-white transition-colors text-sm">
+              .deb <span class="material-symbols-outlined text-xs">download</span>
+            </button>
+            <button class="text-primary font-medium flex items-center gap-1 hover:text-white transition-colors text-sm">
+              AppImage <span class="material-symbols-outlined text-xs">download</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-rows-2 gap-6 lg:col-span-1 md:col-span-2">
+          <div class="bg-surface-container-low rounded-xl p-6 hover:bg-surface-container-high transition-colors duration-300 group flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-tertiary transition-colors">phone_iphone</span>
+              <div>
+                <h3 class="font-bold">{{ $t('download.platforms.ios') }}</h3>
+                <p class="text-xs text-on-surface-variant">{{ $t('download.iosDesc') }}</p>
+              </div>
+            </div>
+            <button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-on-surface-variant group-hover:border-tertiary group-hover:text-tertiary transition-colors">
+              <span class="material-symbols-outlined text-sm">open_in_new</span>
+            </button>
+          </div>
+          <div class="bg-surface-container-low rounded-xl p-6 hover:bg-surface-container-high transition-colors duration-300 group flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-tertiary transition-colors">android</span>
+              <div>
+                <h3 class="font-bold">{{ $t('download.platforms.android') }}</h3>
+                <p class="text-xs text-on-surface-variant">{{ $t('download.androidDesc') }}</p>
+              </div>
+            </div>
+            <button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-on-surface-variant group-hover:border-tertiary group-hover:text-tertiary transition-colors">
+              <span class="material-symbols-outlined text-sm">open_in_new</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+      <div class="lg:col-span-4 space-y-8">
+        <div>
+          <h3 class="text-2xl font-bold tracking-tight mb-2 font-headline">{{ $t('download.requirementsTitle') }}</h3>
+          <p class="text-sm text-on-surface-variant">{{ $t('download.requirementsLead') }}</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant/15 rounded-xl overflow-hidden">
+          <table class="w-full text-left text-sm">
+            <tbody class="divide-y divide-outline-variant/10">
+              <tr>
+                <th class="px-6 py-4 font-medium text-on-surface bg-surface/50 w-1/3">{{ $t('download.req.os') }}</th>
+                <td class="px-6 py-4 text-on-surface-variant">{{ $t('download.req.osValue') }}</td>
+              </tr>
+              <tr>
+                <th class="px-6 py-4 font-medium text-on-surface bg-surface/50">{{ $t('download.req.memory') }}</th>
+                <td class="px-6 py-4 text-on-surface-variant">{{ $t('download.req.memoryValue') }}</td>
+              </tr>
+              <tr>
+                <th class="px-6 py-4 font-medium text-on-surface bg-surface/50">{{ $t('download.req.storage') }}</th>
+                <td class="px-6 py-4 text-on-surface-variant">{{ $t('download.req.storageValue') }}</td>
+              </tr>
+              <tr>
+                <th class="px-6 py-4 font-medium text-on-surface bg-surface/50">{{ $t('download.req.network') }}</th>
+                <td class="px-6 py-4 text-on-surface-variant">{{ $t('download.req.networkValue') }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 space-y-8">
+        <div class="flex items-center justify-between border-b border-outline-variant/15 pb-4">
+          <h3 class="text-2xl font-bold tracking-tight font-headline">{{ $t('download.historyTitle') }}</h3>
+          <a class="text-sm text-primary hover:text-primary-fixed-dim transition-colors flex items-center gap-1" href="#">
+            {{ $t('download.fullChangelog') }} <span class="material-symbols-outlined text-xs">arrow_forward</span>
+          </a>
+        </div>
+        <div class="space-y-12">
+          <div v-for="r in releases" :key="r.version" class="relative pl-8 md:pl-0">
+            <div class="md:grid md:grid-cols-4 md:gap-8 items-baseline">
+              <div class="md:col-span-1 mb-4 md:mb-0 relative">
+                <div
+                  class="absolute left-[-31px] md:left-auto md:right-[-25px] top-1.5 w-3 h-3 rounded-full z-10 ring-4 ring-background"
+                  :class="r.latest
+                    ? 'bg-tertiary shadow-[0_0_10px_rgba(60,215,255,0.5)]'
+                    : 'bg-surface-container-highest border border-outline-variant'"
+                ></div>
+                <div class="text-xl font-bold text-on-surface">{{ r.version }}</div>
+                <div class="text-sm text-on-surface-variant mt-1">{{ r.date }}</div>
+              </div>
+              <div class="md:col-span-3 space-y-4">
+                <h4 class="text-lg font-semibold" :class="r.latest ? 'text-primary-fixed-dim' : 'text-on-surface'">{{ r.title }}</h4>
+                <ul class="space-y-3 text-on-surface-variant font-body">
+                  <li v-for="(item, i) in r.items" :key="i" class="flex gap-3">
+                    <span
+                      class="material-symbols-outlined text-[20px] shrink-0"
+                      :class="item.accent === 'tertiary' ? 'text-tertiary' : 'text-outline'"
+                    >{{ item.icon }}</span>
+                    <span v-html="item.body"></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </section>
+  </main>
 </template>

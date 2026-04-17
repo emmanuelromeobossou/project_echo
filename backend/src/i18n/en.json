@@ -1,0 +1,18 @@
+{
+  "errors": {
+    "internal_error": "Internal server error.",
+    "validation_failed": "The provided data is invalid.",
+    "invalid_credentials": "Incorrect email or password.",
+    "email_taken": "This email is already in use.",
+    "unauthorized": "Authentication required.",
+    "forbidden": "Access denied.",
+    "not_found": "Resource not found.",
+    "rate_limited": "Too many requests, try again later.",
+    "payload_too_large": "Payload too large.",
+    "upload_failed": "File upload failed."
+  },
+  "status": {
+    "ok": "OK",
+    "created": "Resource created."
+  }
+}

@@ -39,3 +39,14 @@ Ces dossiers contiennent les targets iOS natifs qui doivent être **ajoutés man
 ```
 
 Le `EncryptionService` Dart gère le chiffrement AES-256-GCM avant l'envoi au backend.
+
+## Localisation (i18n)
+
+Chaque target dispose de fichiers `.lproj` à ajouter dans Xcode via "Localize…" sur chaque fichier `.strings` :
+
+- `ShareExtension/en.lproj/Localizable.strings` + `InfoPlist.strings`
+- `ShareExtension/fr.lproj/Localizable.strings` + `InfoPlist.strings`
+- `EchoWidget/en.lproj/Localizable.strings` + `InfoPlist.strings`
+- `EchoWidget/fr.lproj/Localizable.strings` + `InfoPlist.strings`
+
+Dans Xcode, ouvrir **Project → Info → Localizations** et ajouter **French (fr)** en plus de l'anglais, puis cocher les fichiers concernés pour chaque target. Ajouter ensuite d'autres langues via le même panneau.

@@ -1,0 +1,6 @@
+"widget.displayName" = "Echo";
+"widget.description" = "Dernier élément copié";
+"widget.emptyContent" = "Rien copié";
+"widget.emptyTime" = "à l'instant";
+"widget.placeholderContent" = "Exemple copié récemment";
+"widget.sync" = "Synchroniser →";
