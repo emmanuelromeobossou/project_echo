@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Download Synclip</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#918f9b",
+                    "on-primary-fixed-variant": "#0034c0",
+                    "surface": "#131318",
+                    "tertiary-fixed-dim": "#3cd7ff",
+                    "primary-fixed-dim": "#b9c3ff",
+                    "on-primary": "#00228a",
+                    "inverse-primary": "#2d50d9",
+                    "on-surface": "#e4e1e9",
+                    "surface-tint": "#b9c3ff",
+                    "inverse-surface": "#e4e1e9",
+                    "surface-variant": "#35343a",
+                    "on-background": "#e4e1e9",
+                    "inverse-on-surface": "#303036",
+                    "surface-container-highest": "#35343a",
+                    "secondary-fixed-dim": "#bec2ff",
+                    "secondary-fixed": "#e0e0ff",
+                    "on-secondary-fixed": "#0d1253",
+                    "on-surface-variant": "#c7c5d1",
+                    "on-tertiary-container": "#009bbb",
+                    "background": "#131318",
+                    "on-secondary-fixed-variant": "#3b4180",
+                    "secondary": "#bec2ff",
+                    "on-tertiary-fixed": "#001f27",
+                    "primary-container": "#001b72",
+                    "primary-fixed": "#dde1ff",
+                    "primary": "#b9c3ff",
+                    "on-tertiary-fixed-variant": "#004e5f",
+                    "on-primary-container": "#6a85ff",
+                    "outline-variant": "#464650",
+                    "surface-container-high": "#2a292f",
+                    "error": "#ffb4ab",
+                    "surface-container-low": "#1b1b20",
+                    "error-container": "#93000a",
+                    "tertiary-fixed": "#b4ebff",
+                    "on-secondary": "#242968",
+                    "on-error": "#690005",
+                    "surface-dim": "#131318",
+                    "tertiary": "#3cd7ff",
+                    "on-tertiary": "#003642",
+                    "secondary-container": "#3e4382",
+                    "surface-container": "#1f1f25",
+                    "on-primary-fixed": "#001257",
+                    "surface-bright": "#39383e",
+                    "on-secondary-container": "#aeb3fb",
+                    "tertiary-container": "#002b36",
+                    "surface-container-lowest": "#0e0e13",
+                    "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen flex flex-col">
+<!-- TopNavBar Shared Component -->
+<nav class="fixed top-0 w-full z-50 bg-zinc-950/70 backdrop-blur-2xl transition via backdrop-blur and surface-container-low shift shadow-[0_8px_32px_0_rgba(0,0,0,0.3)]">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-white">
+                Synclip
+            </div>
+<div class="hidden md:flex gap-8 font-inter tracking-tight leading-relaxed">
+<a class="text-zinc-400 font-medium hover:text-indigo-300 transition-all duration-300 ease-out" href="#">Features</a>
+<a class="text-zinc-400 font-medium hover:text-indigo-300 transition-all duration-300 ease-out" href="#">Pricing</a>
+<a class="text-white font-semibold border-b-2 border-indigo-400 pb-1 Active: scale-95 opacity-90 transition-transform" href="#">Download</a>
+<a class="text-zinc-400 font-medium hover:text-indigo-300 transition-all duration-300 ease-out" href="#">Docs</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="hidden md:block text-zinc-400 font-medium hover:text-indigo-300 transition-all duration-300 ease-out font-inter tracking-tight leading-relaxed" href="#">Sign In</a>
+<a class="bg-gradient-to-r from-primary to-primary-fixed-dim text-on-primary px-5 py-2 rounded-md font-medium hover:shadow-[0_0_15px_rgba(185,195,255,0.4)] transition-all font-inter tracking-tight leading-relaxed" href="#">Get Started</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-32 pb-24 px-6 md:px-12 lg:px-24 max-w-screen-2xl mx-auto w-full">
+<!-- Hero: Platform Detection -->
+<section class="mb-32 relative">
+<!-- Decorative background glow -->
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/10 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="flex flex-col lg:flex-row gap-16 items-center">
+<div class="flex-1 space-y-8 z-10">
+<div class="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-sm font-medium">
+<span class="material-symbols-outlined text-[18px]">laptop_mac</span>
+                        We detected you're on macOS
+                    </div>
+<h1 class="text-5xl lg:text-7xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white to-zinc-500 font-headline">
+                        Get Synclip for Mac
+                    </h1>
+<p class="text-xl text-on-surface-variant leading-relaxed max-w-xl font-body">
+                        The seamless conduit for your digital workflow. Copy once. Paste everywhere. Download the latest stable release for Apple Silicon or Intel.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-4 rounded-xl font-semibold text-lg flex items-center justify-center gap-3 hover:scale-[1.02] transition-transform shadow-[0_0_30px_rgba(185,195,255,0.2)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">download</span>
+                            Download for macOS
+                        </button>
+<p class="text-sm text-on-surface-variant flex items-center gap-2 justify-center sm:justify-start">
+                            Version 2.4.1 • Requires macOS 12+
+                        </p>
+</div>
+</div>
+<!-- Abstract UI Representation -->
+<div class="flex-1 relative w-full aspect-square max-w-lg lg:max-w-none ml-auto">
+<div class="absolute inset-0 bg-surface-container-highest rounded-full blur-[80px] opacity-50"></div>
+<div class="relative w-full h-full bg-surface-container-low rounded-xl border border-outline-variant/15 overflow-hidden flex flex-col shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)]">
+<!-- Mock Header -->
+<div class="h-12 bg-surface-container border-b border-outline-variant/15 flex items-center px-4 gap-2">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+</div>
+<!-- Mock Content -->
+<div class="flex-1 p-8 space-y-6 flex flex-col justify-center relative">
+<div class="absolute inset-0 bg-[linear-gradient(135deg,rgba(185,195,255,0.05),rgba(0,27,114,0.05))] pointer-events-none"></div>
+<div class="bg-surface-container-high rounded-xl p-6 transform -rotate-2 hover:rotate-0 transition-transform duration-500 shadow-xl border border-outline-variant/10">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">content_copy</span>
+</div>
+<div class="h-4 w-32 bg-surface-container-lowest rounded-full"></div>
+</div>
+<div class="space-y-2">
+<div class="h-3 w-full bg-surface-container-lowest rounded-full"></div>
+<div class="h-3 w-4/5 bg-surface-container-lowest rounded-full"></div>
+</div>
+</div>
+<div class="w-12 h-12 mx-auto rounded-full bg-surface-container-lowest flex items-center justify-center border border-outline-variant/15 z-10">
+<span class="material-symbols-outlined text-outline">arrow_downward</span>
+</div>
+<div class="bg-surface-container-highest rounded-xl p-6 transform rotate-2 hover:rotate-0 transition-transform duration-500 shadow-xl border border-outline-variant/10">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">content_paste</span>
+</div>
+<div class="h-4 w-24 bg-surface rounded-full"></div>
+</div>
+<div class="space-y-2">
+<div class="h-3 w-full bg-surface rounded-full"></div>
+<div class="h-3 w-3/4 bg-surface rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Secondary Platforms Bento Grid -->
+<section class="mb-32">
+<h2 class="text-3xl font-bold tracking-tight mb-2 font-headline">Other Platforms</h2>
+<p class="text-on-surface-variant mb-12 font-body text-lg">Extend the conduit to every device in your ecosystem.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Windows Card -->
+<div class="bg-surface-container-low rounded-xl p-8 hover:bg-surface-container-high transition-colors duration-300 group flex flex-col justify-between min-h-[240px]">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">desktop_windows</span>
+<span class="text-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">v2.4.1</span>
+</div>
+<h3 class="text-xl font-bold mb-2">Windows</h3>
+<p class="text-sm text-on-surface-variant">Windows 10 and 11 (64-bit)</p>
+</div>
+<button class="mt-8 text-primary font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Download <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Linux Card -->
+<div class="bg-surface-container-low rounded-xl p-8 hover:bg-surface-container-high transition-colors duration-300 group flex flex-col justify-between min-h-[240px]">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">terminal</span>
+<span class="text-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">v2.4.1</span>
+</div>
+<h3 class="text-xl font-bold mb-2">Linux</h3>
+<p class="text-sm text-on-surface-variant">Debian, Ubuntu, Fedora (AppImage, Snap, Deb)</p>
+</div>
+<div class="mt-8 flex gap-4">
+<button class="text-primary font-medium flex items-center gap-1 hover:text-white transition-colors text-sm">
+                            .deb <span class="material-symbols-outlined text-xs">download</span>
+</button>
+<button class="text-primary font-medium flex items-center gap-1 hover:text-white transition-colors text-sm">
+                            .rpm <span class="material-symbols-outlined text-xs">download</span>
+</button>
+</div>
+</div>
+<!-- Mobile Column -->
+<div class="grid grid-rows-2 gap-6 lg:col-span-1 md:col-span-2 lg:col-span-1">
+<!-- iOS Mini Card -->
+<div class="bg-surface-container-low rounded-xl p-6 hover:bg-surface-container-high transition-colors duration-300 group flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-tertiary transition-colors">phone_iphone</span>
+<div>
+<h3 class="font-bold">iOS / iPadOS</h3>
+<p class="text-xs text-on-surface-variant">Requires iOS 15+</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-on-surface-variant group-hover:border-tertiary group-hover:text-tertiary transition-colors">
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+<!-- Android Mini Card -->
+<div class="bg-surface-container-low rounded-xl p-6 hover:bg-surface-container-high transition-colors duration-300 group flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-tertiary transition-colors">android</span>
+<div>
+<h3 class="font-bold">Android</h3>
+<p class="text-xs text-on-surface-variant">Requires Android 10+</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-on-surface-variant group-hover:border-tertiary group-hover:text-tertiary transition-colors">
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Requirements & Changelog Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- System Requirements (Left Col, 4 cols wide) -->
+<div class="lg:col-span-4 space-y-8">
+<div>
+<h3 class="text-2xl font-bold tracking-tight mb-2 font-headline">Requirements</h3>
+<p class="text-sm text-on-surface-variant">Minimum specs for the optimal experience.</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/15 rounded-xl overflow-hidden">
+<table class="w-full text-left text-sm">
+<tbody class="divide-y divide-outline-variant/10">
+<tr>
+<th class="px-6 py-4 font-medium text-on-surface bg-surface/50 w-1/3">OS</th>
+<td class="px-6 py-4 text-on-surface-variant">macOS 12.0+<br/>Windows 10+<br/>Ubuntu 20.04+</td>
+</tr>
+<tr>
+<th class="px-6 py-4 font-medium text-on-surface bg-surface/50">Memory</th>
+<td class="px-6 py-4 text-on-surface-variant">4GB RAM minimum<br/>8GB recommended</td>
+</tr>
+<tr>
+<th class="px-6 py-4 font-medium text-on-surface bg-surface/50">Storage</th>
+<td class="px-6 py-4 text-on-surface-variant">250MB available space</td>
+</tr>
+<tr>
+<th class="px-6 py-4 font-medium text-on-surface bg-surface/50">Network</th>
+<td class="px-6 py-4 text-on-surface-variant">Broadband connection for initial sync</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Changelog (Right Col, 8 cols wide) -->
+<div class="lg:col-span-8 space-y-8">
+<div class="flex items-center justify-between border-b border-outline-variant/15 pb-4">
+<h3 class="text-2xl font-bold tracking-tight font-headline">Release History</h3>
+<a class="text-sm text-primary hover:text-primary-fixed-dim transition-colors flex items-center gap-1" href="#">
+                        Full Changelog <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</a>
+</div>
+<div class="space-y-12">
+<!-- Release Item -->
+<div class="relative pl-8 md:pl-0">
+<div class="md:grid md:grid-cols-4 md:gap-8 items-baseline">
+<!-- Timeline Indicator & Version -->
+<div class="md:col-span-1 mb-4 md:mb-0 relative">
+<div class="absolute left-[-31px] md:left-auto md:right-[-25px] top-1.5 w-3 h-3 rounded-full bg-tertiary shadow-[0_0_10px_rgba(60,215,255,0.5)] z-10 ring-4 ring-background"></div>
+<div class="text-xl font-bold text-on-surface">v2.4.1</div>
+<div class="text-sm text-on-surface-variant mt-1">Oct 24, 2024</div>
+<!-- Vertical Line -->
+<div class="absolute left-[-26px] md:left-auto md:right-[-20px] top-6 bottom-[-100px] w-px bg-outline-variant/20 hidden md:block"></div>
+</div>
+<!-- Release Notes -->
+<div class="md:col-span-3 space-y-4">
+<h4 class="text-lg font-semibold text-primary-fixed-dim">The "Speed of Light" Update</h4>
+<ul class="space-y-3 text-on-surface-variant font-body">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-tertiary text-[20px] shrink-0">bolt</span>
+<span><strong>Hyper-Sync Protocol:</strong> Rewrote the core synchronization engine in Rust, reducing cross-device latency by 40%. Pasting is now nearly instantaneous.</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-outline text-[20px] shrink-0">image</span>
+<span><strong>Rich Media Buffering:</strong> Copying large images or PDFs no longer locks the UI. Transfers happen smoothly in the background.</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-outline text-[20px] shrink-0">bug_report</span>
+<span>Fixed an edge case where the daemon would stall after waking from deep sleep on Apple Silicon.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Release Item -->
+<div class="relative pl-8 md:pl-0">
+<div class="md:grid md:grid-cols-4 md:gap-8 items-baseline">
+<div class="md:col-span-1 mb-4 md:mb-0 relative">
+<div class="absolute left-[-31px] md:left-auto md:right-[-25px] top-1.5 w-3 h-3 rounded-full bg-surface-container-highest border border-outline-variant z-10 ring-4 ring-background"></div>
+<div class="text-xl font-bold text-on-surface">v2.3.0</div>
+<div class="text-sm text-on-surface-variant mt-1">Sep 12, 2024</div>
+</div>
+<div class="md:col-span-3 space-y-4">
+<h4 class="text-lg font-semibold text-on-surface">End-to-End Encryption Overhaul</h4>
+<ul class="space-y-3 text-on-surface-variant font-body">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-outline text-[20px] shrink-0">lock</span>
+<span>Upgraded default encryption to XChaCha20-Poly1305. Your clipboard data is now secured with zero-knowledge architecture before it even leaves your device.</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-outline text-[20px] shrink-0">palette</span>
+<span>Introduced the new "Nocturnal" dark theme aligning with our updated design language.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Shared Component -->
+<footer class="w-full border-t border-zinc-800/50 bg-zinc-950 tonal layering with surface-container-lowest flat no shadows">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 px-8 py-16 max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-2 lg:col-span-1 space-y-4">
+<div class="text-xl font-black tracking-tighter text-zinc-100">
+                    Synclip
+                </div>
+<p class="text-zinc-500 font-inter text-sm tracking-wide">
+                    © 2024 Synclip. The seamless conduit for your digital workflow.
+                </p>
+</div>
+<div class="col-span-1 flex flex-col space-y-3">
+<a class="text-zinc-500 hover:text-white transition-colors duration-200 Subtle underline on hover font-inter text-sm tracking-wide" href="#">Features</a>
+<a class="text-zinc-500 hover:text-white transition-colors duration-200 Subtle underline on hover font-inter text-sm tracking-wide" href="#">Pricing</a>
+<a class="text-indigo-300 hover:text-white transition-colors duration-200 Subtle underline on hover font-inter text-sm tracking-wide" href="#">Download</a>
+</div>
+<div class="col-span-1 flex flex-col space-y-3">
+<a class="text-zinc-500 hover:text-white transition-colors duration-200 Subtle underline on hover font-inter text-sm tracking-wide" href="#">Security</a>
+<a class="text-zinc-500 hover:text-white transition-colors duration-200 Subtle underline on hover font-inter text-sm tracking-wide" href="#">Privacy</a>
+<a class="text-zinc-500 hover:text-white transition-colors duration-200 Subtle underline on hover font-inter text-sm tracking-wide" href="#">Terms</a>
+</div>
+</div>
+</footer>
+</body></html>

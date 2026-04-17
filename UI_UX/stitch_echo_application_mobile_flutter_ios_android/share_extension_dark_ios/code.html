@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Synclip - Share Extension</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#02044b",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#bec2ff",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#e0e0ff",
+                      "surface-dim": "#d9dade",
+                      "primary-container": "#1a1f5e",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e1e2e6",
+                      "surface-container-low": "#f2f3f7",
+                      "inverse-on-surface": "#eff1f5",
+                      "tertiary": "#000b40",
+                      "on-tertiary-fixed-variant": "#0034c0",
+                      "secondary-fixed-dim": "#b9c3ff",
+                      "inverse-surface": "#2e3134",
+                      "tertiary-container": "#001b72",
+                      "outline-variant": "#c7c5d1",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#fffbff",
+                      "on-secondary-fixed-variant": "#0034c0",
+                      "inverse-primary": "#bec2ff",
+                      "on-primary-fixed-variant": "#3b4180",
+                      "secondary-container": "#4868f1",
+                      "on-secondary-fixed": "#001257",
+                      "secondary": "#2a4dd7",
+                      "surface-container": "#edeef2",
+                      "surface-container-high": "#e7e8ec",
+                      "error-container": "#ffdad6",
+                      "background": "#f8f9fd",
+                      "on-surface": "#191c1f",
+                      "on-primary-fixed": "#0d1253",
+                      "surface-container-highest": "#e1e2e6",
+                      "on-surface-variant": "#464650",
+                      "on-tertiary-fixed": "#001257",
+                      "on-primary-container": "#8388cd",
+                      "surface-tint": "#535999",
+                      "secondary-fixed": "#dde1ff",
+                      "surface": "#f8f9fd",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#f8f9fd",
+                      "tertiary-fixed": "#dde1ff",
+                      "on-tertiary-container": "#6a84ff",
+                      "outline": "#777681",
+                      "tertiary-fixed-dim": "#b9c3ff",
+                      "on-background": "#191c1f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Inter"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-black/80 h-screen w-full flex flex-col justify-end overflow-hidden antialiased">
+<!-- App Background Simulation (Dimmed) -->
+<div class="absolute inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&amp;w=2564&amp;auto=format&amp;fit=crop')] bg-cover bg-center opacity-20" data-alt="abstract fluid modern background wallpaper with dark tones and subtle blue accents"></div>
+<!-- Bottom Sheet Container -->
+<div class="relative z-10 w-full max-w-md mx-auto bg-primary rounded-t-3xl shadow-2xl flex flex-col transform transition-transform duration-300 translate-y-0">
+<!-- Grabber Handle -->
+<div class="w-full flex justify-center pt-3 pb-4">
+<div class="w-12 h-1.5 bg-surface-tint/40 rounded-full"></div>
+</div>
+<!-- Header -->
+<div class="px-6 flex items-center justify-between pb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<h1 class="font-headline font-semibold text-lg text-on-primary tracking-tight">Synclip</h1>
+</div>
+<button class="text-surface-tint hover:text-on-primary transition-colors text-sm font-medium">
+                Cancel
+            </button>
+</div>
+<!-- Content Canvas -->
+<div class="px-6 pb-8 flex flex-col gap-4">
+<!-- Link Preview Card -->
+<div class="bg-primary-container rounded-xl p-4 flex gap-4 items-start shadow-[0px_4px_20px_rgba(2,4,75,0.06)] ring-1 ring-white/5">
+<div class="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-surface-tint/20 flex items-center justify-center">
+<img alt="Article thumbnail" class="w-full h-full object-cover" data-alt="sleek modern minimal logo for a tech design company on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJWMMI1EgR_uFg62Kn4L004X3_TFETV27eIYAZnm72DDqgLQYwFrtQjkIx5JFoYVx_EcoVYsLNS3668oXoRfO2jfuL_KAibqe223OplUB4a9uRf7fKZHlbYVsgzwc0_TRKpfQ6uqNIQVhwGO0drlW7Ygm9tddTpV_r4eJ_UAx4mRftcnt4f63KMAP3AF1Ykh20Jhj9JX8KFgXC4d3Cgow478qnwm1vQg6RtmuskZdqyHcTqjPSESNmmWLl5L4hqamq9Edyz2D6D-8"/>
+</div>
+<div class="flex flex-col gap-1 overflow-hidden">
+<span class="font-label text-[10px] uppercase tracking-wider text-primary-fixed-dim">Link</span>
+<h2 class="font-headline text-sm font-medium text-on-primary leading-tight line-clamp-2">
+                        The Evolution of Spatial Interfaces in Modern Operating Systems
+                    </h2>
+<p class="font-body text-xs text-on-primary-container truncate mt-0.5">
+                        design.tech/spatial-interfaces
+                    </p>
+</div>
+</div>
+<!-- Metadata / Organization -->
+<div class="flex items-center justify-between bg-primary-container/50 rounded-xl px-4 py-3 ring-1 ring-white/5">
+<div class="flex items-center gap-2 text-primary-fixed-dim">
+<span class="material-symbols-outlined text-lg">folder</span>
+<span class="font-body text-sm">Save to</span>
+</div>
+<button class="flex items-center gap-1 text-on-primary bg-surface-tint/20 px-3 py-1.5 rounded-full text-xs font-medium hover:bg-surface-tint/40 transition-colors">
+                    Inbox
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<!-- Action Button -->
+<button class="mt-2 w-full bg-secondary hover:bg-secondary-container text-on-secondary font-headline font-medium py-3.5 rounded-full transition-all duration-200 active:scale-95 shadow-lg shadow-secondary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                Save to Synclip
+            </button>
+</div>
+<!-- Bottom Safe Area Spacer -->
+<div class="h-8 w-full bg-primary"></div>
+</div>
+</body></html>

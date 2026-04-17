@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Synclip - Onboarding 2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#02044b",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#bec2ff",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e0e0ff",
+                        "surface-dim": "#d9dade",
+                        "primary-container": "#1a1f5e",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e2e6",
+                        "surface-container-low": "#f2f3f7",
+                        "inverse-on-surface": "#eff1f5",
+                        "tertiary": "#000b40",
+                        "on-tertiary-fixed-variant": "#0034c0",
+                        "secondary-fixed-dim": "#b9c3ff",
+                        "inverse-surface": "#2e3134",
+                        "tertiary-container": "#001b72",
+                        "outline-variant": "#c7c5d1",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary-fixed-variant": "#0034c0",
+                        "inverse-primary": "#bec2ff",
+                        "on-primary-fixed-variant": "#3b4180",
+                        "secondary-container": "#4868f1",
+                        "on-secondary-fixed": "#001257",
+                        "secondary": "#2a4dd7",
+                        "surface-container": "#edeef2",
+                        "surface-container-high": "#e7e8ec",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fd",
+                        "on-surface": "#191c1f",
+                        "on-primary-fixed": "#0d1253",
+                        "surface-container-highest": "#e1e2e6",
+                        "on-surface-variant": "#464650",
+                        "on-tertiary-fixed": "#001257",
+                        "on-primary-container": "#8388cd",
+                        "surface-tint": "#535999",
+                        "secondary-fixed": "#dde1ff",
+                        "surface": "#f8f9fd",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f8f9fd",
+                        "tertiary-fixed": "#dde1ff",
+                        "on-tertiary-container": "#6a84ff",
+                        "outline": "#777681",
+                        "tertiary-fixed-dim": "#b9c3ff",
+                        "on-background": "#191c1f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-primary text-on-primary h-screen w-full flex flex-col overflow-hidden antialiased selection:bg-secondary selection:text-white relative">
+<!-- Top Nav / Back (Suppressed full nav for onboarding, just utility) -->
+<header class="flex justify-between items-center px-6 py-6 w-full z-10 shrink-0">
+<button class="text-on-primary-container hover:text-white transition-colors flex items-center justify-center p-2 rounded-full hover:bg-white/5 active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 300;">arrow_back</span>
+</button>
+<button class="text-sm font-medium text-on-primary-container hover:text-white transition-colors px-4 py-2 rounded-full hover:bg-white/5 active:scale-95">
+            Skip
+        </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col justify-center items-center px-6 pb-24 z-10 w-full max-w-md mx-auto relative overflow-y-auto">
+<!-- Hero Graphic Area (Bento Grid Style) -->
+<div class="w-full grid grid-cols-2 gap-4 mb-10 relative">
+<!-- Decorative glowing backdrop -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-secondary/30 rounded-full blur-[60px] pointer-events-none"></div>
+<!-- Feature 1: Real-time Sync -->
+<div class="col-span-2 bg-primary-container border border-outline-variant/15 rounded-[1.5rem] p-6 flex items-center gap-4 shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center shrink-0 border border-secondary/20 relative">
+<div class="absolute inset-0 bg-secondary/20 rounded-xl animate-pulse"></div>
+<span class="material-symbols-outlined text-secondary text-2xl relative z-10" data-icon="sync" data-weight="fill" style="font-variation-settings: 'FILL' 1;">sync</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-white text-lg">Instant Sync</h3>
+<p class="font-body text-on-primary-container text-sm mt-1 leading-relaxed">Changes flow across all your devices seamlessly.</p>
+</div>
+</div>
+<!-- Feature 2: E2E -->
+<div class="col-span-1 bg-primary-container border border-outline-variant/15 rounded-[1.5rem] p-5 flex flex-col gap-3 shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+<div class="w-10 h-10 rounded-full bg-surface-tint/20 flex items-center justify-center border border-surface-tint/30">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="lock" data-weight="fill" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+<h3 class="font-headline font-medium text-white text-base">E2E Encrypted</h3>
+<p class="font-body text-on-primary-container text-xs">Your data is locked tight.</p>
+</div>
+<!-- Feature 3: Media -->
+<div class="col-span-1 bg-primary-container border border-outline-variant/15 rounded-[1.5rem] p-5 flex flex-col gap-3 shadow-[0_8px_30px_rgb(0,0,0,0.12)] relative overflow-hidden group">
+<!-- Abstract image representation -->
+<div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full bg-gradient-to-br from-tertiary-container to-secondary-container opacity-40 blur-xl group-hover:opacity-60 transition-opacity"></div>
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center border border-secondary-container/30 relative z-10">
+<span class="material-symbols-outlined text-secondary-fixed-dim" data-icon="perm_media" data-weight="fill" style="font-variation-settings: 'FILL' 1;">perm_media</span>
+</div>
+<h3 class="font-headline font-medium text-white text-base relative z-10">Rich Media</h3>
+<p class="font-body text-on-primary-container text-xs relative z-10">Images, links, and code.</p>
+</div>
+</div>
+<!-- Copy/Messaging -->
+<div class="w-full text-center space-y-4">
+<h1 class="font-headline text-3xl font-bold tracking-tight text-white leading-tight">
+                Everything, everywhere. <br/> <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-fixed-dim to-secondary-fixed">Securely.</span>
+</h1>
+<p class="font-body text-on-primary-container text-base px-2">
+                Synclip isn't just text. It's your entire digital workflow securely synchronized across every screen you own.
+            </p>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-primary via-primary/90 to-transparent z-20 pb-8">
+<div class="max-w-md mx-auto flex flex-col items-center gap-6">
+<!-- Progress Indicators -->
+<div class="flex items-center justify-center gap-2">
+<div class="w-2 h-2 rounded-full bg-outline-variant/30"></div>
+<div class="w-6 h-2 rounded-full bg-secondary"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant/30"></div>
+</div>
+<!-- CTA -->
+<button class="w-full py-4 rounded-full bg-gradient-to-r from-secondary to-secondary-container text-white font-semibold text-lg shadow-[0_4px_20px_rgba(42,77,215,0.3)] hover:shadow-[0_6px_25px_rgba(42,77,215,0.4)] active:scale-95 transition-all duration-200">
+                Continue
+            </button>
+</div>
+</div>
+</body></html>

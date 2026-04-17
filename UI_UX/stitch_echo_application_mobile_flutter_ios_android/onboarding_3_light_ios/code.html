@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Synclip - Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#02044b",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#bec2ff",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e0e0ff",
+                        "surface-dim": "#d9dade",
+                        "primary-container": "#1a1f5e",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e2e6",
+                        "surface-container-low": "#f2f3f7",
+                        "inverse-on-surface": "#eff1f5",
+                        "tertiary": "#000b40",
+                        "on-tertiary-fixed-variant": "#0034c0",
+                        "secondary-fixed-dim": "#b9c3ff",
+                        "inverse-surface": "#2e3134",
+                        "tertiary-container": "#001b72",
+                        "outline-variant": "#c7c5d1",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary-fixed-variant": "#0034c0",
+                        "inverse-primary": "#bec2ff",
+                        "on-primary-fixed-variant": "#3b4180",
+                        "secondary-container": "#4868f1",
+                        "on-secondary-fixed": "#001257",
+                        "secondary": "#2a4dd7",
+                        "surface-container": "#edeef2",
+                        "surface-container-high": "#e7e8ec",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fd",
+                        "on-surface": "#191c1f",
+                        "on-primary-fixed": "#0d1253",
+                        "surface-container-highest": "#e1e2e6",
+                        "on-surface-variant": "#464650",
+                        "on-tertiary-fixed": "#001257",
+                        "on-primary-container": "#8388cd",
+                        "surface-tint": "#535999",
+                        "secondary-fixed": "#dde1ff",
+                        "surface": "#f8f9fd",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f8f9fd",
+                        "tertiary-fixed": "#dde1ff",
+                        "on-tertiary-container": "#6a84ff",
+                        "outline": "#777681",
+                        "tertiary-fixed-dim": "#b9c3ff",
+                        "on-background": "#191c1f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased min-h-screen flex items-center justify-center">
+<!-- Mobile Device Container -->
+<div class="relative w-full h-[884px] max-w-[430px] mx-auto bg-surface overflow-hidden flex flex-col shadow-2xl sm:h-[932px] sm:rounded-[2.5rem] sm:border-[8px] sm:border-gray-900">
+<!-- Top Progress Indicators (No TopAppBar for Onboarding) -->
+<div class="pt-12 px-6 flex items-center justify-between z-10 relative">
+<span class="text-sm font-semibold tracking-tight text-primary">Synclip</span>
+<div class="flex gap-1.5">
+<div class="w-2 h-2 rounded-full bg-outline-variant/30"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant/30"></div>
+<div class="w-6 h-2 rounded-full bg-secondary"></div>
+</div>
+</div>
+<!-- Hero Visual Area -->
+<div class="flex-1 flex flex-col items-center justify-center px-8 relative mt-8">
+<!-- Decorative Background Element -->
+<div class="absolute inset-0 flex items-center justify-center opacity-40 pointer-events-none">
+<div class="w-64 h-64 bg-primary-fixed rounded-full blur-3xl"></div>
+<div class="w-48 h-48 bg-secondary-fixed rounded-full blur-3xl absolute translate-x-12 translate-y-12"></div>
+</div>
+<img alt="Device Pairing Illustration" class="w-full max-w-[280px] h-auto object-contain rounded-2xl drop-shadow-2xl z-10 mb-8 mix-blend-multiply" data-alt="Abstract composition of two sleek minimalist smartphones floating in mid-air connected by a glowing soft blue data stream against a clean white backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-w634uIWChmcMHu9Z3k5saIZagjRfHQ49-w-0o5i9BHPpD0lCjsyxizWv2hpowMkTiyvfHzGphw3tKWSOiELv3VtInSdfXrQLOoNavlvV9E5TzcDSYgMqs7h_MLkCY2G77gKpm6YFk6Mm4wYuVbv_fJCcyXauOXJwTNb8zISwNhhRYUFsU5pxRNQ2dgdlED1Ex9v5S0wEmeHzFt1JvkSyP0CcTPBAvIGFPKN_bVl8hCZpr76ll111o4toC9zxZ8ovHZKhi8kMYvQ"/>
+</div>
+<!-- Bottom Action Sheet (Layering Principle) -->
+<div class="bg-surface-container-lowest rounded-t-[2rem] pt-8 pb-12 px-6 shadow-[0px_-8px_30px_rgba(2,4,75,0.04)] flex flex-col z-20 relative">
+<div class="mb-8">
+<h1 class="font-headline text-[2.25rem] font-bold text-primary tracking-tight leading-tight mb-3">Sync your ecosystem.</h1>
+<p class="text-base text-on-surface-variant leading-relaxed">Sign in to connect this device to your fluid archive, or pair instantly with a QR code.</p>
+</div>
+<!-- Action Buttons Container -->
+<div class="flex flex-col gap-4">
+<!-- Secondary Button: Apple Sign In -->
+<button class="w-full h-14 flex items-center justify-center gap-3 bg-transparent border border-outline-variant/20 rounded-full text-on-surface font-semibold hover:bg-surface-container transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">desktop_mac</span>
+<span>Continue with Apple</span>
+</button>
+<!-- Secondary Button: Google Sign In -->
+<button class="w-full h-14 flex items-center justify-center gap-3 bg-transparent border border-outline-variant/20 rounded-full text-on-surface font-semibold hover:bg-surface-container transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mail</span>
+<span>Continue with Google</span>
+</button>
+<!-- Divider -->
+<div class="flex items-center gap-4 py-2">
+<div class="h-px bg-outline-variant/20 flex-1"></div>
+<span class="text-xs font-medium text-outline uppercase tracking-widest">Or</span>
+<div class="h-px bg-outline-variant/20 flex-1"></div>
+</div>
+<!-- Primary CTA: Scan QR -->
+<button class="w-full h-14 flex items-center justify-center gap-3 bg-gradient-to-r from-primary to-primary-container rounded-full text-on-primary font-semibold shadow-lg shadow-primary/20 hover:opacity-90 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span>Scan Pairing Code</span>
+</button>
+</div>
+<!-- Skip Option -->
+<div class="mt-6 flex justify-center">
+<button class="text-sm font-medium text-secondary hover:text-primary transition-colors">Skip for now</button>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Synclip - The Seamless Conduit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#918f9b",
+                        "on-primary-fixed-variant": "#0034c0",
+                        "surface": "#131318",
+                        "tertiary-fixed-dim": "#3cd7ff",
+                        "primary-fixed-dim": "#b9c3ff",
+                        "on-primary": "#00228a",
+                        "inverse-primary": "#2d50d9",
+                        "on-surface": "#e4e1e9",
+                        "surface-tint": "#b9c3ff",
+                        "inverse-surface": "#e4e1e9",
+                        "surface-variant": "#35343a",
+                        "on-background": "#e4e1e9",
+                        "inverse-on-surface": "#303036",
+                        "surface-container-highest": "#35343a",
+                        "secondary-fixed-dim": "#bec2ff",
+                        "secondary-fixed": "#e0e0ff",
+                        "on-secondary-fixed": "#0d1253",
+                        "on-surface-variant": "#c7c5d1",
+                        "on-tertiary-container": "#009bbb",
+                        "background": "#131318",
+                        "on-secondary-fixed-variant": "#3b4180",
+                        "secondary": "#bec2ff",
+                        "on-tertiary-fixed": "#001f27",
+                        "primary-container": "#001b72",
+                        "primary-fixed": "#dde1ff",
+                        "primary": "#b9c3ff",
+                        "on-tertiary-fixed-variant": "#004e5f",
+                        "on-primary-container": "#6a85ff",
+                        "outline-variant": "#464650",
+                        "surface-container-high": "#2a292f",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#1b1b20",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#b4ebff",
+                        "on-secondary": "#242968",
+                        "on-error": "#690005",
+                        "surface-dim": "#131318",
+                        "tertiary": "#3cd7ff",
+                        "on-tertiary": "#003642",
+                        "secondary-container": "#3e4382",
+                        "surface-container": "#1f1f25",
+                        "on-primary-fixed": "#001257",
+                        "surface-bright": "#39383e",
+                        "on-secondary-container": "#aeb3fb",
+                        "tertiary-container": "#002b36",
+                        "surface-container-lowest": "#0e0e13",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-gradient-primary {
+            background: linear-gradient(135deg, #b9c3ff 0%, #001b72 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-zinc-950/70 backdrop-blur-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] transition-colors duration-300">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto font-inter tracking-tight leading-relaxed">
+<!-- Brand -->
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-indigo-300 text-3xl" data-icon="sync_alt">sync_alt</span>
+<span class="text-2xl font-bold tracking-tighter text-white">Synclip</span>
+</div>
+<!-- Links (Desktop) -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-white font-semibold border-b-2 border-indigo-400 pb-1" href="#">Features</a>
+<a class="text-zinc-400 font-medium hover:text-indigo-300 transition-all duration-300 ease-out" href="#">Pricing</a>
+<a class="text-zinc-400 font-medium hover:text-indigo-300 transition-all duration-300 ease-out" href="#">Download</a>
+<a class="text-zinc-400 font-medium hover:text-indigo-300 transition-all duration-300 ease-out" href="#">Docs</a>
+</div>
+<!-- Actions -->
+<div class="hidden md:flex items-center gap-4">
+<a class="text-zinc-400 font-medium hover:text-indigo-300 transition-all duration-300 ease-out" href="#">Sign In</a>
+<a class="bg-gradient-to-r from-primary to-primary-fixed-dim text-on-primary px-5 py-2 rounded-md font-semibold hover:shadow-[0_0_15px_rgba(185,195,255,0.4)] transition-all duration-300 scale-95 opacity-90 hover:scale-100 hover:opacity-100" href="#">Get Started</a>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-zinc-400 hover:text-white">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</nav>
+<main class="flex-grow pt-24 pb-32">
+<!-- Hero Section -->
+<section class="relative max-w-screen-2xl mx-auto px-8 pt-20 pb-32 flex flex-col lg:flex-row items-center gap-16 overflow-hidden">
+<!-- Ambient Glow -->
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-container rounded-full blur-[120px] opacity-30 pointer-events-none"></div>
+<div class="w-full lg:w-1/2 flex flex-col items-start z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-low rounded-full border border-outline-variant/20 mb-8">
+<span class="material-symbols-outlined text-tertiary text-sm" data-icon="bolt">bolt</span>
+<span class="text-sm font-medium text-on-surface-variant tracking-wide">Synclip v2.0 is live</span>
+</div>
+<h1 class="font-headline font-bold text-5xl lg:text-7xl leading-[1.1] tracking-[-0.02em] text-white mb-6">
+                    Copy once. <br/>
+<span class="text-gradient-primary">Paste everywhere.</span>
+</h1>
+<p class="font-body text-xl text-on-surface-variant leading-relaxed mb-10 max-w-lg">
+                    The seamless conduit for your digital workflow. Sync your clipboard instantly across all devices with zero configuration.
+                </p>
+<div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+<button class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-primary to-primary-fixed-dim text-on-primary rounded-md font-semibold text-lg hover:shadow-[0_0_20px_rgba(185,195,255,0.5)] transition-all duration-300">
+                        Download for Mac
+                    </button>
+<button class="w-full sm:w-auto px-8 py-4 bg-transparent border border-outline-variant/30 text-primary rounded-md font-semibold text-lg hover:bg-surface-container-low transition-colors duration-300">
+                        View Documentation
+                    </button>
+</div>
+<div class="mt-8 flex items-center gap-4 text-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-lg" data-icon="check_circle">check_circle</span> macOS</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-lg" data-icon="check_circle">check_circle</span> Windows</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-lg" data-icon="check_circle">check_circle</span> iOS &amp; Android</span>
+</div>
+</div>
+<div class="w-full lg:w-1/2 relative z-10">
+<!-- Abstract Code/Terminal Visualization -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] border border-outline-variant/10 transform rotate-1 hover:rotate-0 transition-transform duration-500">
+<div class="flex items-center gap-2 mb-4 border-b border-surface-container-high pb-4">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<div class="ml-4 text-xs font-mono text-on-surface-variant opacity-50">synclip-terminal</div>
+</div>
+<pre class="font-mono text-sm text-on-surface-variant leading-relaxed overflow-x-auto"><span class="text-tertiary">~</span> $ synclip status
+<span class="text-primary">●</span> Daemon running (v2.0.1)
+<span class="text-tertiary">~</span> $ synclip devices
+  <span class="text-primary">✔</span> MacBook Pro (Active)
+  <span class="text-primary">✔</span> iPhone 14 Pro (Connected)
+  <span class="text-surface-variant">○</span> Windows Desktop (Offline)
+<span class="text-tertiary">~</span> $ tail -f ~/.synclip/log
+[14:02:31] Copied: "function init() {..."
+[14:02:32] Synced to iPhone 14 Pro
+[14:05:10] Pasted from MacBook Pro
+<span class="animate-pulse">_</span>
+                    </pre>
+</div>
+<!-- Floating Element -->
+<div class="absolute -bottom-10 -left-10 bg-surface-container-high/80 backdrop-blur-xl p-4 rounded-xl border border-outline-variant/20 shadow-[0_40px_80px_rgba(0,0,0,0.5)] flex items-center gap-4">
+<div class="bg-primary-container p-3 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="content_copy">content_copy</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-white">Snippet Copied</p>
+<p class="text-xs text-on-surface-variant">Synced to 2 devices</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="max-w-screen-2xl mx-auto px-8 py-24 relative">
+<div class="mb-16 max-w-2xl">
+<h2 class="font-headline font-bold text-3xl lg:text-4xl text-white mb-4">Invisible utility. <br/>Infinite capability.</h2>
+<p class="font-body text-lg text-on-surface-variant leading-relaxed">Designed to disappear into your workflow until the exact moment you need it.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Large Card -->
+<div class="md:col-span-2 bg-surface-container-low rounded-xl p-8 hover:bg-surface-container-high transition-colors duration-300 flex flex-col justify-between group">
+<div class="mb-12">
+<span class="material-symbols-outlined text-4xl text-tertiary mb-6 block" data-icon="bolt">bolt</span>
+<h3 class="font-headline font-semibold text-2xl text-white mb-2">Zero-Latency Sync</h3>
+<p class="text-on-surface-variant leading-relaxed max-w-md">Our custom protocol ensures your clipboard history is available across all your devices before you even switch screens.</p>
+</div>
+<div class="h-40 w-full rounded-lg bg-surface-container-lowest border border-outline-variant/10 overflow-hidden relative">
+<!-- Visual representation of sync -->
+<div class="absolute inset-0 flex items-center justify-center gap-8">
+<div class="w-16 h-16 bg-surface-container rounded-lg flex items-center justify-center border border-outline-variant/20 group-hover:border-tertiary/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-tertiary" data-icon="laptop_mac">laptop_mac</span>
+</div>
+<div class="h-px w-24 bg-gradient-to-r from-transparent via-tertiary/50 to-transparent relative">
+<div class="absolute top-1/2 left-0 -translate-y-1/2 w-2 h-2 rounded-full bg-tertiary blur-[2px] animate-[pulse_1s_ease-in-out_infinite]"></div>
+</div>
+<div class="w-16 h-16 bg-surface-container rounded-lg flex items-center justify-center border border-outline-variant/20 group-hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary" data-icon="smartphone">smartphone</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Small Card 1 -->
+<div class="bg-surface-container-low rounded-xl p-8 hover:bg-surface-container-high transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl text-primary mb-6 block" data-icon="encrypted">encrypted</span>
+<h3 class="font-headline font-semibold text-xl text-white mb-2">End-to-End Encrypted</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm">Your snippets are encrypted locally before leaving your device. We never see your data.</p>
+</div>
+<!-- Small Card 2 -->
+<div class="bg-surface-container-low rounded-xl p-8 hover:bg-surface-container-high transition-colors duration-300">
+<span class="material-symbols-outlined text-3xl text-secondary mb-6 block" data-icon="history">history</span>
+<h3 class="font-headline font-semibold text-xl text-white mb-2">Infinite History</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm">Search through months of clipboard history instantly with our highly optimized local database.</p>
+</div>
+<!-- Large Card 2 -->
+<div class="md:col-span-2 bg-surface-container-low rounded-xl p-8 hover:bg-surface-container-high transition-colors duration-300 relative overflow-hidden">
+<div class="absolute right-0 top-0 w-64 h-full bg-gradient-to-l from-primary-container/20 to-transparent pointer-events-none"></div>
+<div class="relative z-10 w-full md:w-2/3">
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim mb-6 block" data-icon="code">code</span>
+<h3 class="font-headline font-semibold text-2xl text-white mb-2">Developer First</h3>
+<p class="text-on-surface-variant leading-relaxed mb-6">Built for terminal lovers. Access your clipboard via CLI, format JSON on the fly, and strip rich text automatically.</p>
+<div class="bg-surface-container-lowest p-4 rounded-lg font-mono text-sm text-on-surface-variant border border-outline-variant/10">
+                            &gt; synclip get --last --format json <br/>
+<span class="text-tertiary">{"status": "success", "data": "..."}</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-zinc-800/50 bg-zinc-950 mt-auto relative z-10">
+<!-- Tonal overlay to match surface-container-lowest intent from JSON -->
+<div class="absolute inset-0 bg-surface-container-lowest/50 pointer-events-none mix-blend-overlay"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 px-8 py-16 max-w-7xl mx-auto relative z-10">
+<!-- Brand Column -->
+<div class="flex flex-col gap-4">
+<span class="text-xl font-black tracking-tighter text-zinc-100">Synclip</span>
+<p class="font-inter text-sm tracking-wide text-zinc-500">
+                    © 2024 Synclip. The seamless conduit for your digital workflow.
+                </p>
+</div>
+<!-- Links Columns -->
+<div class="flex flex-col gap-3">
+<a class="font-inter text-sm tracking-wide text-zinc-500 hover:text-white transition-colors duration-200 hover:underline decoration-zinc-700 underline-offset-4" href="#">Features</a>
+<a class="font-inter text-sm tracking-wide text-zinc-500 hover:text-white transition-colors duration-200 hover:underline decoration-zinc-700 underline-offset-4" href="#">Pricing</a>
+<a class="font-inter text-sm tracking-wide text-zinc-500 hover:text-white transition-colors duration-200 hover:underline decoration-zinc-700 underline-offset-4" href="#">Download</a>
+</div>
+<div class="flex flex-col gap-3">
+<a class="font-inter text-sm tracking-wide text-zinc-500 hover:text-white transition-colors duration-200 hover:underline decoration-zinc-700 underline-offset-4" href="#">Security</a>
+<a class="font-inter text-sm tracking-wide text-zinc-500 hover:text-white transition-colors duration-200 hover:underline decoration-zinc-700 underline-offset-4" href="#">Privacy</a>
+<a class="font-inter text-sm tracking-wide text-zinc-500 hover:text-white transition-colors duration-200 hover:underline decoration-zinc-700 underline-offset-4" href="#">Terms</a>
+</div>
+<!-- Social/Status (implied) -->
+<div class="flex flex-col gap-4 items-start lg:items-end">
+<div class="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-full border border-outline-variant/10">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-xs text-zinc-400 font-medium">All systems operational</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

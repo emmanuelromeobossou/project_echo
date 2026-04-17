@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Item Detail - Synclip</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#02044b",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#bec2ff",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e0e0ff",
+                        "surface-dim": "#d9dade",
+                        "primary-container": "#1a1f5e",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e2e6",
+                        "surface-container-low": "#f2f3f7",
+                        "inverse-on-surface": "#eff1f5",
+                        "tertiary": "#000b40",
+                        "on-tertiary-fixed-variant": "#0034c0",
+                        "secondary-fixed-dim": "#b9c3ff",
+                        "inverse-surface": "#2e3134",
+                        "tertiary-container": "#001b72",
+                        "outline-variant": "#c7c5d1",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary-fixed-variant": "#0034c0",
+                        "inverse-primary": "#bec2ff",
+                        "on-primary-fixed-variant": "#3b4180",
+                        "secondary-container": "#4868f1",
+                        "on-secondary-fixed": "#001257",
+                        "secondary": "#2a4dd7",
+                        "surface-container": "#edeef2",
+                        "surface-container-high": "#e7e8ec",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fd",
+                        "on-surface": "#191c1f",
+                        "on-primary-fixed": "#0d1253",
+                        "surface-container-highest": "#e1e2e6",
+                        "on-surface-variant": "#464650",
+                        "on-tertiary-fixed": "#001257",
+                        "on-primary-container": "#8388cd",
+                        "surface-tint": "#535999",
+                        "secondary-fixed": "#dde1ff",
+                        "surface": "#f8f9fd",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f8f9fd",
+                        "tertiary-fixed": "#dde1ff",
+                        "on-tertiary-container": "#6a84ff",
+                        "outline": "#777681",
+                        "tertiary-fixed-dim": "#b9c3ff",
+                        "on-background": "#191c1f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface h-screen flex flex-col font-body antialiased">
+<!-- TopAppBar -->
+<!-- Note: Top nav is present but adjusted for detail view (back button instead of leading icon, suppressed trailing search) -->
+<header class="flex justify-between items-center px-6 py-4 w-full bg-[#edeef2] text-[#02044b] font-['Inter'] font-semibold tracking-tight text-xl no-border tonal-shift flat no-shadows docked full-width top-0">
+<button class="hover:opacity-80 transition-opacity scale-98 active:transition-transform p-2 -ml-2 rounded-full text-slate-500">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<span class="font-bold">Synclip</span>
+<button class="hover:opacity-80 transition-opacity scale-98 active:transition-transform p-2 -mr-2 rounded-full text-slate-500">
+<span class="material-symbols-outlined text-[24px]">more_vert</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto px-6 pt-6 pb-32">
+<!-- Metadata Header -->
+<div class="mb-6 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="bg-surface-container-highest p-1.5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">image</span>
+</div>
+<span class="text-label-md font-medium text-on-surface-variant tracking-wide">IMAGE CLIP</span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container px-2 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse shadow-[0_0_4px_rgba(42,77,215,0.8)]"></span>
+<span class="text-[10px] font-semibold text-secondary tracking-widest uppercase">Synced</span>
+</div>
+</div>
+<h1 class="text-title-md font-bold text-on-surface leading-tight mt-1">Design System Inspiration Board</h1>
+<p class="text-label-md text-outline mt-1">Copied from <span class="font-semibold text-on-surface-variant">Figma</span> • Today, 10:42 AM</p>
+</div>
+<!-- Content Payload (Bento Style Card) -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0px_4px_20px_rgba(2,4,75,0.03)] mb-8 transition-transform duration-200 active:scale-[0.98] active:bg-surface-container-high border border-outline-variant/15">
+<div class="rounded-lg overflow-hidden relative group">
+<img alt="Abstract modern architectural design with deep blue shadows and sharp diagonal lines, minimal soft lighting" class="w-full h-auto object-cover rounded-lg" data-alt="Abstract modern architectural design with deep blue shadows and sharp diagonal lines, minimal soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD53mbmMNgvfYaDsL40Le8nRsoIYxcdvwnECgDwsh2Zovr5aaq2jNncFH6RNk7hv3GM7SoFp6MASG-KTOnZbG9X1Aa5QUYxsqkPzYIbb2gxlynF55bjC2PgL0D63O07UTVPD6ThejtbAm_Bl5ri55FcwTXyfHvkJxtbruwX_JNYMpaZnoQI0rFozcxTAtC-h6Gg6alO2zzwL6K6Hcnqm8vzDb1bM9VBwXol7RSZwZLUxgtxNeUVxymbIM9QlMfwoaVa9RTHUiDDT0g"/>
+<div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-300 pointer-events-none"></div>
+</div>
+<div class="mt-4 flex items-center justify-between text-sm text-on-surface-variant px-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-outline">devices</span>
+<span>Available on 3 devices</span>
+</div>
+<span class="font-mono text-[11px] text-outline bg-surface-container px-2 py-1 rounded-md">2.4 MB</span>
+</div>
+</div>
+<!-- Action Panel -->
+<div class="grid grid-cols-4 gap-3">
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-gradient-to-b from-primary to-primary-container text-on-primary rounded-xl shadow-[0px_4px_20px_rgba(2,4,75,0.1)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">content_copy</span>
+<span class="text-[11px] font-medium tracking-wide">Copy</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-surface-container-lowest border border-outline-variant/20 text-on-surface rounded-xl active:scale-95 transition-transform hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant">share</span>
+<span class="text-[11px] font-medium tracking-wide text-on-surface-variant">Share</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-surface-container-lowest border border-outline-variant/20 text-on-surface rounded-xl active:scale-95 transition-transform hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-on-surface-variant">push_pin</span>
+<span class="text-[11px] font-medium tracking-wide text-on-surface-variant">Pin</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-3 bg-error-container/30 border border-error/10 text-error rounded-xl active:scale-95 transition-transform hover:bg-error-container/50">
+<span class="material-symbols-outlined text-error">delete</span>
+<span class="text-[11px] font-medium tracking-wide">Delete</span>
+</button>
+</div>
+<!-- Metadata Details Section -->
+<div class="mt-8 bg-surface-container-lowest rounded-xl p-5 shadow-[0px_4px_20px_rgba(2,4,75,0.02)] border border-outline-variant/10">
+<h3 class="text-label-md font-bold text-on-surface-variant uppercase tracking-wider mb-4">Clip Details</h3>
+<ul class="space-y-3 text-sm">
+<li class="flex justify-between items-center border-b border-surface-variant pb-2">
+<span class="text-outline">Resolution</span>
+<span class="text-on-surface font-medium font-mono">2400 x 1600</span>
+</li>
+<li class="flex justify-between items-center border-b border-surface-variant pb-2">
+<span class="text-outline">Device Origin</span>
+<span class="text-on-surface font-medium flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline">laptop_mac</span>
+                         MacBook Pro
+                     </span>
+</li>
+<li class="flex justify-between items-center">
+<span class="text-outline">Tags</span>
+<div class="flex gap-2">
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider">Design</span>
+<span class="bg-surface-container text-on-surface-variant px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider">Ref</span>
+</div>
+</li>
+</ul>
+</div>
+</main>
+<!-- BottomNavBar suppressed for detail view as per Semantic Shell Mandate (Linear/Transactional/Task-Focused departure) -->
+</body></html>

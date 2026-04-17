@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Synclip Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#1b1b1d",
+                        "tertiary-fixed": "#ffdbcb",
+                        "error-container": "#93000a",
+                        "on-error": "#690005",
+                        "on-secondary": "#242968",
+                        "tertiary": "#ffb692",
+                        "surface-dim": "#131315",
+                        "secondary-container": "#3e4382",
+                        "on-tertiary": "#522205",
+                        "surface-container": "#1f1f21",
+                        "on-primary-fixed": "#001257",
+                        "on-secondary-container": "#aeb3fb",
+                        "surface-bright": "#39393b",
+                        "tertiary-container": "#461900",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-lowest": "#0e0e10",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "on-primary-fixed-variant": "#0034c0",
+                        "surface": "#131315",
+                        "outline": "#918f9b",
+                        "on-surface": "#e4e2e4",
+                        "primary-fixed-dim": "#b9c3ff",
+                        "on-primary": "#00228a",
+                        "inverse-primary": "#2d50d9",
+                        "surface-tint": "#b9c3ff",
+                        "inverse-surface": "#e4e2e4",
+                        "surface-variant": "#353437",
+                        "surface-container-highest": "#353437",
+                        "inverse-on-surface": "#303032",
+                        "on-background": "#e4e2e4",
+                        "secondary-fixed": "#e0e0ff",
+                        "secondary-fixed-dim": "#bec2ff",
+                        "on-surface-variant": "#c7c5d1",
+                        "on-secondary-fixed": "#0d1253",
+                        "on-tertiary-container": "#c37d59",
+                        "background": "#131315",
+                        "secondary": "#bec2ff",
+                        "on-secondary-fixed-variant": "#3b4180",
+                        "primary-container": "#001b72",
+                        "on-tertiary-fixed": "#341100",
+                        "primary": "#b9c3ff",
+                        "primary-fixed": "#dde1ff",
+                        "on-primary-container": "#6a85ff",
+                        "outline-variant": "#464650",
+                        "surface-container-high": "#2a2a2c",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed-variant": "#6e3819"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {},
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: transparent; /* For the "window" feel */
+        }
+        
+        /* Simulating the 600x500 window the user requested */
+        .app-window {
+            width: 600px;
+            height: 500px;
+            margin: 2rem auto;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(145, 143, 155, 0.15); /* Ghost Border */
+        }
+
+        .glass-panel {
+            background: rgba(31, 31, 33, 0.7); /* surface-container with 70% opacity */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex items-center justify-center p-4">
+<!-- The App Window -->
+<main class="app-window bg-surface flex flex-col relative text-on-surface">
+<!-- Subtle Top Drag Handle / MacOS Style Bar -->
+<div class="h-8 w-full bg-surface-container-low flex items-center px-4 shrink-0">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+</div>
+<div class="flex-1 text-center font-label text-[0.6875rem] text-on-surface-variant tracking-wider uppercase opacity-50">
+                Synclip Setup
+            </div>
+</div>
+<!-- Content Canvas -->
+<div class="flex-1 relative overflow-hidden flex">
+<!-- Step 1: Welcome (Foreground) -->
+<section class="absolute inset-0 flex flex-col items-center justify-center p-12 z-10 bg-surface/95 backdrop-blur-sm transition-opacity duration-500">
+<!-- Logo Marker -->
+<div class="w-20 h-20 rounded-xl bg-secondary-container flex items-center justify-center mb-8 shadow-[0px_20px_50px_rgba(0,0,0,0.4)]">
+<span class="material-symbols-outlined text-[2.5rem] text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">
+                        sync
+                    </span>
+</div>
+<div class="text-center space-y-3 mb-10">
+<h1 class="font-headline text-2xl font-bold tracking-tight text-on-surface">Welcome to Synclip</h1>
+<p class="font-body text-[0.875rem] text-on-surface-variant max-w-xs mx-auto">Sync everything, everywhere.</p>
+</div>
+<!-- Google Sign In Button -->
+<button class="w-full max-w-[280px] h-12 rounded-lg bg-surface-container-high hover:bg-surface-bright transition-colors flex items-center justify-center gap-3 px-4 shadow-[0px_10px_20px_rgba(0,0,0,0.2)]">
+<img alt="Google Logo" class="w-5 h-5" data-alt="Google G Logo icon vector clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX7IQ0gtCBMvQ89GvJOmPYiC6i_NAWEcw8ljXyd1pBe__srzxwLcQ8dSxKgafZunto_cpXQyOl3n2UyZ6Hie95QH9JORCz4NXzT2a-Zw5bkRfKuourCawVUQuGASCWJq2fvnMKU4QL3DE84z6-hyxYv71W0pNbnaBmRqqyrwmzwEkpJILC_ZTCSAaZcCBb0XxekFXxyp31mSGqUWyGFGTyMPIyBlGKQR2XDr72gRBcw18SeKQk6MZhnQlL6F53gIlGxuOucVxH24o"/>
+<span class="font-label text-[0.875rem] font-medium text-on-surface">Sign in with Google</span>
+</button>
+</section>
+<!-- Step 3 Preview: Pair Devices (Background / Peeking) -->
+<!-- In a real app, this would be hidden until step 3, but showing it as a 'preview' per requirements -->
+<section class="absolute inset-0 translate-x-[90%] opacity-30 flex flex-col items-center justify-center p-12 z-0 pointer-events-none scale-95 origin-left">
+<div class="w-full h-full glass-panel rounded-xl border border-outline-variant/15 flex flex-col items-center justify-center p-8">
+<span class="material-symbols-outlined text-3xl text-primary mb-4" style="font-variation-settings: 'FILL' 1;">
+                        devices
+                    </span>
+<h2 class="font-headline text-xl font-semibold mb-2">Pair your devices</h2>
+<p class="font-body text-[0.875rem] text-on-surface-variant text-center mb-8">Scan the code to link this instance.</p>
+<!-- Fake QR -->
+<div class="w-32 h-32 bg-surface-container-highest rounded-DEFAULT p-2 mb-6">
+<div class="w-full h-full border-2 border-dashed border-outline-variant rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant">qr_code_scanner</span>
+</div>
+</div>
+<div class="font-label text-[0.6875rem] tracking-widest text-primary uppercase">
+                        Or use Pairing Code
+                    </div>
+</div>
+</section>
+</div>
+</main>
+</body></html>
