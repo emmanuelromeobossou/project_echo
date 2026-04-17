@@ -1,0 +1,8 @@
+# Racine monorepo — les .gitignore par projet se trouvent dans chaque sous-dossier.
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log

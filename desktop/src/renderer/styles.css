@@ -1,0 +1,136 @@
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #131318;
+  --surface: #1f1f25;
+  --surface-low: #1b1b20;
+  --surface-high: #2a292f;
+  --text: #e4e1e9;
+  --muted: #c7c5d1;
+  --primary: #b9c3ff;
+  --tertiary: #3cd7ff;
+  --border: rgba(70, 70, 80, 0.5);
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+}
+
+.titlebar {
+  -webkit-app-region: drag;
+  height: 38px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-low);
+}
+
+.brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+}
+
+.logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--tertiary));
+}
+
+.status {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tertiary);
+  box-shadow: 0 0 6px var(--tertiary);
+}
+
+main {
+  padding: 12px 16px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+  margin-bottom: 12px;
+}
+
+.toolbar input {
+  flex: 1;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  outline: none;
+}
+
+.toolbar input:focus { border-color: var(--primary); }
+
+.toolbar button {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 32px;
+  cursor: pointer;
+}
+
+.toolbar button:hover { background: var(--surface-high); color: var(--text); }
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history .empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 32px 0;
+}
+
+.item {
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.item:hover { background: var(--surface); }
+
+.item-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.item-content {
+  max-height: 3.3em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}

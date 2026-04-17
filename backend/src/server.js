@@ -1,0 +1,42 @@
+require('dotenv').config()
+
+const express = require('express')
+const { createServer } = require('http')
+const cors = require('cors')
+const helmet = require('helmet')
+const morgan = require('morgan')
+
+const { setupWebSocket } = require('./websocket')
+const authRoutes = require('./api/routes/auth.routes')
+const clipboardRoutes = require('./api/routes/clipboard.routes')
+const deviceRoutes = require('./api/routes/device.routes')
+const uploadRoutes = require('./api/routes/upload.routes')
+const errorHandler = require('./api/middleware/error.middleware')
+
+const app = express()
+const httpServer = createServer(app)
+
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean)
+
+app.use(helmet())
+app.use(cors({ origin: allowedOrigins.length ? allowedOrigins : true, credentials: true }))
+app.use(express.json({ limit: '10mb' }))
+app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'))
+
+app.get('/health', (_req, res) => res.json({ status: 'ok', ts: Date.now() }))
+
+app.use('/api/auth', authRoutes)
+app.use('/api/clipboard', clipboardRoutes)
+app.use('/api/devices', deviceRoutes)
+app.use('/api/upload', uploadRoutes)
+
+app.use(errorHandler)
+
+setupWebSocket(httpServer, { allowedOrigins })
+
+const PORT = process.env.PORT || 3000
+httpServer.listen(PORT, () => {
+  console.log(`[echo] API + WebSocket listening on :${PORT}`)
+})
+
+module.exports = { app, httpServer }

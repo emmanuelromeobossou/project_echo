@@ -1,0 +1,37 @@
+# Dépendances
+node_modules/
+
+# Builds
+dist/
+out/
+release/
+*.dmg
+*.exe
+*.AppImage
+*.deb
+*.rpm
+*.snap
+*.zip
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Éditeurs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Electron runtime
+.electron-builder/
+electron-builder.yaml.local
