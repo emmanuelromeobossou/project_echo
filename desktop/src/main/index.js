@@ -10,7 +10,7 @@ try {
 } catch { /* dotenv optional in packaged builds */ }
 
 const { setupTray, refreshTray } = require('./tray')
-const { startClipboardWatcher, stopClipboardWatcher, onClipboardReceived } = require('./clipboard')
+const { startClipboardWatcher, stopClipboardWatcher, onClipboardReceived, fetchAndDecryptBlob } = require('./clipboard')
 const { connectWebSocket, disconnectWebSocket, getSocket } = require('./websocket')
 const store = require('./store')
 const i18n = require('./i18n')
@@ -139,6 +139,11 @@ function makePreview(item) {
 
 function hydrate(item) {
   if (item.type !== 'image') return item
+  // Items captured locally or received from a peer already carry the plain
+  // thumbnail when they land in the store. Legacy items only have the
+  // encrypted data URL inline in `content` and need to be decrypted on read.
+  if (item.thumbnail) return item
+  if (item.fileUrl) return item
   try {
     return { ...item, thumbnail: decrypt(item.content) }
   } catch {
@@ -172,13 +177,23 @@ function startSync() {
   const offline = token === 'anonymous' || process.env.ECHO_OFFLINE === '1'
   if (!offline) {
     const socket = connectWebSocket(token)
-    socket.on('clipboard:receive', onClipboardReceived)
+    socket.on('clipboard:receive', async (item) => {
+      try {
+        const enriched = await onClipboardReceived(item)
+        pushItemToRenderer(enriched || item)
+      } catch (err) {
+        console.error('[sync] receive failed:', err.message)
+      }
+    })
   }
 
   startClipboardWatcher((item) => {
     const { autoSync = true } = store.get('settings', {})
     const currentlyOffline = syncToken === 'anonymous' || process.env.ECHO_OFFLINE === '1'
-    if (!currentlyOffline && autoSync) getSocket()?.emit('clipboard:push', item)
+    if (!currentlyOffline && autoSync) {
+      const { thumbnail, ...payload } = item
+      getSocket()?.emit('clipboard:push', payload)
+    }
     pushItemToRenderer(item)
   })
   syncRunning = true
@@ -309,11 +324,16 @@ ipcMain.handle('clipboard:remove', async (_e, id) => {
 ipcMain.handle('clipboard:get-plain', async (_e, id) => {
   const it = store.get('history', []).find((x) => x.id === id)
   if (!it) return null
+  const meta = { type: it.type, metadata: it.metadata, timestamp: it.timestamp, favorite: !!it.favorite, name: it.name || null }
   try {
+    if (it.type === 'image' && it.fileUrl) {
+      const buf = await fetchAndDecryptBlob(it.fileUrl)
+      return { ...meta, plain: `data:${it.mimeType || 'image/png'};base64,${buf.toString('base64')}` }
+    }
     const plain = decrypt(it.content)
-    return { type: it.type, plain, metadata: it.metadata, timestamp: it.timestamp, favorite: !!it.favorite, name: it.name || null }
+    return { ...meta, plain }
   } catch {
-    return { type: it.type, plain: null, metadata: it.metadata, timestamp: it.timestamp, favorite: !!it.favorite, name: it.name || null, error: 'decrypt-failed' }
+    return { ...meta, plain: null, error: 'decrypt-failed' }
   }
 })
 
@@ -321,11 +341,15 @@ ipcMain.handle('clipboard:copy-item', async (_e, id) => {
   const it = store.get('history', []).find((x) => x.id === id)
   if (!it) return false
   try {
-    const plain = decrypt(it.content)
     if (it.type === 'image') {
-      clipboard.writeImage(nativeImage.createFromDataURL(plain))
+      if (it.fileUrl) {
+        const buf = await fetchAndDecryptBlob(it.fileUrl)
+        clipboard.writeImage(nativeImage.createFromBuffer(buf))
+      } else {
+        clipboard.writeImage(nativeImage.createFromDataURL(decrypt(it.content)))
+      }
     } else {
-      clipboard.writeText(plain)
+      clipboard.writeText(decrypt(it.content))
     }
     return true
   } catch {

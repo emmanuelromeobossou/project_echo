@@ -16,7 +16,12 @@ class WebSocketService {
 
   WebSocketService(this._encryption);
 
+  bool get isConnected => _socket?.connected ?? false;
+
   void connect({required String url, required String token}) {
+    // Tear down any prior connection so a new token doesn't end up racing
+    // against the previous socket (e.g. after magic-code login).
+    _socket?.dispose();
     _socket = IO.io(
       url,
       IO.OptionBuilder()
@@ -42,7 +47,7 @@ class WebSocketService {
     });
   }
 
-  void pushClipboard({
+  void pushText({
     required ClipboardItemType type,
     required String plaintext,
     Map<String, dynamic> metadata = const {},
@@ -56,10 +61,30 @@ class WebSocketService {
     });
   }
 
+  void pushFile({
+    required ClipboardItemType type,
+    required String fileUrl,
+    required int fileSize,
+    required String mimeType,
+    String? fileKey,
+    Map<String, dynamic> metadata = const {},
+  }) {
+    final socket = _socket;
+    if (socket == null || !socket.connected) return;
+    socket.emit('clipboard:push', {
+      'type': type.name,
+      'fileUrl': fileUrl,
+      if (fileKey != null) 'fileKey': fileKey,
+      'fileSize': fileSize,
+      'mimeType': mimeType,
+      'metadata': metadata,
+    });
+  }
+
   void sendHeartbeat() => _socket?.emit('device:heartbeat');
 
   void disconnect() {
-    _socket?.disconnect();
+    _socket?.dispose();
     _socket = null;
   }
 

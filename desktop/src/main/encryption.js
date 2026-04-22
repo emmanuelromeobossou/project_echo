@@ -31,6 +31,29 @@ function decrypt(payload) {
   return plaintext.toString('utf8')
 }
 
+// Encrypt arbitrary bytes (images, files) into a single binary blob
+// layout: [12-byte IV][ciphertext][16-byte GCM tag]. Returned as a Buffer
+// ready to upload as-is to object storage.
+function encryptBuffer(buffer) {
+  const key = getOrCreateKey()
+  const iv = crypto.randomBytes(12)
+  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv)
+  const ciphertext = Buffer.concat([cipher.update(buffer), cipher.final()])
+  const tag = cipher.getAuthTag()
+  return Buffer.concat([iv, ciphertext, tag])
+}
+
+function decryptBuffer(blob) {
+  const buffer = Buffer.isBuffer(blob) ? blob : Buffer.from(blob)
+  const iv = buffer.subarray(0, 12)
+  const tag = buffer.subarray(buffer.length - 16)
+  const ciphertext = buffer.subarray(12, buffer.length - 16)
+  const key = getOrCreateKey()
+  const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv)
+  decipher.setAuthTag(tag)
+  return Buffer.concat([decipher.update(ciphertext), decipher.final()])
+}
+
 function keyFingerprint() {
   const key = getOrCreateKey()
   return crypto.createHash('sha256').update(key).digest('hex').slice(0, 16).toUpperCase().match(/.{1,4}/g).join(' ')
@@ -42,4 +65,4 @@ function rotateKey() {
   return Buffer.from(fresh, 'base64')
 }
 
-module.exports = { encrypt, decrypt, keyFingerprint, rotateKey }
+module.exports = { encrypt, decrypt, encryptBuffer, decryptBuffer, keyFingerprint, rotateKey }

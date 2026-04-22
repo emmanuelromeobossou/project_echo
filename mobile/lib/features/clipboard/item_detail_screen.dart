@@ -22,20 +22,21 @@ class ItemDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(item.type.name),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.copy),
-            onPressed: () {
-              Clipboard.setData(ClipboardData(text: item.content));
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l10n.t('history.copied'))),
-              );
-            },
-          ),
+          if (item.content != null)
+            IconButton(
+              icon: const Icon(Icons.copy),
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: item.content!));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l10n.t('history.copied'))),
+                );
+              },
+            ),
         ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: SelectableText(item.content),
+        child: SelectableText(item.content ?? item.fileUrl ?? ''),
       ),
     );
   }

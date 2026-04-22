@@ -15,7 +15,11 @@ module.exports = function registerClipboardHandlers(io, socket) {
         userId,
         deviceId,
         type: data.type,
-        content: data.content,
+        content: data.content || null,
+        fileUrl: data.fileUrl || null,
+        fileKey: data.fileKey || null,
+        fileSize: data.fileSize || null,
+        mimeType: data.mimeType || null,
         metadata: data.metadata || {},
         timestamp: Date.now(),
         ttl: data.ttl || DEFAULT_TTL
@@ -25,14 +29,17 @@ module.exports = function registerClipboardHandlers(io, socket) {
         redis.setex(`clip:${item.id}`, item.ttl, JSON.stringify(item)),
         db.query(
           `INSERT INTO clipboard_items
-             (id, user_id, device_id, type, content_encrypted, metadata, expires_at)
-           VALUES ($1, $2, $3, $4, $5, $6::jsonb, NOW() + ($7::int * INTERVAL '1 second'))`,
+             (id, user_id, device_id, type, content_encrypted, file_url, file_size, mime_type, metadata, expires_at)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, NOW() + ($10::int * INTERVAL '1 second'))`,
           [
             item.id,
             userId,
             deviceId,
             item.type,
             item.content,
+            item.fileUrl,
+            item.fileSize,
+            item.mimeType,
             JSON.stringify(item.metadata),
             item.ttl
           ]
@@ -59,7 +66,7 @@ module.exports = function registerClipboardHandlers(io, socket) {
       }
       // Redis empty or expired → fall back to Postgres (persistent store).
       const { rows } = await db.query(
-        `SELECT id, device_id, type, content_encrypted, metadata,
+        `SELECT id, device_id, type, content_encrypted, file_url, file_size, mime_type, metadata,
                 EXTRACT(EPOCH FROM created_at) * 1000 AS timestamp,
                 GREATEST(0, EXTRACT(EPOCH FROM (expires_at - NOW())))::int AS ttl
            FROM clipboard_items
@@ -74,6 +81,9 @@ module.exports = function registerClipboardHandlers(io, socket) {
         deviceId: r.device_id,
         type: r.type,
         content: r.content_encrypted,
+        fileUrl: r.file_url,
+        fileSize: r.file_size ? Number(r.file_size) : null,
+        mimeType: r.mime_type,
         metadata: r.metadata || {},
         timestamp: Number(r.timestamp),
         ttl: r.ttl

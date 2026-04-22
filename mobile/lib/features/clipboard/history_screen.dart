@@ -62,12 +62,22 @@ class _ClipboardTile extends StatelessWidget {
     }
   }
 
+  String _previewLabel(ClipboardItem item) {
+    if (item.content != null && item.content!.isNotEmpty) return item.content!;
+    if (item.fileUrl != null) {
+      final size = item.fileSize;
+      final label = item.type.name;
+      return size != null ? '$label · ${(size / 1024).toStringAsFixed(1)} KB' : label;
+    }
+    return item.type.name;
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListTile(
       leading: Icon(_icon),
       title: Text(
-        item.content,
+        _previewLabel(item),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),

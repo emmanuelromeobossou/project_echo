@@ -23,7 +23,7 @@ class ClipboardService {
     final text = data?.text;
     if (text == null || text.isEmpty || text == _lastText) return;
     _lastText = text;
-    _ws.pushClipboard(
+    _ws.pushText(
       type: _isUrl(text) ? ClipboardItemType.url : ClipboardItemType.text,
       plaintext: text,
     );
