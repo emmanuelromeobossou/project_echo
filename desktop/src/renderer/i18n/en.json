@@ -12,9 +12,32 @@
   "onboarding": {
     "welcome": "Welcome to Echo",
     "subtitle": "Sync your clipboard everywhere, end-to-end.",
-    "google": "Sign in with Google",
+    "emailLabel": "Your email address",
+    "emailPlaceholder": "you@example.com",
+    "sendCode": "Email me a code",
+    "codeIntro": "We just emailed you a 6-digit code. Enter it below to sign in.",
+    "codeIntroTtl": "6-digit code sent by email. It expires in {minutes} minutes.",
+    "codePlaceholder": "000000",
+    "verify": "Sign in",
+    "changeEmail": "Change email",
+    "resend": "Resend code",
     "skip": "Continue without an account",
-    "hint": "AES-256-GCM encryption enabled by default. Your key never leaves your devices."
+    "hint": "AES-256-GCM encryption enabled by default. Your key never leaves your devices.",
+    "errors": {
+      "email_invalid": "Invalid email address.",
+      "code_format": "The code must be 6 digits.",
+      "network": "Could not reach the server. Check your connection.",
+      "request_failed": "Could not send the code. Try again.",
+      "verify_failed": "Verification failed. Try again.",
+      "validation_failed": "The provided data is invalid.",
+      "mail_send_failed": "We could not send the email. Try again in a moment.",
+      "code_invalid": "This code is incorrect.",
+      "code_expired": "This code has expired. Request a new one.",
+      "code_consumed": "This code has already been used.",
+      "code_no_code": "No pending code for this email. Request one first.",
+      "code_too_many_attempts": "Too many attempts. Request a new code.",
+      "rate_limited": "Too many requests. Wait a few minutes."
+    }
   },
   "preview": {
     "copy": "Copy",

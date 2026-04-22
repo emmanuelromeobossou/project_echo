@@ -40,14 +40,138 @@ async function boot() {
   }
 }
 
-document.getElementById('btn-google').addEventListener('click', async () => {
-  await window.echo.saveToken('dev-token')
-  setView('app')
-  await refresh()
-  await hydrateSettings()
+// --- Onboarding: passwordless email-code flow ---
+const authStepEmail = document.getElementById('auth-step-email')
+const authStepCode = document.getElementById('auth-step-code')
+const authEmailInput = document.getElementById('auth-email')
+const authCodeInput = document.getElementById('auth-code')
+const authEmailError = document.getElementById('auth-email-error')
+const authCodeError = document.getElementById('auth-code-error')
+const authEmailEcho = document.getElementById('auth-email-echo')
+const authCodeInfo = document.getElementById('auth-code-info')
+const btnRequestCode = document.getElementById('btn-request-code')
+const btnVerifyCode = document.getElementById('btn-verify-code')
+const btnBackEmail = document.getElementById('btn-back-email')
+const btnResendCode = document.getElementById('btn-resend-code')
+const btnSkip = document.getElementById('btn-skip')
+
+let pendingEmail = null
+
+function showAuthError(el, message) {
+  if (!el) return
+  if (message) {
+    el.textContent = message
+    el.hidden = false
+  } else {
+    el.textContent = ''
+    el.hidden = true
+  }
+}
+
+function gotoAuthStep(step) {
+  if (!authStepEmail || !authStepCode) return
+  authStepEmail.hidden = step !== 'email'
+  authStepCode.hidden = step !== 'code'
+  if (step === 'email') {
+    showAuthError(authCodeError, null)
+    setTimeout(() => authEmailInput?.focus(), 40)
+  } else {
+    showAuthError(authEmailError, null)
+    setTimeout(() => authCodeInput?.focus(), 40)
+  }
+}
+
+function backendErrorMessage(res, fallbackKey) {
+  if (res?.message) return res.message
+  if (res?.error) {
+    const localized = t(`onboarding.errors.${res.error}`)
+    if (localized && localized !== `onboarding.errors.${res.error}`) return localized
+  }
+  if (res?.status === 0 || res?.error === 'network_error') {
+    return t('onboarding.errors.network')
+  }
+  return t(fallbackKey)
+}
+
+function emailLooksValid(email) {
+  return typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+}
+
+async function requestCodeFlow({ isResend = false } = {}) {
+  showAuthError(authEmailError, null)
+  const email = (authEmailInput?.value || '').trim()
+  if (!emailLooksValid(email)) {
+    showAuthError(authEmailError, t('onboarding.errors.email_invalid'))
+    return
+  }
+  btnRequestCode.disabled = true
+  if (btnResendCode) btnResendCode.disabled = true
+  try {
+    const res = await window.echo.auth.requestCode(email)
+    if (!res?.ok) {
+      const target = isResend ? authCodeError : authEmailError
+      showAuthError(target, backendErrorMessage(res, 'onboarding.errors.request_failed'))
+      return
+    }
+    pendingEmail = email
+    if (authEmailEcho) authEmailEcho.textContent = email
+    if (authCodeInfo && res.ttlMinutes) {
+      authCodeInfo.textContent = t('onboarding.codeIntroTtl', { minutes: res.ttlMinutes })
+    }
+    if (authCodeInput) authCodeInput.value = ''
+    gotoAuthStep('code')
+  } finally {
+    btnRequestCode.disabled = false
+    if (btnResendCode) btnResendCode.disabled = false
+  }
+}
+
+async function verifyCodeFlow() {
+  showAuthError(authCodeError, null)
+  const code = (authCodeInput?.value || '').trim()
+  if (!/^\d{6}$/.test(code)) {
+    showAuthError(authCodeError, t('onboarding.errors.code_format'))
+    return
+  }
+  if (!pendingEmail) {
+    gotoAuthStep('email')
+    return
+  }
+  btnVerifyCode.disabled = true
+  try {
+    const res = await window.echo.auth.verifyCode({ email: pendingEmail, code })
+    if (!res?.ok) {
+      showAuthError(authCodeError, backendErrorMessage(res, 'onboarding.errors.verify_failed'))
+      return
+    }
+    setView('app')
+    await refresh()
+    await hydrateSettings()
+  } finally {
+    btnVerifyCode.disabled = false
+  }
+}
+
+btnRequestCode?.addEventListener('click', () => requestCodeFlow())
+btnResendCode?.addEventListener('click', () => requestCodeFlow({ isResend: true }))
+btnVerifyCode?.addEventListener('click', verifyCodeFlow)
+btnBackEmail?.addEventListener('click', () => {
+  showAuthError(authCodeError, null)
+  gotoAuthStep('email')
 })
 
-document.getElementById('btn-skip').addEventListener('click', async () => {
+authEmailInput?.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); requestCodeFlow() }
+})
+authCodeInput?.addEventListener('input', () => {
+  if (!authCodeInput) return
+  authCodeInput.value = authCodeInput.value.replace(/\D+/g, '').slice(0, 6)
+})
+authCodeInput?.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); verifyCodeFlow() }
+})
+
+btnSkip?.addEventListener('click', async () => {
   await window.echo.saveToken('anonymous')
   setView('app')
   await refresh()

@@ -9,10 +9,30 @@
     "not_found": "Resource not found.",
     "rate_limited": "Too many requests, try again later.",
     "payload_too_large": "Payload too large.",
-    "upload_failed": "File upload failed."
+    "upload_failed": "File upload failed.",
+    "mail_send_failed": "We could not send the verification email. Try again in a moment.",
+    "code_invalid": "This code is incorrect.",
+    "code_expired": "This code has expired. Request a new one.",
+    "code_consumed": "This code has already been used.",
+    "code_no_code": "No pending code for this email. Request one first.",
+    "code_too_many_attempts": "Too many failed attempts. Request a new code."
   },
   "status": {
     "ok": "OK",
     "created": "Resource created."
+  },
+  "auth": {
+    "code_sent_new": "A 6-digit code was sent to your inbox. Enter it to finish creating your account.",
+    "code_sent_existing": "A 6-digit code was sent to your inbox."
+  },
+  "mail": {
+    "code": {
+      "subject": "Your {app} sign-in code",
+      "title": "Your sign-in code",
+      "intro": "Use the code below to finish signing in to Echo. If you were creating an account, this step also confirms your email address.",
+      "ttl": "This code expires in {minutes} minutes.",
+      "ignore": "Didn't request this? You can safely ignore this email.",
+      "footer": "{app} — Universal clipboard sync"
+    }
   }
 }

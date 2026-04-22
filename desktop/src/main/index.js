@@ -217,6 +217,61 @@ ipcMain.handle('auth:clear-token', async () => {
 
 ipcMain.handle('auth:has-token', async () => Boolean(store.get('token')))
 
+function backendBaseUrl() {
+  return process.env.ECHO_API_URL || process.env.ECHO_WS_URL || 'http://localhost:3000'
+}
+
+async function callBackend(pathname, body) {
+  const res = await fetch(backendBaseUrl() + pathname, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept-Language': i18n.getLocale()
+    },
+    body: JSON.stringify(body)
+  })
+  let data = null
+  try { data = await res.json() } catch {}
+  return { status: res.status, ok: res.ok, data: data || {} }
+}
+
+ipcMain.handle('auth:request-code', async (_e, email) => {
+  try {
+    const r = await callBackend('/api/auth/request-code', { email })
+    if (!r.ok) {
+      return { ok: false, error: r.data.error || 'request_failed', message: r.data.message || null, status: r.status }
+    }
+    return { ok: true, isNewAccount: !!r.data.isNewAccount, ttlMinutes: r.data.ttlMinutes || 10, message: r.data.message || null }
+  } catch (err) {
+    return { ok: false, error: 'network_error', message: err.message, status: 0 }
+  }
+})
+
+ipcMain.handle('auth:verify-code', async (_e, payload) => {
+  try {
+    const dev = thisDevice()
+    const body = {
+      email: payload?.email,
+      code: payload?.code,
+      device: {
+        name: dev.name,
+        type: 'desktop',
+        os: `${os.type()} ${os.release()}`,
+        fingerprint: dev.id
+      }
+    }
+    const r = await callBackend('/api/auth/verify-code', body)
+    if (!r.ok || !r.data?.token) {
+      return { ok: false, error: r.data.error || 'verify_failed', message: r.data.message || null, status: r.status }
+    }
+    store.set('token', r.data.token)
+    startSync()
+    return { ok: true, userId: r.data.userId, deviceId: r.data.deviceId }
+  } catch (err) {
+    return { ok: false, error: 'network_error', message: err.message, status: 0 }
+  }
+})
+
 ipcMain.handle('clipboard:history', async () => store.get('history', []).map(hydrate))
 
 ipcMain.handle('clipboard:clear', async () => {

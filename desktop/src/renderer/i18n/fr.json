@@ -12,9 +12,32 @@
   "onboarding": {
     "welcome": "Bienvenue sur Echo",
     "subtitle": "Synchronisez votre presse-papiers partout, de bout en bout.",
-    "google": "Se connecter avec Google",
+    "emailLabel": "Votre adresse email",
+    "emailPlaceholder": "vous@exemple.com",
+    "sendCode": "Recevoir le code par email",
+    "codeIntro": "Nous venons d'envoyer un code à 6 chiffres à votre email. Saisissez-le ci-dessous.",
+    "codeIntroTtl": "Code à 6 chiffres envoyé par email. Il expire dans {minutes} minutes.",
+    "codePlaceholder": "000000",
+    "verify": "Se connecter",
+    "changeEmail": "Changer d'email",
+    "resend": "Renvoyer le code",
     "skip": "Continuer sans compte",
-    "hint": "Chiffrement AES-256-GCM activé par défaut. Votre clé ne quitte jamais vos appareils."
+    "hint": "Chiffrement AES-256-GCM activé par défaut. Votre clé ne quitte jamais vos appareils.",
+    "errors": {
+      "email_invalid": "Adresse email invalide.",
+      "code_format": "Le code doit contenir 6 chiffres.",
+      "network": "Impossible de joindre le serveur. Vérifiez votre connexion.",
+      "request_failed": "Impossible d'envoyer le code. Réessayez.",
+      "verify_failed": "Vérification impossible. Réessayez.",
+      "validation_failed": "Les données fournies sont invalides.",
+      "mail_send_failed": "Nous n'avons pas pu envoyer l'email. Réessayez dans un instant.",
+      "code_invalid": "Ce code est incorrect.",
+      "code_expired": "Ce code a expiré. Demandez-en un nouveau.",
+      "code_consumed": "Ce code a déjà été utilisé.",
+      "code_no_code": "Aucun code en attente pour cet email. Demandez-en un.",
+      "code_too_many_attempts": "Trop de tentatives. Demandez un nouveau code.",
+      "rate_limited": "Trop de demandes. Attendez quelques minutes."
+    }
   },
   "preview": {
     "copy": "Copier",

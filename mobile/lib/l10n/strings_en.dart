@@ -6,9 +6,36 @@ const Map<String, String> stringsEn = {
   'onboarding.cta': 'Get started',
   'login.title': 'Sign in',
   'login.email': 'Email',
-  'login.password': 'Password',
-  'login.submit': 'Sign in',
-  'login.createAccount': 'Create an account',
+  'login.emailHint': 'you@example.com',
+  'login.emailIntro':
+      'Enter your email. We\'ll send a 6-digit code to sign you in.',
+  'login.sendCode': 'Email me a code',
+  'login.code': 'Verification code',
+  'login.codeIntro':
+      'We just emailed you a 6-digit code. It expires in {minutes} minutes.',
+  'login.codeSent': 'Code sent to {email}.',
+  'login.codeResent': 'New code sent.',
+  'login.verify': 'Sign in',
+  'login.changeEmail': 'Change email',
+  'login.resend': 'Resend code',
+  'login.errors.email_invalid': 'Invalid email address.',
+  'login.errors.code_format': 'The code must be 6 digits.',
+  'login.errors.network':
+      'Could not reach the server. Check your connection.',
+  'login.errors.request_failed': 'Could not send the code. Try again.',
+  'login.errors.verify_failed': 'Verification failed. Try again.',
+  'login.errors.validation_failed': 'The provided data is invalid.',
+  'login.errors.mail_send_failed':
+      'We could not send the email. Try again in a moment.',
+  'login.errors.code_invalid': 'This code is incorrect.',
+  'login.errors.code_expired': 'This code has expired. Request a new one.',
+  'login.errors.code_consumed': 'This code has already been used.',
+  'login.errors.code_no_code':
+      'No pending code for this email. Request one first.',
+  'login.errors.code_too_many_attempts':
+      'Too many attempts. Request a new code.',
+  'login.errors.rate_limited':
+      'Too many requests. Wait a few minutes.',
   'history.title': 'Echo',
   'history.emptyTitle': 'Nothing synced yet',
   'history.emptyBody':

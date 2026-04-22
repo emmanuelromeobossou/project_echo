@@ -60,11 +60,45 @@
         </div>
         <h1 data-i18n="onboarding.welcome">Bienvenue sur Echo</h1>
         <p class="subtitle" data-i18n="onboarding.subtitle">Synchronisez votre presse-papiers partout, de bout en bout.</p>
-        <button id="btn-google" class="btn-primary btn-lg">
-          <span class="google-g">G</span>
-          <span data-i18n="onboarding.google">Se connecter avec Google</span>
-        </button>
-        <button id="btn-skip" class="btn-ghost" data-i18n="onboarding.skip">Continuer sans compte</button>
+
+        <div id="auth-step-email" class="auth-step">
+          <label class="auth-label" for="auth-email" data-i18n="onboarding.emailLabel">Votre adresse email</label>
+          <input
+            id="auth-email"
+            class="auth-input"
+            type="email"
+            autocomplete="email"
+            data-i18n-attr="placeholder:onboarding.emailPlaceholder"
+            placeholder="vous@exemple.com" />
+          <p id="auth-email-error" class="auth-error" hidden></p>
+          <button id="btn-request-code" class="btn-primary btn-lg">
+            <span data-i18n="onboarding.sendCode">Recevoir le code par email</span>
+          </button>
+          <button id="btn-skip" class="btn-ghost" data-i18n="onboarding.skip">Continuer sans compte</button>
+        </div>
+
+        <div id="auth-step-code" class="auth-step" hidden>
+          <p class="auth-info" id="auth-code-info" data-i18n="onboarding.codeIntro">Nous venons d'envoyer un code à 6 chiffres à votre email. Saisissez-le ci-dessous.</p>
+          <p class="auth-email-echo" id="auth-email-echo"></p>
+          <input
+            id="auth-code"
+            class="auth-input auth-code-input"
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            data-i18n-attr="placeholder:onboarding.codePlaceholder"
+            placeholder="000000" />
+          <p id="auth-code-error" class="auth-error" hidden></p>
+          <button id="btn-verify-code" class="btn-primary btn-lg">
+            <span data-i18n="onboarding.verify">Se connecter</span>
+          </button>
+          <div class="auth-row">
+            <button id="btn-back-email" class="btn-ghost" data-i18n="onboarding.changeEmail">Changer d'email</button>
+            <button id="btn-resend-code" class="btn-ghost" data-i18n="onboarding.resend">Renvoyer le code</button>
+          </div>
+        </div>
+
         <p class="onboarding-hint" data-i18n="onboarding.hint">Chiffrement AES-256-GCM activé par défaut. Votre clé ne quitte jamais vos appareils.</p>
       </div>
     </section>

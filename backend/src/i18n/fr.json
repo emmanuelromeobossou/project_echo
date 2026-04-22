@@ -9,10 +9,30 @@
     "not_found": "Ressource introuvable.",
     "rate_limited": "Trop de requêtes, réessayez plus tard.",
     "payload_too_large": "Charge utile trop volumineuse.",
-    "upload_failed": "Échec de l'envoi du fichier."
+    "upload_failed": "Échec de l'envoi du fichier.",
+    "mail_send_failed": "Impossible d'envoyer le code par email. Réessayez dans un instant.",
+    "code_invalid": "Ce code est incorrect.",
+    "code_expired": "Ce code a expiré. Demandez-en un nouveau.",
+    "code_consumed": "Ce code a déjà été utilisé.",
+    "code_no_code": "Aucun code en attente pour cet email. Demandez-en un.",
+    "code_too_many_attempts": "Trop de tentatives échouées. Demandez un nouveau code."
   },
   "status": {
     "ok": "OK",
     "created": "Ressource créée."
+  },
+  "auth": {
+    "code_sent_new": "Un code à 6 chiffres a été envoyé à votre email. Saisissez-le pour finaliser la création de votre compte.",
+    "code_sent_existing": "Un code à 6 chiffres a été envoyé à votre email."
+  },
+  "mail": {
+    "code": {
+      "subject": "Votre code de connexion {app}",
+      "title": "Votre code de connexion",
+      "intro": "Utilisez le code ci-dessous pour terminer votre connexion à Echo. Si vous créiez un compte, cette étape confirme aussi votre adresse email.",
+      "ttl": "Ce code expire dans {minutes} minutes.",
+      "ignore": "Vous n'êtes pas à l'origine de cette demande ? Ignorez simplement cet email.",
+      "footer": "{app} — Synchronisation universelle du presse-papiers"
+    }
   }
 }

@@ -7,6 +7,10 @@ contextBridge.exposeInMainWorld('echo', {
   saveToken: (token) => ipcRenderer.invoke('auth:save-token', token),
   clearToken: () => ipcRenderer.invoke('auth:clear-token'),
   hasToken: () => ipcRenderer.invoke('auth:has-token'),
+  auth: {
+    requestCode: (email) => ipcRenderer.invoke('auth:request-code', email),
+    verifyCode: (payload) => ipcRenderer.invoke('auth:verify-code', payload)
+  },
 
   // Clipboard history
   getHistory: () => ipcRenderer.invoke('clipboard:history'),
