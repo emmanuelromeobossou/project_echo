@@ -17,6 +17,11 @@ const localeMiddleware = require('./api/middleware/locale.middleware')
 const app = express()
 const httpServer = createServer(app)
 
+// Behind Nginx / Let's Encrypt terminator → trust one proxy hop so req.ip,
+// req.protocol and express-rate-limit read X-Forwarded-For correctly.
+const trustProxy = process.env.TRUST_PROXY || (process.env.NODE_ENV === 'production' ? '1' : 'false')
+app.set('trust proxy', trustProxy === 'true' ? true : trustProxy === 'false' ? false : Number(trustProxy) || trustProxy)
+
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean)
 
 app.use(helmet())
