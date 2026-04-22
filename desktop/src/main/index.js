@@ -3,6 +3,12 @@ const path = require('node:path')
 const os = require('node:os')
 const { machineIdSync } = require('node-machine-id')
 
+// Load .env from the desktop/ project root so ECHO_API_URL / ECHO_WS_URL are
+// picked up when the user runs `npm start` without inline env vars.
+try {
+  require('dotenv').config({ path: path.join(__dirname, '..', '..', '.env') })
+} catch { /* dotenv optional in packaged builds */ }
+
 const { setupTray, refreshTray } = require('./tray')
 const { startClipboardWatcher, stopClipboardWatcher, onClipboardReceived } = require('./clipboard')
 const { connectWebSocket, disconnectWebSocket, getSocket } = require('./websocket')
@@ -19,6 +25,7 @@ process.title = 'Echo'
 
 let mainWindow
 let syncRunning = false
+let syncToken = null
 
 function buildAppMenu() {
   const isMac = process.platform === 'darwin'
@@ -156,10 +163,12 @@ function pushItemToRenderer(item) {
 }
 
 function startSync() {
-  if (syncRunning) return
   const token = store.get('token')
   if (!token) return
+  if (syncRunning && syncToken === token) return
+  if (syncRunning) stopSync()
 
+  syncToken = token
   const offline = token === 'anonymous' || process.env.ECHO_OFFLINE === '1'
   if (!offline) {
     const socket = connectWebSocket(token)
@@ -168,7 +177,8 @@ function startSync() {
 
   startClipboardWatcher((item) => {
     const { autoSync = true } = store.get('settings', {})
-    if (!offline && autoSync) getSocket()?.emit('clipboard:push', item)
+    const currentlyOffline = syncToken === 'anonymous' || process.env.ECHO_OFFLINE === '1'
+    if (!currentlyOffline && autoSync) getSocket()?.emit('clipboard:push', item)
     pushItemToRenderer(item)
   })
   syncRunning = true
@@ -180,6 +190,7 @@ function stopSync() {
   stopClipboardWatcher()
   disconnectWebSocket()
   syncRunning = false
+  syncToken = null
 }
 
 app.whenReady().then(async () => {
