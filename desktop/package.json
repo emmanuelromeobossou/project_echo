@@ -59,7 +59,7 @@
       "icon": "assets/icon.icns",
       "hardenedRuntime": true,
       "gatekeeperAssess": false,
-      "identity": null,
+      "identity": "-",
       "target": [
         {
           "target": "dmg",
