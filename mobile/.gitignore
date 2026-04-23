@@ -69,3 +69,4 @@ app.*.map.json
 # Env
 .env
 .env.local
+env.json

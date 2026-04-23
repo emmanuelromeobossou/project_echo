@@ -1,21 +1,29 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../models/clipboard_item.dart';
-import 'websocket_service.dart';
+class ClipboardChange {
+  ClipboardChange({required this.text, required this.isUrl});
+  final String text;
+  final bool isUrl;
+}
 
 class ClipboardService {
-  final WebSocketService _ws;
   String? _lastText;
   Timer? _pollTimer;
+  void Function(ClipboardChange change)? _onChange;
 
-  ClipboardService(this._ws);
+  String? get lastAppliedText => _lastText;
 
-  void startWatching() {
+  void startWatching(void Function(ClipboardChange change) onChange) {
+    _onChange = onChange;
     _pollTimer?.cancel();
-    _pollTimer = Timer.periodic(const Duration(milliseconds: 500), (_) => _check());
+    _pollTimer = Timer.periodic(
+      const Duration(milliseconds: 500),
+      (_) => _check(),
+    );
   }
 
   Future<void> _check() async {
@@ -23,10 +31,8 @@ class ClipboardService {
     final text = data?.text;
     if (text == null || text.isEmpty || text == _lastText) return;
     _lastText = text;
-    _ws.pushText(
-      type: _isUrl(text) ? ClipboardItemType.url : ClipboardItemType.text,
-      plaintext: text,
-    );
+    debugPrint('[clipboard] local change detected (${text.length} chars)');
+    _onChange?.call(ClipboardChange(text: text, isUrl: _isUrl(text)));
   }
 
   Future<void> applyToClipboard(String text) async {
@@ -40,12 +46,12 @@ class ClipboardService {
   void stop() {
     _pollTimer?.cancel();
     _pollTimer = null;
+    _onChange = null;
   }
 }
 
 final clipboardServiceProvider = Provider<ClipboardService>((ref) {
-  final ws = ref.watch(websocketServiceProvider);
-  final service = ClipboardService(ws);
+  final service = ClipboardService();
   ref.onDispose(service.stop);
   return service;
 });

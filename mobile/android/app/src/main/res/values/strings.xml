@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_share_description">Envoyer le contenu du presse-papier vers vos autres appareils Echo.</string>
+    <string name="widget_paste_sent">Presse-papier envoyé</string>
+    <string name="process_text_sent">Envoyé via Echo</string>
+    <string name="process_text_label">Envoyer via Echo</string>
+    <string name="shortcut_push_short">Envoyer</string>
+    <string name="shortcut_push_long">Envoyer le presse-papier aux autres appareils</string>
+</resources>

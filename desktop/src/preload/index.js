@@ -21,6 +21,7 @@ contextBridge.exposeInMainWorld('echo', {
   getItemPlain: (id) => ipcRenderer.invoke('clipboard:get-plain', id),
   copyItem: (id) => ipcRenderer.invoke('clipboard:copy-item', id),
   onNewItem: (cb) => ipcRenderer.on('history:new', (_e, item) => cb(item)),
+  onItemUpdated: (cb) => ipcRenderer.on('history:update', (_e, item) => cb(item)),
   onHistoryCleared: (cb) => ipcRenderer.on('history:cleared', () => cb()),
 
   // Devices

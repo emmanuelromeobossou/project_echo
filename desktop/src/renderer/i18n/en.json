@@ -55,7 +55,8 @@
     "security": "Security",
     "settings": "Settings",
     "upgrade": "Upgrade to Pro",
-    "plan": "Free plan"
+    "plan": "Free plan",
+    "signOut": "Sign out"
   },
   "history": {
     "searchPlaceholder": "Search in history...",
@@ -110,6 +111,7 @@
       "general": "General",
       "sync": "Sync",
       "privacy": "Privacy",
+      "security": "Security",
       "account": "Account",
       "about": "About"
     },
@@ -161,7 +163,8 @@
       "statusAnonymousDesc": "No account linked. History stays on this device.",
       "statusSignedIn": "Signed in",
       "statusSignedInDesc": "Your Echo account is active on this device.",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "signOutConfirm": "Signing out will erase the token and local history. Continue?"
     },
     "about": {
       "title": "About",

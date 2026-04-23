@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/auth_service.dart';
+import '../../core/sync_service.dart';
 import '../../l10n/app_localizations.dart';
 
 enum _AuthStep { email, code }
@@ -120,6 +121,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       return;
     }
     setState(() => _loading = false);
+    final token = res.token;
+    if (token != null && token.isNotEmpty) {
+      ref.read(syncServiceProvider).start(token: token);
+    }
     if (mounted) context.go('/');
   }
 

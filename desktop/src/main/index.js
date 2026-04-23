@@ -14,7 +14,7 @@ const { startClipboardWatcher, stopClipboardWatcher, onClipboardReceived, fetchA
 const { connectWebSocket, disconnectWebSocket, getSocket } = require('./websocket')
 const store = require('./store')
 const i18n = require('./i18n')
-const { decrypt, rotateKey, keyFingerprint } = require('./encryption')
+const { decrypt, rotateKey, keyFingerprint, setActiveToken, clearActiveToken } = require('./encryption')
 
 app.setName('Echo')
 // Force process title so the dev menu bar / ps output show "Echo"
@@ -154,17 +154,23 @@ function hydrate(item) {
 function pushItemToRenderer(item) {
   if (!mainWindow || mainWindow.isDestroyed()) return
   const history = store.get('history', [])
+  const existingIndex = item.id ? history.findIndex((h) => h.id === item.id) : -1
   const stored = {
+    ...(existingIndex >= 0 ? history[existingIndex] : {}),
     ...item,
     id: item.id || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    timestamp: item.timestamp || Date.now(),
+    timestamp: item.timestamp || (existingIndex >= 0 ? history[existingIndex].timestamp : Date.now()),
     preview: item.preview || makePreview(item),
     device: item.device || 'this-device'
   }
-  history.unshift(stored)
-  if (history.length > 200) history.pop()
+  if (existingIndex >= 0) {
+    history[existingIndex] = stored
+  } else {
+    history.unshift(stored)
+    if (history.length > 200) history.pop()
+  }
   store.set('history', history)
-  mainWindow.webContents.send('history:new', hydrate(stored))
+  mainWindow.webContents.send(existingIndex >= 0 ? 'history:update' : 'history:new', hydrate(stored))
 }
 
 function startSync() {
@@ -174,6 +180,9 @@ function startSync() {
   if (syncRunning) stopSync()
 
   syncToken = token
+  // Derive the AES key from the JWT's userId so this device can decrypt items
+  // encrypted by any other device signed into the same account.
+  if (token !== 'anonymous') setActiveToken(token)
   const offline = token === 'anonymous' || process.env.ECHO_OFFLINE === '1'
   if (!offline) {
     const socket = connectWebSocket(token)
@@ -190,8 +199,13 @@ function startSync() {
   startClipboardWatcher((item) => {
     const { autoSync = true } = store.get('settings', {})
     const currentlyOffline = syncToken === 'anonymous' || process.env.ECHO_OFFLINE === '1'
-    if (!currentlyOffline && autoSync) {
-      const { thumbnail, ...payload } = item
+    // `pending:true` is the optimistic first callback for images: show it in
+    // the local UI straight away, but hold off on the socket emit until the
+    // upload finishes (second callback) so peers don't receive a broken ref.
+    const shouldPush = !item.pending && !currentlyOffline && autoSync &&
+      (item.type !== 'image' || item.fileUrl || item.content)
+    if (shouldPush) {
+      const { thumbnail, pending, replaces, ...payload } = item
       getSocket()?.emit('clipboard:push', payload)
     }
     pushItemToRenderer(item)
@@ -204,6 +218,7 @@ function stopSync() {
   if (!syncRunning) return
   stopClipboardWatcher()
   disconnectWebSocket()
+  clearActiveToken()
   syncRunning = false
   syncToken = null
 }
@@ -357,10 +372,65 @@ ipcMain.handle('clipboard:copy-item', async (_e, id) => {
   }
 })
 
+// Maps a backend device row to the shape the renderer expects. Platform is
+// derived for icon selection — backend only records "desktop"/"mobile" +
+// free-form os string.
+function mapBackendDevice(row, current) {
+  // Backend `type` values are 'desktop' | 'android' | 'ios' (set at
+  // auth/verify-code). Derive `platform` so the renderer can pick an icon
+  // without having to know those tokens.
+  const type = row.type || ''
+  const osLower = String(row.os || '').toLowerCase()
+  let platform = null
+  if (type === 'ios') {
+    platform = 'ios'
+  } else if (type === 'android') {
+    platform = 'android'
+  } else if (osLower.includes('darwin') || osLower.includes('mac')) {
+    platform = 'darwin'
+  } else if (osLower.includes('windows')) {
+    platform = 'win32'
+  } else if (osLower.includes('linux')) {
+    platform = 'linux'
+  }
+  const lastSeen = row.last_seen ? new Date(row.last_seen).getTime() : null
+  // 90s heartbeat window — matches the device heartbeat cadence. Older than
+  // that shows offline.
+  const online = lastSeen ? (Date.now() - lastSeen) < 90_000 : false
+  // Backend doesn't return device_fingerprint; best-effort match on name+type
+  // so the current device doesn't show up twice.
+  const isCurrent = row.name === current.name && type === 'desktop' && platform === current.platform
+  return { id: row.id, name: row.name, type, platform, os: row.os, lastSeen, online, current: isCurrent }
+}
+
 ipcMain.handle('devices:list', async () => {
   const current = thisDevice()
-  const peers = store.get('devices', [])
-  return [current, ...peers.filter((p) => p.id !== current.id)]
+  const token = store.get('token')
+  if (!token || token === 'anonymous') {
+    // Offline / unauthenticated — still show the local card so the screen
+    // isn't empty.
+    return [current]
+  }
+  try {
+    const res = await fetch(backendBaseUrl() + '/api/devices', {
+      headers: { Authorization: `Bearer ${token}`, 'Accept-Language': i18n.getLocale() }
+    })
+    if (!res.ok) {
+      console.warn('[devices] backend returned', res.status)
+      return [current]
+    }
+    const rows = await res.json()
+    const mapped = rows.map((r) => mapBackendDevice(r, current))
+    if (!mapped.some((d) => d.current)) {
+      mapped.unshift(current)
+    } else {
+      mapped.sort((a, b) => (b.current ? 1 : 0) - (a.current ? 1 : 0))
+    }
+    return mapped
+  } catch (err) {
+    console.warn('[devices] fetch failed:', err.message)
+    return [current]
+  }
 })
 
 ipcMain.handle('security:info', async () => ({

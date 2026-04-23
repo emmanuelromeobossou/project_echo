@@ -129,12 +129,15 @@
           <li><a href="#" class="nav-item active" data-route="history"><span class="material-icon">history</span><span data-i18n="sidenav.history">Historique</span></a></li>
           <li><a href="#" class="nav-item" data-route="devices"><span class="material-icon">devices</span><span data-i18n="sidenav.devices">Appareils</span></a></li>
           <li><a href="#" class="nav-item" data-route="favorites"><span class="material-icon">star</span><span data-i18n="sidenav.favorites">Favoris</span></a></li>
-          <li><a href="#" class="nav-item" data-route="security"><span class="material-icon">shield</span><span data-i18n="sidenav.security">Sécurité</span></a></li>
           <li><a href="#" class="nav-item" data-route="settings"><span class="material-icon">settings</span><span data-i18n="sidenav.settings">Paramètres</span></a></li>
         </ul>
         <div class="sidenav-foot">
           <button class="btn-upgrade" data-i18n="sidenav.upgrade">Passer à Pro</button>
           <div class="plan-row"><span class="material-icon">workspace_premium</span><span data-i18n="sidenav.plan">Plan Free</span></div>
+          <button id="btn-signout-side" class="btn-signout-side" hidden>
+            <span class="material-icon">logout</span>
+            <span data-i18n="sidenav.signOut">Se déconnecter</span>
+          </button>
         </div>
       </aside>
 
@@ -183,6 +186,9 @@
               </a>
               <a href="#" class="settings-tab" data-tab="privacy">
                 <span class="material-icon">lock</span><span data-i18n="settings.tabs.privacy">Confidentialité</span>
+              </a>
+              <a href="#" class="settings-tab" data-tab="security">
+                <span class="material-icon">shield</span><span data-i18n="settings.tabs.security">Sécurité</span>
               </a>
               <a href="#" class="settings-tab" data-tab="account">
                 <span class="material-icon">person</span><span data-i18n="settings.tabs.account">Compte</span>
@@ -299,7 +305,43 @@
                       <div class="row-title" data-i18n="settings.privacy.openSecurity">Gérer la clé de chiffrement</div>
                       <div class="row-desc" data-i18n="settings.privacy.openSecurityDesc">Vérifier l'empreinte ou régénérer la clé locale.</div>
                     </div>
-                    <button class="btn-secondary" data-goto-route="security" data-i18n="settings.privacy.openSecurityAction">Ouvrir Sécurité</button>
+                    <button class="btn-secondary" data-goto-tab="security" data-i18n="settings.privacy.openSecurityAction">Ouvrir Sécurité</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="settings-section" data-section="security" hidden>
+                <div class="section-head">
+                  <h2 data-i18n="security.title">Sécurité</h2>
+                  <p data-i18n="security.subtitle">Chiffrement de bout en bout. Votre clé ne quitte jamais cet appareil.</p>
+                </div>
+                <div class="setting-card">
+                  <div class="setting-row">
+                    <div>
+                      <div class="row-title" data-i18n="security.algorithmTitle">Algorithme</div>
+                      <div class="row-desc" id="sec-algo">—</div>
+                    </div>
+                    <span class="badge-ok" data-i18n="security.enabled">Actif</span>
+                  </div>
+                  <div class="setting-row">
+                    <div>
+                      <div class="row-title" data-i18n="security.fingerprintTitle">Empreinte de la clé</div>
+                      <div class="row-desc" data-i18n="security.fingerprintDesc">Comparez-la sur chaque appareil pour vérifier que la clé est bien identique.</div>
+                    </div>
+                    <code class="kbd-chip" id="sec-fingerprint">—</code>
+                  </div>
+                  <div class="setting-row">
+                    <div>
+                      <div class="row-title" data-i18n="security.storageTitle">Stockage de la clé</div>
+                      <div class="row-desc" id="sec-storage">—</div>
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <div>
+                      <div class="row-title" data-i18n="security.rotateTitle">Générer une nouvelle clé</div>
+                      <div class="row-desc" data-i18n="security.rotateDesc">Régénère la clé locale. Tout l'historique chiffré existant sera effacé.</div>
+                    </div>
+                    <button id="btn-rotate-key" class="btn-danger" data-i18n="security.rotateAction">Régénérer</button>
                   </div>
                 </div>
               </section>
@@ -372,41 +414,6 @@
           <div id="favorites-list" class="history-list"></div>
         </div>
 
-        <div id="route-security" class="route">
-          <header class="route-head">
-            <h1 data-i18n="security.title">Sécurité</h1>
-            <p data-i18n="security.subtitle">Chiffrement de bout en bout. Votre clé ne quitte jamais cet appareil.</p>
-          </header>
-          <div class="setting-card">
-            <div class="setting-row">
-              <div>
-                <div class="row-title" data-i18n="security.algorithmTitle">Algorithme</div>
-                <div class="row-desc" id="sec-algo">—</div>
-              </div>
-              <span class="badge-ok" data-i18n="security.enabled">Actif</span>
-            </div>
-            <div class="setting-row">
-              <div>
-                <div class="row-title" data-i18n="security.fingerprintTitle">Empreinte de la clé</div>
-                <div class="row-desc" data-i18n="security.fingerprintDesc">Comparez-la sur chaque appareil pour vérifier que la clé est bien identique.</div>
-              </div>
-              <code class="kbd-chip" id="sec-fingerprint">—</code>
-            </div>
-            <div class="setting-row">
-              <div>
-                <div class="row-title" data-i18n="security.storageTitle">Stockage de la clé</div>
-                <div class="row-desc" id="sec-storage">—</div>
-              </div>
-            </div>
-            <div class="setting-row">
-              <div>
-                <div class="row-title" data-i18n="security.rotateTitle">Générer une nouvelle clé</div>
-                <div class="row-desc" data-i18n="security.rotateDesc">Régénère la clé locale. Tout l'historique chiffré existant sera effacé.</div>
-              </div>
-              <button id="btn-rotate-key" class="btn-danger" data-i18n="security.rotateAction">Régénérer</button>
-            </div>
-          </div>
-        </div>
       </main>
     </section>
 

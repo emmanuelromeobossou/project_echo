@@ -55,7 +55,8 @@
     "security": "Sécurité",
     "settings": "Paramètres",
     "upgrade": "Passer à Pro",
-    "plan": "Plan Free"
+    "plan": "Plan Free",
+    "signOut": "Se déconnecter"
   },
   "history": {
     "searchPlaceholder": "Rechercher dans l'historique...",
@@ -110,6 +111,7 @@
       "general": "Général",
       "sync": "Synchronisation",
       "privacy": "Confidentialité",
+      "security": "Sécurité",
       "account": "Compte",
       "about": "À propos"
     },
@@ -161,7 +163,8 @@
       "statusAnonymousDesc": "Aucun compte lié. L'historique reste sur cet appareil.",
       "statusSignedIn": "Connecté",
       "statusSignedInDesc": "Votre compte Echo est actif sur cet appareil.",
-      "signOut": "Se déconnecter"
+      "signOut": "Se déconnecter",
+      "signOutConfirm": "Se déconnecter effacera le jeton et l'historique local. Continuer ?"
     },
     "about": {
       "title": "À propos",

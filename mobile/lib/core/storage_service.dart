@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -8,6 +9,8 @@ class StorageService {
   final Box _settingsBox = Hive.box('settings');
 
   static const int maxHistory = 200;
+
+  ValueListenable<Box> historyListenable() => _historyBox.listenable();
 
   Future<void> addToHistory(ClipboardItem item) async {
     await _historyBox.put(item.id, item.toJson());
@@ -25,6 +28,8 @@ class StorageService {
   }
 
   Future<void> removeFromHistory(String id) => _historyBox.delete(id);
+
+  Future<void> clearHistory() => _historyBox.clear();
 
   T? getSetting<T>(String key) => _settingsBox.get(key) as T?;
   Future<void> setSetting(String key, dynamic value) => _settingsBox.put(key, value);

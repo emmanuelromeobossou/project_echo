@@ -268,7 +268,9 @@ async function renderDevices() {
     const ico = d.platform === 'darwin' ? 'laptop_mac'
       : d.platform === 'win32' ? 'desktop_windows'
       : d.platform === 'linux' ? 'computer'
-      : d.type?.startsWith('mobile') ? 'smartphone' : 'devices'
+      : d.platform === 'ios' || d.platform === 'android' ? 'smartphone'
+      : d.type === 'ios' || d.type === 'android' || d.type?.startsWith('mobile') ? 'smartphone'
+      : 'devices'
     const statusClass = d.online ? 'online' : 'offline'
     const statusLabel = d.online ? t('devices.online') : t('devices.offline')
     const tag = d.current ? `<span class="chip-this">${escapeHtml(t('devices.thisDevice'))}</span>` : ''
@@ -311,17 +313,23 @@ async function hydrateSettings() {
   // Account
   const hasToken = await window.echo.hasToken()
   const signOut = document.getElementById('btn-signout')
+  const signOutSide = document.getElementById('btn-signout-side')
   const status = document.getElementById('acct-status')
   const statusDesc = document.getElementById('acct-status-desc')
   if (hasToken) {
     status.textContent = t('settings.account.statusSignedIn')
     statusDesc.textContent = t('settings.account.statusSignedInDesc')
-    signOut.hidden = false
+    if (signOut) signOut.hidden = false
+    if (signOutSide) signOutSide.hidden = false
   } else {
     status.textContent = t('settings.account.statusAnonymous')
     statusDesc.textContent = t('settings.account.statusAnonymousDesc')
-    signOut.hidden = true
+    if (signOut) signOut.hidden = true
+    if (signOutSide) signOutSide.hidden = true
   }
+
+  // Security (lives inside Settings now)
+  await renderSecurity()
 }
 
 function setText(id, value) {
@@ -395,6 +403,15 @@ window.echo.onNewItem((item) => {
   if (currentRoute === 'favorites') renderFavorites()
 })
 
+window.echo.onItemUpdated?.((item) => {
+  const idx = items.findIndex((i) => i.id === item.id)
+  if (idx >= 0) {
+    items[idx] = { ...items[idx], ...item }
+    render()
+    if (currentRoute === 'favorites') renderFavorites()
+  }
+})
+
 window.echo.onHistoryCleared?.(() => {
   items = []
   render()
@@ -407,8 +424,15 @@ function goRoute(route) {
   document.querySelectorAll('.route').forEach((r) => r.classList.toggle('route-visible', r.id === `route-${route}`))
   if (route === 'favorites') renderFavorites()
   if (route === 'devices') renderDevices()
-  if (route === 'security') renderSecurity()
   if (route === 'settings') hydrateSettings()
+}
+
+function selectSettingsTab(key) {
+  document.querySelectorAll('.settings-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === key))
+  document.querySelectorAll('.settings-section').forEach((s) => {
+    s.hidden = s.dataset.section !== key
+  })
+  if (key === 'security') renderSecurity()
 }
 
 window.echo.onRoute?.((route) => {
@@ -420,11 +444,16 @@ window.echo.onRoute?.((route) => {
 document.querySelectorAll('.settings-tab[data-tab]').forEach((tab) => {
   tab.addEventListener('click', (e) => {
     e.preventDefault()
-    const key = tab.dataset.tab
-    document.querySelectorAll('.settings-tab').forEach((t) => t.classList.toggle('active', t === tab))
-    document.querySelectorAll('.settings-section').forEach((s) => {
-      s.hidden = s.dataset.section !== key
-    })
+    selectSettingsTab(tab.dataset.tab)
+  })
+})
+
+// Privacy → "Ouvrir Sécurité" shortcut. Security is now a tab inside Settings,
+// not its own route, so this just flips the active tab.
+document.querySelectorAll('[data-goto-tab]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault()
+    selectSettingsTab(el.dataset.gotoTab)
   })
 })
 
@@ -489,12 +518,15 @@ document.getElementById('btn-rotate-key')?.addEventListener('click', async () =>
   await renderSecurity()
 })
 
-// --- Sign out ---
-document.getElementById('btn-signout')?.addEventListener('click', async () => {
+// --- Sign out --- (two entry points: Settings → Compte, and sidebar foot)
+async function signOut() {
+  if (!confirm(t('settings.account.signOutConfirm'))) return
   await window.echo.clearToken()
   await window.echo.clearHistory()
   setView('onboarding')
-})
+}
+document.getElementById('btn-signout')?.addEventListener('click', signOut)
+document.getElementById('btn-signout-side')?.addEventListener('click', signOut)
 
 // --- Language switcher ---
 function syncLangSwitcher() {
@@ -515,7 +547,6 @@ document.addEventListener('echo:locale-changed', () => {
   render()
   if (currentRoute === 'favorites') renderFavorites()
   if (currentRoute === 'devices') renderDevices()
-  if (currentRoute === 'security') renderSecurity()
   if (currentRoute === 'settings') hydrateSettings()
 })
 

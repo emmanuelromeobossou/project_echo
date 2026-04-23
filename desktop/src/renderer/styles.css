@@ -440,6 +440,24 @@ body.view-app #view-app { display: flex; }
   opacity: 0.7;
 }
 
+.btn-signout-side {
+  width: 100%;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 107, 107, 0.35);
+  border-radius: 8px;
+  background: rgba(255, 107, 107, 0.08);
+  color: #ff8a8a;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+.btn-signout-side:hover { background: rgba(255, 107, 107, 0.18); }
+.btn-signout-side .material-icon { font-size: 16px; }
+
 /* =========================================================================
    Main canvas / routes
    ========================================================================= */

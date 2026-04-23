@@ -96,3 +96,11 @@ final uploadServiceProvider = Provider<UploadService>((ref) {
     auth: ref.watch(authServiceProvider),
   );
 });
+
+// Cached decrypted image bytes keyed by fileUrl. Riverpod keeps one download
+// per URL for the life of the app (no autoDispose) so scrolling the history
+// doesn't re-hit the network every rebuild.
+final decryptedBytesProvider =
+    FutureProvider.family<Uint8List, String>((ref, fileUrl) async {
+  return ref.watch(uploadServiceProvider).downloadAndDecrypt(fileUrl);
+});

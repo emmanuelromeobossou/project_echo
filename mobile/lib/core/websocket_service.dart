@@ -10,9 +10,15 @@ import 'encryption_service.dart';
 class WebSocketService {
   final EncryptionService _encryption;
   IO.Socket? _socket;
+  Timer? _stateTimer;
 
   final _incoming = StreamController<ClipboardItem>.broadcast();
   Stream<ClipboardItem> get incoming => _incoming.stream;
+
+  // Exposed to the UI so a status banner can show "Connected" / "Offline" and
+  // auto-update when the socket flaps, without every listener polling
+  // isConnected on a timer.
+  final ValueNotifier<bool> connected = ValueNotifier<bool>(false);
 
   WebSocketService(this._encryption);
 
@@ -33,9 +39,22 @@ class WebSocketService {
           .build(),
     );
 
-    _socket!.onConnect((_) => debugPrint('[ws] connected'));
-    _socket!.onDisconnect((_) => debugPrint('[ws] disconnected'));
-    _socket!.onConnectError((err) => debugPrint('[ws] error: $err'));
+    _socket!.onConnect((_) {
+      debugPrint('[ws] connected');
+      connected.value = true;
+    });
+    _socket!.onDisconnect((_) {
+      debugPrint('[ws] disconnected');
+      connected.value = false;
+    });
+    _socket!.onConnectError((err) {
+      debugPrint('[ws] error: $err');
+      connected.value = false;
+    });
+    _socket!.onReconnect((_) {
+      debugPrint('[ws] reconnected');
+      connected.value = true;
+    });
 
     _socket!.on('clipboard:receive', (data) {
       try {
@@ -45,6 +64,17 @@ class WebSocketService {
         debugPrint('[ws] parse error: $e');
       }
     });
+
+    // Belt-and-suspenders state reconciler. The socket.io client's connect /
+    // reconnect callbacks have race conditions we've observed in practice
+    // (banner stuck on "Offline — reconnecting…" even after the socket is
+    // live). Polling the authoritative `_socket.connected` once a second
+    // guarantees the UI notifier eventually reflects truth.
+    _stateTimer?.cancel();
+    _stateTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      final actual = _socket?.connected ?? false;
+      if (connected.value != actual) connected.value = actual;
+    });
   }
 
   void pushText({
@@ -53,7 +83,16 @@ class WebSocketService {
     Map<String, dynamic> metadata = const {},
   }) {
     final socket = _socket;
-    if (socket == null || !socket.connected) return;
+    if (socket == null) {
+      debugPrint('[ws] pushText dropped: no socket');
+      return;
+    }
+    // Don't gate on socket.connected — socket.io's client buffers outgoing
+    // events while reconnecting and flushes them on the next connect. Dropping
+    // here was losing copies made right after a background/foreground cycle.
+    if (!socket.connected) {
+      debugPrint('[ws] pushText buffering (socket disconnected, will flush on reconnect)');
+    }
     socket.emit('clipboard:push', {
       'type': type.name,
       'content': _encryption.encrypt(plaintext),
@@ -70,7 +109,10 @@ class WebSocketService {
     Map<String, dynamic> metadata = const {},
   }) {
     final socket = _socket;
-    if (socket == null || !socket.connected) return;
+    if (socket == null) {
+      debugPrint('[ws] pushFile dropped: no socket');
+      return;
+    }
     socket.emit('clipboard:push', {
       'type': type.name,
       'fileUrl': fileUrl,
@@ -84,13 +126,17 @@ class WebSocketService {
   void sendHeartbeat() => _socket?.emit('device:heartbeat');
 
   void disconnect() {
+    _stateTimer?.cancel();
+    _stateTimer = null;
     _socket?.dispose();
     _socket = null;
+    connected.value = false;
   }
 
   void dispose() {
     disconnect();
     _incoming.close();
+    connected.dispose();
   }
 }
 

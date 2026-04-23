@@ -33,12 +33,40 @@
                 <data android:mimeType="text/*"/>
                 <data android:mimeType="image/*"/>
             </intent-filter>
+
+            <!-- Text-selection contextual menu ("..." → "Envoyer via Echo").
+                 MainActivity handles the intent directly so we reuse the
+                 existing Flutter engine and MethodChannel registration. The
+                 per-filter label is what shows up in the system menu. -->
+            <intent-filter android:label="@string/process_text_label">
+                <action android:name="android.intent.action.PROCESS_TEXT"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+
+            <!-- Long-press app icon → "Envoyer le presse-papier". Declares
+                 static shortcuts; the intent they fire reuses the widget
+                 paste path via ACTION_WIDGET_PASTE. -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
 
         <service
             android:name=".ClipboardBackgroundService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+
+        <receiver
+            android:name=".EchoShareWidget"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_share_info" />
+        </receiver>
 
         <meta-data
             android:name="flutterEmbedding"

@@ -488,13 +488,33 @@ ECHO_WS_URL=https://45-137-150-136.nip.io \
 
 ### Mobile (Flutter)
 
-L'URL du backend est passée via `--dart-define` au build (variable `ECHO_API_URL`, lue dans `mobile/lib/core/auth_service.dart`) :
+Les URL backend sont injectées via `--dart-define` (lues par `String.fromEnvironment` dans `mobile/lib/core/auth_service.dart` et `mobile/lib/core/sync_service.dart`). Pour éviter de les retaper à chaque `flutter run`, utilise un fichier JSON partagé avec `--dart-define-from-file` :
 
 ```bash
-flutter run --dart-define=ECHO_API_URL=https://45-137-150-136.nip.io
-# ou pour un build release :
-flutter build apk --dart-define=ECHO_API_URL=https://45-137-150-136.nip.io
+# Première fois : copie le template (git-ignoré)
+cd mobile
+cp env.example.json env.json
+# Édite env.json avec les vraies URLs
 ```
+
+`mobile/env.json` (git-ignoré) :
+
+```json
+{
+  "ECHO_API_URL": "https://45-137-150-136.nip.io",
+  "ECHO_WS_URL": "https://45-137-150-136.nip.io"
+}
+```
+
+Ensuite, pour lancer ou builder :
+
+```bash
+flutter run --dart-define-from-file=env.json
+flutter build apk --dart-define-from-file=env.json
+flutter build ios --dart-define-from-file=env.json
+```
+
+Tu peux aussi en garder plusieurs pour chaque environnement (`env.local.json`, `env.staging.json`, etc.) et passer celui que tu veux à la commande.
 
 > Comme tu es déjà en HTTPS, **pas besoin** de :
 > - `android:usesCleartextTraffic="true"` côté Android
