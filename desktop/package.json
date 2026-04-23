@@ -2,6 +2,11 @@
   "name": "echo-desktop",
   "version": "0.2.0",
   "description": "Echo — application desktop (Windows / macOS / Linux)",
+  "homepage": "https://github.com/emmanuelromeobossou/echo-releases",
+  "author": {
+    "name": "Emmanuel Roméo Bossou",
+    "email": "emmanuelromeobossou@gmail.com"
+  },
   "main": "src/main/index.js",
   "private": true,
   "scripts": {
@@ -105,6 +110,8 @@
     "linux": {
       "icon": "assets/icon.png",
       "category": "Utility",
+      "maintainer": "Emmanuel Roméo Bossou <emmanuelromeobossou@gmail.com>",
+      "synopsis": "Universal, end-to-end encrypted clipboard sync",
       "target": [
         {
           "target": "AppImage",
