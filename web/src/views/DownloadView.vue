@@ -1,10 +1,53 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useLatestRelease } from '@/composables/useLatestRelease.js'
+import { marked } from 'marked'
+import { useLatestRelease, useAllReleases } from '@/composables/useLatestRelease.js'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { release, loading, fallbackUrl } = useLatestRelease()
+const { releases: allReleases, loading: loadingAll, error: errorAll, fallbackUrl: allFallbackUrl } = useAllReleases()
+
+// marked v12 is synchronous by default, which is what we want for a computed.
+// We trust the body because it comes from a repo the user controls; no
+// sanitizer needed for a self-authored changelog.
+marked.setOptions({ gfm: true, breaks: true })
+
+function formatDate(iso) {
+  if (!iso) return ''
+  try {
+    return new Date(iso).toLocaleDateString(locale.value, { day: 'numeric', month: 'long', year: 'numeric' })
+  } catch {
+    return iso
+  }
+}
+
+const timeline = computed(() => {
+  if (!allReleases.value?.length) {
+    // Fallback placeholder while the first release isn't cut yet or the mirror
+    // repo is unreachable — keeps the page from looking empty.
+    return [{
+      version: 'v0.1.0',
+      date: t('download.release.v010Date'),
+      title: t('download.release.v010Title'),
+      bodyHtml: '',
+      htmlUrl: allFallbackUrl.value,
+      assets: {},
+      latest: true,
+      placeholder: true
+    }]
+  }
+  return allReleases.value.map((r, i) => ({
+    version: r.version,
+    date: formatDate(r.publishedAt),
+    title: r.name && r.name !== r.version ? r.name : r.version,
+    bodyHtml: r.body ? marked.parse(r.body) : '',
+    htmlUrl: r.htmlUrl,
+    assets: r.assets,
+    latest: i === 0,
+    placeholder: false
+  }))
+})
 
 const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
 
@@ -40,19 +83,6 @@ const winUrl = computed(() => release.value?.assets?.winInstaller || release.val
 const linuxDebUrl = computed(() => release.value?.assets?.linuxDeb || fallbackUrl.value)
 const linuxAppImageUrl = computed(() => release.value?.assets?.linuxAppImage || fallbackUrl.value)
 
-const releases = computed(() => [
-  {
-    version: displayVersion.value,
-    date: t('download.release.v010Date'),
-    title: t('download.release.v010Title'),
-    latest: true,
-    items: [
-      { icon: 'bolt', accent: 'tertiary', body: t('download.release.v010Sync') },
-      { icon: 'devices', accent: 'outline', body: t('download.release.v010Devices') },
-      { icon: 'lock', accent: 'outline', body: t('download.release.v010E2E') }
-    ]
-  }
-])
 </script>
 
 <template>
@@ -230,12 +260,23 @@ const releases = computed(() => [
       <div class="lg:col-span-8 space-y-8">
         <div class="flex items-center justify-between border-b border-outline-variant/15 pb-4">
           <h3 class="text-2xl font-bold tracking-tight font-headline">{{ $t('download.historyTitle') }}</h3>
-          <a class="text-sm text-primary hover:text-primary-fixed-dim transition-colors flex items-center gap-1" href="#">
+          <a
+            class="text-sm text-primary hover:text-primary-fixed-dim transition-colors flex items-center gap-1"
+            :href="allFallbackUrl"
+            target="_blank"
+            rel="noopener"
+          >
             {{ $t('download.fullChangelog') }} <span class="material-symbols-outlined text-xs">arrow_forward</span>
           </a>
         </div>
-        <div class="space-y-12">
-          <div v-for="r in releases" :key="r.version" class="relative pl-8 md:pl-0">
+
+        <div v-if="loadingAll" class="text-sm text-on-surface-variant">{{ $t('download.loading') }}</div>
+        <div v-else-if="errorAll && !timeline.length" class="text-sm text-on-surface-variant">
+          {{ $t('download.changelogError') }}
+        </div>
+
+        <div v-else class="space-y-12">
+          <div v-for="r in timeline" :key="r.version" class="relative pl-8 md:pl-0">
             <div class="md:grid md:grid-cols-4 md:gap-8 items-baseline">
               <div class="md:col-span-1 mb-4 md:mb-0 relative">
                 <div
@@ -246,18 +287,68 @@ const releases = computed(() => [
                 ></div>
                 <div class="text-xl font-bold text-on-surface">{{ r.version }}</div>
                 <div class="text-sm text-on-surface-variant mt-1">{{ r.date }}</div>
+                <span
+                  v-if="r.latest && !r.placeholder"
+                  class="inline-block mt-2 text-xs font-medium bg-tertiary/20 text-tertiary px-2 py-0.5 rounded-full"
+                >{{ $t('download.latestBadge') }}</span>
               </div>
               <div class="md:col-span-3 space-y-4">
-                <h4 class="text-lg font-semibold" :class="r.latest ? 'text-primary-fixed-dim' : 'text-on-surface'">{{ r.title }}</h4>
-                <ul class="space-y-3 text-on-surface-variant font-body">
-                  <li v-for="(item, i) in r.items" :key="i" class="flex gap-3">
-                    <span
-                      class="material-symbols-outlined text-[20px] shrink-0"
-                      :class="item.accent === 'tertiary' ? 'text-tertiary' : 'text-outline'"
-                    >{{ item.icon }}</span>
-                    <span v-html="item.body"></span>
-                  </li>
-                </ul>
+                <h4 class="text-lg font-semibold" :class="r.latest ? 'text-primary-fixed-dim' : 'text-on-surface'">
+                  {{ r.title }}
+                </h4>
+
+                <div
+                  v-if="r.bodyHtml"
+                  class="release-body text-on-surface-variant font-body space-y-2 text-sm leading-relaxed"
+                  v-html="r.bodyHtml"
+                ></div>
+                <p v-else-if="r.placeholder" class="text-sm text-on-surface-variant italic">
+                  {{ $t('download.changelogPending') }}
+                </p>
+
+                <div v-if="!r.placeholder" class="flex flex-wrap gap-3 pt-2">
+                  <a
+                    v-if="r.assets.macDmg || r.assets.macZip"
+                    :href="r.assets.macDmg || r.assets.macZip"
+                    class="inline-flex items-center gap-1.5 text-xs text-on-surface bg-surface-container-high hover:bg-surface-container-highest px-3 py-1.5 rounded-full transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-[14px]">laptop_mac</span>
+                    macOS
+                  </a>
+                  <a
+                    v-if="r.assets.winInstaller || r.assets.winPortable"
+                    :href="r.assets.winInstaller || r.assets.winPortable"
+                    class="inline-flex items-center gap-1.5 text-xs text-on-surface bg-surface-container-high hover:bg-surface-container-highest px-3 py-1.5 rounded-full transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-[14px]">desktop_windows</span>
+                    Windows
+                  </a>
+                  <a
+                    v-if="r.assets.linuxDeb"
+                    :href="r.assets.linuxDeb"
+                    class="inline-flex items-center gap-1.5 text-xs text-on-surface bg-surface-container-high hover:bg-surface-container-highest px-3 py-1.5 rounded-full transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-[14px]">terminal</span>
+                    .deb
+                  </a>
+                  <a
+                    v-if="r.assets.linuxAppImage"
+                    :href="r.assets.linuxAppImage"
+                    class="inline-flex items-center gap-1.5 text-xs text-on-surface bg-surface-container-high hover:bg-surface-container-highest px-3 py-1.5 rounded-full transition-colors"
+                  >
+                    <span class="material-symbols-outlined text-[14px]">terminal</span>
+                    AppImage
+                  </a>
+                  <a
+                    :href="r.htmlUrl"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center gap-1.5 text-xs text-primary hover:text-primary-fixed-dim px-3 py-1.5 transition-colors"
+                  >
+                    {{ $t('download.viewOnGithub') }}
+                    <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -266,3 +357,32 @@ const releases = computed(() => [
     </div>
   </main>
 </template>
+
+<style scoped>
+.release-body :deep(h1),
+.release-body :deep(h2),
+.release-body :deep(h3) {
+  @apply text-on-surface font-semibold mt-4 mb-2;
+}
+.release-body :deep(h1) { @apply text-lg; }
+.release-body :deep(h2) { @apply text-base; }
+.release-body :deep(h3) { @apply text-sm uppercase tracking-wide; }
+.release-body :deep(p) { @apply my-2; }
+.release-body :deep(ul),
+.release-body :deep(ol) { @apply my-2 pl-5 space-y-1; }
+.release-body :deep(ul) { @apply list-disc; }
+.release-body :deep(ol) { @apply list-decimal; }
+.release-body :deep(a) { @apply text-primary hover:text-primary-fixed-dim underline; }
+.release-body :deep(code) {
+  @apply bg-surface-container px-1.5 py-0.5 rounded text-xs font-mono text-on-surface;
+}
+.release-body :deep(pre) {
+  @apply bg-surface-container-lowest border border-outline-variant/20 rounded-lg p-3 overflow-x-auto my-3;
+}
+.release-body :deep(pre code) { @apply bg-transparent p-0; }
+.release-body :deep(strong) { @apply text-on-surface font-semibold; }
+.release-body :deep(hr) { @apply my-4 border-outline-variant/20; }
+.release-body :deep(blockquote) {
+  @apply border-l-2 border-outline-variant pl-3 italic my-2;
+}
+</style>

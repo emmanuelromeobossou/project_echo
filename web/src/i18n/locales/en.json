@@ -168,6 +168,10 @@
     },
     "historyTitle": "Release history",
     "fullChangelog": "Full changelog",
+    "latestBadge": "Latest",
+    "viewOnGithub": "View on GitHub",
+    "changelogError": "Could not load the changelog right now.",
+    "changelogPending": "No public release yet.",
     "release": {
       "v010Title": "First public release",
       "v010Date": "April 17, 2026",

@@ -3,9 +3,10 @@ import { ref, computed, onMounted } from 'vue'
 const OWNER = import.meta.env.VITE_RELEASE_OWNER || ''
 const REPO = import.meta.env.VITE_RELEASE_REPO || 'echo-releases'
 
-// One module-level cache so every DownloadView mount hits the API at most once
-// per page load. Resets on hard refresh.
-let cached = null
+// Shared module-level promise so every consumer (latest + changelog) triggers
+// at most one GitHub API call per page load.
+let cachedPromise = null
+let cachedList = null
 
 function pickAssets(assets) {
   const out = {
@@ -29,37 +30,58 @@ function pickAssets(assets) {
   return out
 }
 
+function mapRelease(r) {
+  return {
+    version: r.tag_name || r.name || '',
+    name: r.name || r.tag_name || '',
+    body: r.body || '',
+    publishedAt: r.published_at || null,
+    htmlUrl: r.html_url || `https://github.com/${OWNER}/${REPO}/releases`,
+    prerelease: !!r.prerelease,
+    assets: pickAssets(r.assets)
+  }
+}
+
+function loadAll() {
+  if (cachedPromise) return cachedPromise
+  if (!OWNER) {
+    cachedPromise = Promise.reject(new Error('not-configured'))
+    return cachedPromise
+  }
+  cachedPromise = fetch(
+    `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=30`,
+    { headers: { Accept: 'application/vnd.github+json' } }
+  )
+    .then((res) => {
+      if (!res.ok) throw new Error(`GitHub API ${res.status}`)
+      return res.json()
+    })
+    .then((data) => {
+      cachedList = (Array.isArray(data) ? data : [])
+        .filter((r) => !r.draft)
+        .map(mapRelease)
+      return cachedList
+    })
+    .catch((err) => {
+      // Reset so a retry on the next mount can try again.
+      cachedPromise = null
+      throw err
+    })
+  return cachedPromise
+}
+
 export function useLatestRelease() {
-  const loading = ref(!cached)
+  const loading = ref(!cachedList)
   const error = ref(null)
-  const release = ref(cached)
+  const release = ref(cachedList?.find((r) => !r.prerelease) || cachedList?.[0] || null)
+  const fallbackUrl = computed(() =>
+    OWNER ? `https://github.com/${OWNER}/${REPO}/releases/latest` : '#'
+  )
 
   async function load() {
-    if (cached) { release.value = cached; loading.value = false; return }
-    if (!OWNER) {
-      // No mirror repo configured at build time — keep UI functional but
-      // downloads will fall back to hrefs pointing at the GitHub releases
-      // page, which the caller can handle.
-      error.value = 'not-configured'
-      loading.value = false
-      return
-    }
     try {
-      const res = await fetch(
-        `https://api.github.com/repos/${OWNER}/${REPO}/releases/latest`,
-        { headers: { Accept: 'application/vnd.github+json' } }
-      )
-      if (!res.ok) throw new Error(`GitHub API ${res.status}`)
-      const data = await res.json()
-      const payload = {
-        version: data.tag_name || data.name || '',
-        name: data.name || data.tag_name || '',
-        publishedAt: data.published_at || null,
-        htmlUrl: data.html_url || `https://github.com/${OWNER}/${REPO}/releases/latest`,
-        assets: pickAssets(data.assets)
-      }
-      cached = payload
-      release.value = payload
+      const list = await loadAll()
+      release.value = list.find((r) => !r.prerelease) || list[0] || null
     } catch (err) {
       error.value = err.message || 'fetch-failed'
     } finally {
@@ -69,9 +91,28 @@ export function useLatestRelease() {
 
   onMounted(load)
 
+  return { release, loading, error, fallbackUrl, reload: load }
+}
+
+export function useAllReleases() {
+  const loading = ref(!cachedList)
+  const error = ref(null)
+  const releases = ref(cachedList || [])
   const fallbackUrl = computed(() =>
-    OWNER ? `https://github.com/${OWNER}/${REPO}/releases/latest` : '#'
+    OWNER ? `https://github.com/${OWNER}/${REPO}/releases` : '#'
   )
 
-  return { release, loading, error, fallbackUrl, reload: load }
+  async function load() {
+    try {
+      releases.value = await loadAll()
+    } catch (err) {
+      error.value = err.message || 'fetch-failed'
+    } finally {
+      loading.value = false
+    }
+  }
+
+  onMounted(load)
+
+  return { releases, loading, error, fallbackUrl, reload: load }
 }
