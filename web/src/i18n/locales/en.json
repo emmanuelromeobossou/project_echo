@@ -153,6 +153,7 @@
     "iosDesc": "iOS 15+",
     "androidDesc": "Android 10+",
     "downloadAction": "Download",
+    "loading": "Loading…",
     "requirementsTitle": "Requirements",
     "requirementsLead": "Minimum specs for the smoothest experience.",
     "req": {

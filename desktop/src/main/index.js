@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, clipboard, nativeImage, ipcMain, globalShortcut, nativeTheme, shell } = require('electron')
+const { app, BrowserWindow, Menu, clipboard, nativeImage, ipcMain, globalShortcut, nativeTheme, shell, session } = require('electron')
 const path = require('node:path')
 const os = require('node:os')
 const { machineIdSync } = require('node-machine-id')
@@ -60,9 +60,11 @@ function buildAppMenu() {
       { role: 'selectAll', label: 'Tout sélectionner' }
     ]},
     { label: 'Affichage', submenu: [
-      { role: 'reload', label: 'Recharger' },
-      { role: 'toggleDevTools', label: 'Outils de développement' },
-      { type: 'separator' },
+      ...(app.isPackaged ? [] : [
+        { role: 'reload', label: 'Recharger' },
+        { role: 'toggleDevTools', label: 'Outils de développement' },
+        { type: 'separator' }
+      ]),
       { role: 'togglefullscreen', label: 'Plein écran' }
     ]},
     { label: 'Fenêtre', submenu: [
@@ -101,6 +103,11 @@ function createMainWindow() {
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
+      sandbox: true,
+      webSecurity: true,
+      allowRunningInsecureContent: false,
+      experimentalFeatures: false,
+      devTools: !app.isPackaged,
       preload: path.join(__dirname, '..', 'preload', 'index.js')
     }
   })
@@ -111,6 +118,26 @@ function createMainWindow() {
     mainWindow.show()
     mainWindow.focus()
   })
+
+  // Reject any in-app navigation away from the bundled renderer, and force
+  // every window.open / target="_blank" to open in the user's default browser
+  // instead of a chromeless Electron window.
+  mainWindow.webContents.on('will-navigate', (e, url) => {
+    if (!url.startsWith('file://')) {
+      e.preventDefault()
+      if (/^https?:\/\//i.test(url)) shell.openExternal(url)
+    }
+  })
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:\/\//i.test(url)) shell.openExternal(url)
+    return { action: 'deny' }
+  })
+
+  if (app.isPackaged) {
+    mainWindow.webContents.on('devtools-opened', () => {
+      mainWindow.webContents.closeDevTools()
+    })
+  }
 
   mainWindow.webContents.on('did-fail-load', (_e, code, desc) => {
     console.error('[renderer] failed to load:', code, desc)
@@ -228,6 +255,33 @@ app.whenReady().then(async () => {
     const dockIcon = path.join(__dirname, '..', '..', 'assets', 'icon.png')
     try { app.dock.setIcon(dockIcon) } catch {}
   }
+
+  // CSP as a real HTTP response header — the <meta> tag in index.html is a
+  // fallback, but a header can't be overridden by injected content and covers
+  // every response the renderer loads. Allow the backend host for XHR/WS.
+  const apiOrigin = (() => {
+    try { return new URL(backendBaseUrl()).origin } catch { return '' }
+  })()
+  const connectSrc = ["'self'", apiOrigin, apiOrigin.replace(/^http/, 'ws')].filter(Boolean).join(' ')
+  const csp = [
+    "default-src 'self'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "script-src 'self'",
+    "img-src 'self' data: blob:",
+    `connect-src ${connectSrc}`,
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'none'",
+    "object-src 'none'"
+  ].join('; ')
+  session.defaultSession.webRequest.onHeadersReceived((details, cb) => {
+    cb({ responseHeaders: { ...details.responseHeaders, 'Content-Security-Policy': [csp] } })
+  })
+  // Deny every permission request by default — the renderer doesn't need
+  // camera, mic, geolocation, notifications, etc.
+  session.defaultSession.setPermissionRequestHandler((_wc, _permission, callback) => callback(false))
+
   nativeTheme.themeSource = store.get('theme', 'system')
   buildAppMenu()
   createMainWindow()

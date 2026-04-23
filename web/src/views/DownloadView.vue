@@ -1,15 +1,20 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useLatestRelease } from '@/composables/useLatestRelease.js'
 
 const { t } = useI18n()
+const { release, loading, fallbackUrl } = useLatestRelease()
 
 const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
 
+const displayVersion = computed(() => release.value?.version || 'v0.1.0')
+
 const detected = computed(() => {
-  if (/Mac/i.test(ua)) return { key: 'macos', icon: 'laptop_mac', requirement: `Version 0.1.0 · macOS 12+` }
-  if (/Windows/i.test(ua)) return { key: 'windows', icon: 'desktop_windows', requirement: 'Version 0.1.0 · Windows 10+' }
-  if (/Linux/i.test(ua)) return { key: 'linux', icon: 'terminal', requirement: 'Version 0.1.0 · Ubuntu 20.04+' }
+  const v = displayVersion.value
+  if (/Mac/i.test(ua)) return { key: 'macos', icon: 'laptop_mac', requirement: `Version ${v} · macOS 12+` }
+  if (/Windows/i.test(ua)) return { key: 'windows', icon: 'desktop_windows', requirement: `Version ${v} · Windows 10+` }
+  if (/Linux/i.test(ua)) return { key: 'linux', icon: 'terminal', requirement: `Version ${v} · Ubuntu 20.04+` }
   if (/iPhone|iPad/i.test(ua)) return { key: 'ios', icon: 'phone_iphone', requirement: 'iOS 15+' }
   if (/Android/i.test(ua)) return { key: 'android', icon: 'android', requirement: 'Android 10+' }
   return { key: 'device', icon: 'devices', requirement: t('download.req.osValue') }
@@ -18,9 +23,26 @@ const detected = computed(() => {
 const detectedName = computed(() => t(`download.platforms.${detected.value.key}`))
 const detectedCta = computed(() => t(`download.cta.${detected.value.key === 'device' ? 'generic' : detected.value.key}`))
 
+// Primary CTA URL for the detected platform. Falls back to the releases page
+// when either the mirror is not yet configured or the detected OS has no
+// asset (mobile: iOS/Android links to App Store / Play Store instead).
+const detectedUrl = computed(() => {
+  const a = release.value?.assets
+  if (!a) return fallbackUrl.value
+  if (detected.value.key === 'macos') return a.macDmg || a.macZip || fallbackUrl.value
+  if (detected.value.key === 'windows') return a.winInstaller || a.winPortable || fallbackUrl.value
+  if (detected.value.key === 'linux') return a.linuxAppImage || a.linuxDeb || fallbackUrl.value
+  return fallbackUrl.value
+})
+
+const macUrl = computed(() => release.value?.assets?.macDmg || release.value?.assets?.macZip || fallbackUrl.value)
+const winUrl = computed(() => release.value?.assets?.winInstaller || release.value?.assets?.winPortable || fallbackUrl.value)
+const linuxDebUrl = computed(() => release.value?.assets?.linuxDeb || fallbackUrl.value)
+const linuxAppImageUrl = computed(() => release.value?.assets?.linuxAppImage || fallbackUrl.value)
+
 const releases = computed(() => [
   {
-    version: 'v0.1.0',
+    version: displayVersion.value,
     date: t('download.release.v010Date'),
     title: t('download.release.v010Title'),
     latest: true,
@@ -51,10 +73,15 @@ const releases = computed(() => [
             {{ $t('download.lead') }}
           </p>
           <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center pt-4">
-            <button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-4 rounded-xl font-semibold text-lg flex items-center justify-center gap-3 hover:scale-[1.02] transition-transform shadow-[0_0_30px_rgba(185,195,255,0.2)]">
+            <a
+              :href="detectedUrl"
+              :aria-disabled="loading"
+              class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-4 rounded-xl font-semibold text-lg flex items-center justify-center gap-3 hover:scale-[1.02] transition-transform shadow-[0_0_30px_rgba(185,195,255,0.2)]"
+              :class="{ 'opacity-60 pointer-events-none': loading }"
+            >
               <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">download</span>
-              {{ detectedCta }}
-            </button>
+              {{ loading ? $t('download.loading') : detectedCta }}
+            </a>
             <p class="text-sm text-on-surface-variant flex items-center gap-2 justify-center sm:justify-start">
               {{ detected.requirement }}
             </p>
@@ -112,32 +139,32 @@ const releases = computed(() => [
           <div>
             <div class="flex items-center justify-between mb-6">
               <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">desktop_windows</span>
-              <span class="text-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">v0.1.0</span>
+              <span class="text-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">{{ displayVersion }}</span>
             </div>
             <h3 class="text-xl font-bold mb-2">{{ $t('download.platforms.windows') }}</h3>
             <p class="text-sm text-on-surface-variant">{{ $t('download.windowsDesc') }}</p>
           </div>
-          <button class="mt-8 text-primary font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
+          <a :href="winUrl" class="mt-8 text-primary font-medium flex items-center gap-2 group-hover:gap-3 transition-all">
             {{ $t('download.downloadAction') }} <span class="material-symbols-outlined text-sm">arrow_forward</span>
-          </button>
+          </a>
         </div>
 
         <div class="bg-surface-container-low rounded-xl p-8 hover:bg-surface-container-high transition-colors duration-300 group flex flex-col justify-between min-h-[240px]">
           <div>
             <div class="flex items-center justify-between mb-6">
               <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">terminal</span>
-              <span class="text-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">v0.1.0</span>
+              <span class="text-sm text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">{{ displayVersion }}</span>
             </div>
             <h3 class="text-xl font-bold mb-2">{{ $t('download.platforms.linux') }}</h3>
             <p class="text-sm text-on-surface-variant">{{ $t('download.linuxDesc') }}</p>
           </div>
           <div class="mt-8 flex gap-4">
-            <button class="text-primary font-medium flex items-center gap-1 hover:text-white transition-colors text-sm">
+            <a :href="linuxDebUrl" class="text-primary font-medium flex items-center gap-1 hover:text-white transition-colors text-sm">
               .deb <span class="material-symbols-outlined text-xs">download</span>
-            </button>
-            <button class="text-primary font-medium flex items-center gap-1 hover:text-white transition-colors text-sm">
+            </a>
+            <a :href="linuxAppImageUrl" class="text-primary font-medium flex items-center gap-1 hover:text-white transition-colors text-sm">
               AppImage <span class="material-symbols-outlined text-xs">download</span>
-            </button>
+            </a>
           </div>
         </div>
 
