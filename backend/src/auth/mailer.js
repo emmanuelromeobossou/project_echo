@@ -92,4 +92,134 @@ async function sendVerificationCode({ to, code, locale, t }) {
   })
 }
 
-module.exports = { sendVerificationCode, getTransporter }
+// Shared HTML layout used by the deletion emails so the visual style stays
+// aligned with the verification-code email.
+function buildShell({ appName, headerBadge, title, bodyHtml, footerText, appUrl }) {
+  return `<!DOCTYPE html>
+<html>
+  <body style="margin:0;padding:0;background:#f5f7fb;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#1a2b4d">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:32px 16px">
+      <tr><td align="center">
+        <table role="presentation" width="520" cellspacing="0" cellpadding="0" style="background:#ffffff;border-radius:16px;box-shadow:0 4px 24px rgba(26,43,77,0.08);overflow:hidden">
+          <tr><td style="padding:32px 40px 16px 40px">
+            <div style="font-size:13px;letter-spacing:0.08em;color:#b33636;font-weight:600;text-transform:uppercase;margin-bottom:8px">${headerBadge}</div>
+            <h1 style="margin:0 0 16px 0;font-size:22px;font-weight:700">${title}</h1>
+            ${bodyHtml}
+          </td></tr>
+          <tr><td style="padding:16px 40px 32px 40px;border-top:1px solid #eef2f7;font-size:12px;color:#8a9ab3">
+            ${footerText} · <a href="${appUrl}" style="color:#2a75bb;text-decoration:none">${appUrl}</a>
+          </td></tr>
+        </table>
+      </td></tr>
+    </table>
+  </body>
+</html>`
+}
+
+async function sendDeletionConfirmation({ to, code, ttlMinutes, locale, t }) {
+  const appName = 'Echo'
+  const appUrl = process.env.APP_PUBLIC_URL || 'https://echo.app'
+  const confirmUrl = `${appUrl}/account/delete/confirm?email=${encodeURIComponent(to)}`
+  const from = process.env.SMTP_FROM || `${appName} <no-reply@echo.app>`
+
+  const transporter = await getTransporter()
+  const subject = t('mail.deletion.subject', { app: appName })
+
+  const bodyHtml = `
+    <p style="margin:0 0 16px 0;font-size:15px;line-height:1.6;color:#3b4d6b">${t('mail.deletion.intro')}</p>
+    <div style="background:#fff3f3;border:1px solid #f5c2c2;border-radius:12px;padding:16px 20px;margin:0 0 20px 0;color:#7a2828">
+      <strong>${t('mail.deletion.warningTitle')}</strong><br/>
+      <span style="font-size:14px">${t('mail.deletion.warningBody')}</span>
+    </div>
+    <div style="background:linear-gradient(135deg,#7a2828 0%,#b33636 55%,#e56a6a 100%);border-radius:12px;padding:24px;text-align:center;margin:0 0 20px 0">
+      <div style="font-family:'SF Mono',Menlo,monospace;font-size:36px;letter-spacing:12px;color:#ffffff;font-weight:700">${code}</div>
+    </div>
+    <p style="margin:0 0 12px 0;font-size:13px;color:#6b7a95">${t('mail.deletion.ttl', { minutes: ttlMinutes })}</p>
+    <p style="margin:0 0 16px 0;font-size:13px;color:#6b7a95">${t('mail.deletion.alt')} <a href="${confirmUrl}" style="color:#2a75bb;text-decoration:none">${confirmUrl}</a></p>
+    <p style="margin:0;font-size:13px;color:#6b7a95">${t('mail.deletion.notYou')}</p>
+  `
+
+  const html = buildShell({
+    appName,
+    headerBadge: t('mail.deletion.badge'),
+    title: t('mail.deletion.title'),
+    bodyHtml,
+    footerText: t('mail.deletion.footer', { app: appName }),
+    appUrl
+  })
+
+  const text =
+    `${t('mail.deletion.title')}\n\n` +
+    `${t('mail.deletion.intro')}\n\n` +
+    `    ${code}\n\n` +
+    `${t('mail.deletion.ttl', { minutes: ttlMinutes })}\n` +
+    `${t('mail.deletion.alt')} ${confirmUrl}\n\n` +
+    `${t('mail.deletion.notYou')}\n\n` +
+    `-- ${appName}`
+
+  return transporter.sendMail({
+    from,
+    to,
+    subject,
+    text,
+    html,
+    headers: { 'Content-Language': locale }
+  })
+}
+
+async function sendDeletionCompleted({ to, locale, t }) {
+  const appName = 'Echo'
+  const appUrl = process.env.APP_PUBLIC_URL || 'https://echo.app'
+  const from = process.env.SMTP_FROM || `${appName} <no-reply@echo.app>`
+
+  const transporter = await getTransporter()
+  const subject = t('mail.deletionDone.subject', { app: appName })
+
+  const bodyHtml = `
+    <p style="margin:0 0 16px 0;font-size:15px;line-height:1.6;color:#3b4d6b">${t('mail.deletionDone.intro')}</p>
+    <ul style="margin:0 0 20px 0;padding:0 0 0 20px;font-size:14px;line-height:1.8;color:#3b4d6b">
+      <li>${t('mail.deletionDone.l1')}</li>
+      <li>${t('mail.deletionDone.l2')}</li>
+      <li>${t('mail.deletionDone.l3')}</li>
+      <li>${t('mail.deletionDone.l4')}</li>
+    </ul>
+    <p style="margin:0 0 12px 0;font-size:13px;color:#6b7a95">${t('mail.deletionDone.retention')}</p>
+    <p style="margin:0;font-size:13px;color:#6b7a95">${t('mail.deletionDone.thanks')}</p>
+  `
+
+  const html = buildShell({
+    appName,
+    headerBadge: t('mail.deletionDone.badge'),
+    title: t('mail.deletionDone.title'),
+    bodyHtml,
+    footerText: t('mail.deletionDone.footer', { app: appName }),
+    appUrl
+  })
+
+  const text =
+    `${t('mail.deletionDone.title')}\n\n` +
+    `${t('mail.deletionDone.intro')}\n\n` +
+    `- ${t('mail.deletionDone.l1')}\n` +
+    `- ${t('mail.deletionDone.l2')}\n` +
+    `- ${t('mail.deletionDone.l3')}\n` +
+    `- ${t('mail.deletionDone.l4')}\n\n` +
+    `${t('mail.deletionDone.retention')}\n\n` +
+    `${t('mail.deletionDone.thanks')}\n\n` +
+    `-- ${appName}`
+
+  return transporter.sendMail({
+    from,
+    to,
+    subject,
+    text,
+    html,
+    headers: { 'Content-Language': locale }
+  })
+}
+
+module.exports = {
+  sendVerificationCode,
+  sendDeletionConfirmation,
+  sendDeletionCompleted,
+  getTransporter
+}

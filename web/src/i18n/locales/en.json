@@ -13,7 +13,274 @@
     "status": "All systems operational",
     "security": "Security",
     "privacy": "Privacy",
-    "terms": "Terms"
+    "cookies": "Cookies",
+    "terms": "Terms of Service",
+    "legalNotice": "Legal Notice",
+    "deleteAccount": "Delete my account"
+  },
+  "legal": {
+    "lastUpdated": "Last updated: {date}"
+  },
+  "cookieBanner": {
+    "title": "Cookies & privacy",
+    "body": "Echo uses only strictly necessary cookies to operate the site. No trackers, no advertising, no behavioral analytics.",
+    "learnMore": "Learn more",
+    "accept": "Accept",
+    "refuse": "Refuse"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "lead": "Echo is designed around privacy. This page details what data we collect, why, and your rights.",
+    "section1": {
+      "title": "1. End-to-end encryption by design",
+      "p1": "Echo encrypts all clipboard data with AES-256-GCM on your device before any transmission. The encryption key is stored exclusively on your devices (Keychain on iOS/macOS, Keystore on Android, DPAPI on Windows, libsecret on Linux).",
+      "p2": "Our servers cannot read the content of your copied items — not even technically. We do not hold your encryption key and cannot recover it."
+    },
+    "section2": {
+      "title": "2. Data we collect",
+      "intro": "We strictly limit collection to the minimum needed to operate the service:",
+      "item1": {
+        "label": "Email address",
+        "body": "used only to create and identify your account. Never shared, never used for marketing."
+      },
+      "item2": {
+        "label": "Device identifier",
+        "body": "a system-generated non-reversible fingerprint used to attach sessions to devices and to revoke them individually."
+      },
+      "item3": {
+        "label": "Encrypted clipboard content",
+        "body": "stored encrypted on our servers. Retained for 30 days maximum, then purged automatically."
+      },
+      "item4": {
+        "label": "Technical metadata",
+        "body": "file type (text, image, link), size, timestamp. Required to display history and filters without exposing content."
+      }
+    },
+    "section3": {
+      "title": "3. Processing purposes",
+      "p1": "Your data is processed only to: authenticate your account, synchronize items across your devices, manage your sessions, and secure the service.",
+      "p2": "We NEVER use your data for: targeted advertising, profiling, behavioral analytics, resale to third parties, or AI model training."
+    },
+    "section4": {
+      "title": "4. Your rights (GDPR)",
+      "l1": "Right of access — obtain a copy of all data concerning you",
+      "l2": "Right to rectification — correct any inaccurate information",
+      "l3": "Right to erasure — delete your account and all associated data",
+      "l4": "Right to portability — receive your data in a structured format",
+      "l5": "Right to object — object to processing on legitimate grounds",
+      "l6": "Right to restriction — request temporary suspension of processing",
+      "contact": "To exercise these rights, contact us at",
+      "deleteTitle": "Delete your account right now",
+      "deleteBody": "You can exercise your right to erasure online without contacting us. Deletion is confirmed by a code sent to your email, and permanently purges your account, devices, encrypted history, and all synced files.",
+      "deleteCta": "Delete my account"
+    },
+    "section5": {
+      "title": "5. Retention periods",
+      "p1": "Account information: retained as long as your account is active, then deleted within 30 days of account closure.",
+      "p2": "Clipboard content: automatically purged after 30 days, including on connected devices. You can also wipe your full history at any time from the app (encryption key rotation)."
+    },
+    "section6": {
+      "title": "6. Sub-processors and transfers",
+      "p1": "Our infrastructure uses a European hosting provider (OVH / Scaleway, by region). Data is not transferred outside the EU. No provider can access content in plaintext — end-to-end encryption technically prevents it."
+    },
+    "section7": {
+      "title": "7. Cookies",
+      "p1": "The echo.app site uses only functional cookies (language preference, consent memory). No third-party trackers, no behavioral analytics. Full details on our cookies page."
+    },
+    "section8": {
+      "title": "8. Changes to this policy",
+      "p1": "We may update this policy to reflect changes in the service or legal framework. Any substantive change will be notified by email to active account holders at least 30 days before taking effect.",
+      "p2": "The last-updated date is shown at the top of this page."
+    }
+  },
+  "cookies": {
+    "title": "Cookie Policy",
+    "lead": "Echo only uses strictly necessary cookies. No advertising trackers, no behavioral analytics tools.",
+    "section1": {
+      "title": "1. What is a cookie?",
+      "p1": "A cookie is a small text file a website stores on your device when you visit. It lets the site remember certain information (preferences, session state) between visits. Echo uses an equivalent technology: your browser's localStorage."
+    },
+    "section2": {
+      "title": "2. Cookies we use",
+      "intro": "Echo stores only these items in your browser, all strictly necessary:"
+    },
+    "section3": {
+      "title": "3. Cookies we DO NOT use",
+      "p1": "To be perfectly clear, Echo uses NONE of the following:",
+      "l1": "Advertising trackers (Google Analytics, Meta Pixel, TikTok, etc.)",
+      "l2": "Behavioral analytics or heatmap tools (Hotjar, Mixpanel, Amplitude, etc.)",
+      "p2": "No browsing data is sent to third parties. The site can work fully offline after first load."
+    },
+    "section4": {
+      "title": "4. Managing cookies in your browser",
+      "p1": "You can delete or block cookies at any time in your browser settings. Note that disabling localStorage entirely will prevent the site from remembering your language choice."
+    },
+    "section5": {
+      "title": "5. Withdraw your consent",
+      "p1": "You can reset your cookie consent choice at any time. The banner will reappear on your next interaction.",
+      "currentStatus": "Current status",
+      "reset": "Reset my consent"
+    },
+    "status": {
+      "accepted": "Accepted",
+      "refused": "Refused",
+      "unknown": "Not set"
+    },
+    "table": {
+      "name": "Name",
+      "purpose": "Purpose",
+      "duration": "Duration",
+      "category": "Category",
+      "months": "months",
+      "consentPurpose": "Stores your cookie consent choice",
+      "langPurpose": "Stores your preferred interface language"
+    },
+    "categories": {
+      "essential": "Essential"
+    }
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "lead": "By using Echo, you agree to the terms below. They govern all relationships between you and Echo.",
+    "section1": {
+      "title": "1. Purpose",
+      "p1": "Echo provides an encrypted clipboard synchronization service across multiple devices. These terms govern use of the service, whether via the desktop app, mobile app, or associated website."
+    },
+    "section2": {
+      "title": "2. Account creation",
+      "p1": "Full use of the service requires an account identified by a valid email address. You agree to:",
+      "l1": "Provide an email address you actually control",
+      "l2": "Not share your authentication codes with third parties",
+      "l3": "Notify us immediately of any unauthorized access to your account"
+    },
+    "section3": {
+      "title": "3. Prohibited uses",
+      "p1": "You agree not to use Echo to store, transmit, or distribute: unlawful content, third-party data collected without their consent, malware, or any content infringing the intellectual property rights of others.",
+      "p2": "End-to-end encryption is not a license for illegal use. Faced with a valid legal order, we will cooperate to the extent we are technically able (essentially: account and metadata deletion, without access to encrypted content we cannot read)."
+    },
+    "section4": {
+      "title": "4. Content ownership",
+      "p1": "You retain all rights to the content you synchronize via Echo. By using the service you grant us only the technical license strictly needed to:",
+      "l1": "Transmit your encrypted data between your devices",
+      "l2": "Temporarily store (30 days max) the encrypted content",
+      "l3": "Ensure real-time synchronization",
+      "l4": "Retain technical metadata needed to operate the service"
+    },
+    "section5": {
+      "title": "5. Service availability",
+      "p1": "Echo is provided \"as is\" and \"as available\". We do our best to maintain a reliable service but do not guarantee 100 % uptime. Interruptions may occur for maintenance, updates, or technical incidents."
+    },
+    "section6": {
+      "title": "6. Limitation of liability",
+      "p1": "To the extent permitted by applicable law, Echo is not liable for indirect damages resulting from use or inability to use the service. You alone are responsible for backing up critical data; Echo is a sync service, not a backup service."
+    },
+    "section7": {
+      "title": "7. Termination",
+      "p1": "You can delete your account at any time from the app, which results in deletion of all your data within 30 days. We reserve the right to suspend or terminate an account in case of manifest breach of these terms, with prior notice when possible."
+    },
+    "section8": {
+      "title": "8. Changes",
+      "p1": "We may amend these terms to reflect changes in the service or legal framework. Any substantive change will be notified 30 days before taking effect. Continued use of the service after that date constitutes acceptance of the new terms."
+    },
+    "section9": {
+      "title": "9. Governing law",
+      "p1": "These terms are governed by French law. For any dispute that cannot be resolved amicably, the French courts will have exclusive jurisdiction, without prejudice to mandatory consumer protection rules."
+    },
+    "section10": {
+      "title": "10. Contact",
+      "p1": "For any question about these terms, you can contact us.",
+      "contact": "Email:"
+    }
+  },
+  "accountDelete": {
+    "badge": "ACCOUNT DELETION",
+    "title": "Permanently delete my account",
+    "lead": "This page lets you delete your Echo account and all associated data. Email confirmation is required.",
+    "warningTitle": "What gets permanently deleted",
+    "warn": {
+      "l1": "Your email address and all account preferences",
+      "l2": "Your full encrypted clipboard history",
+      "l3": "All synced files and images (purged from object storage)",
+      "l4": "All connected devices and active sessions"
+    },
+    "emailLabel": "Account email address",
+    "emailPlaceholder": "you{'@'}example.com",
+    "consent1": "I understand this action is irreversible and no recovery will be possible.",
+    "consent2": "I confirm I am the legitimate owner of this account and intend to delete it.",
+    "submit": "Send me the confirmation email",
+    "sending": "Sending…",
+    "sentTitle": "Email sent",
+    "sentBody": "If an Echo account is associated with {email}, an email containing a 6-digit code has been sent. It expires in 30 minutes.",
+    "nextTitle": "Next step",
+    "next": {
+      "l1": "Open the \"Confirm your Echo account deletion\" email",
+      "l2": "Retrieve the 6-digit code it contains",
+      "l3": "Enter it on the confirmation page to finalize deletion"
+    },
+    "goConfirm": "Enter the code now",
+    "footer": "Learn more about how we handle your data:",
+    "privacyLink": "Privacy Policy",
+    "errors": {
+      "generic": "Something went wrong. Please try again shortly.",
+      "network": "Could not reach the server. Check your connection."
+    }
+  },
+  "accountDeleteConfirm": {
+    "badge": "FINAL CONFIRMATION",
+    "title": "Confirm deletion",
+    "lead": "Enter the 6-digit code received by email to permanently purge your account.",
+    "codeLabel": "Confirmation code",
+    "codeHint": "The code expires 30 minutes after it was sent. You can request a new one if needed.",
+    "submit": "Delete my account now",
+    "deleting": "Deleting…",
+    "resend": "Didn't get the code?",
+    "resendLink": "Resend email",
+    "doneTitle": "Account deleted",
+    "doneBody": "Your account and all associated data have been permanently purged. A confirmation email has been sent for your records.",
+    "deletedTitle": "What was deleted",
+    "deleted": {
+      "l1": "User account and email address",
+      "l2": "Encrypted clipboard history (database + object storage)",
+      "l3": "Synced devices and active sessions",
+      "l4": "Authentication codes and pending tokens"
+    },
+    "home": "Back to home"
+  },
+  "legalNotice": {
+    "title": "Legal Notice",
+    "lead": "Legal information about the publisher and host of echo.app, pursuant to the French Digital Economy Trust Act.",
+    "publisher": {
+      "title": "Site publisher",
+      "name": "Name",
+      "status": "Status",
+      "statusValue": "Independent developer",
+      "email": "Email",
+      "director": "Publication director"
+    },
+    "host": {
+      "title": "Host",
+      "p1": "echo.app is hosted by:",
+      "name": "Name",
+      "address": "Address",
+      "website": "Website"
+    },
+    "ip": {
+      "title": "Intellectual property",
+      "p1": "All elements of the echo.app site (text, graphics, logos, icons, images, source code) are the exclusive property of the publisher unless otherwise stated. Any reproduction, representation, distribution, or use without prior written authorization is prohibited.",
+      "p2": "The \"Echo\" trademark and associated logo are the property of the publisher."
+    },
+    "liability": {
+      "title": "Limitation of liability",
+      "p1": "Information on the site is provided for informational purposes. The publisher strives to keep information up to date but cannot guarantee the accuracy, completeness, or currency of site data. You alone are responsible for your use of the information provided."
+    },
+    "law": {
+      "title": "Governing law",
+      "p1": "This site and its terms of use are governed by French law. Any dispute relating to use of the site falls under the exclusive jurisdiction of French courts."
+    },
+    "contact": {
+      "title": "Contact",
+      "p1": "For any question or request about the site, contact us at"
+    }
   },
   "home": {
     "badge": "Echo v1.0 is available",

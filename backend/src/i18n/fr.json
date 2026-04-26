@@ -1,5 +1,6 @@
 {
   "errors": {
+    "internal": "Erreur interne du serveur.",
     "internal_error": "Erreur interne du serveur.",
     "validation_failed": "Les données fournies sont invalides.",
     "invalid_credentials": "Email ou mot de passe incorrect.",
@@ -25,6 +26,10 @@
     "code_sent_new": "Un code à 6 chiffres a été envoyé à votre email. Saisissez-le pour finaliser la création de votre compte.",
     "code_sent_existing": "Un code à 6 chiffres a été envoyé à votre email."
   },
+  "account": {
+    "deletion_requested": "Si un compte existe pour cette adresse, un email de confirmation vient d'être envoyé. Suivez les instructions qu'il contient pour finaliser la suppression.",
+    "deletion_done": "Votre compte et toutes les données associées ont été supprimés définitivement."
+  },
   "mail": {
     "code": {
       "subject": "Votre code de connexion {app}",
@@ -33,6 +38,31 @@
       "ttl": "Ce code expire dans {minutes} minutes.",
       "ignore": "Vous n'êtes pas à l'origine de cette demande ? Ignorez simplement cet email.",
       "footer": "{app} — Synchronisation universelle du presse-papiers"
+    },
+    "deletion": {
+      "badge": "SUPPRESSION DE COMPTE",
+      "subject": "Confirmez la suppression de votre compte {app}",
+      "title": "Confirmez la suppression de votre compte",
+      "intro": "Nous avons reçu une demande de suppression définitive du compte Echo associé à cet email. Pour confirmer, saisissez le code à 6 chiffres ci-dessous dans la page de confirmation.",
+      "warningTitle": "Action irréversible",
+      "warningBody": "Une fois confirmée, toutes vos données (historique chiffré, appareils, préférences) seront supprimées définitivement. Aucune récupération n'est possible.",
+      "ttl": "Ce code expire dans {minutes} minutes.",
+      "alt": "Ou ouvrez directement :",
+      "notYou": "Vous n'êtes pas à l'origine de cette demande ? Ignorez simplement cet email — aucune action ne sera entreprise tant que le code n'est pas saisi.",
+      "footer": "{app} — Protection de votre vie privée"
+    },
+    "deletionDone": {
+      "badge": "COMPTE SUPPRIMÉ",
+      "subject": "Votre compte {app} a été supprimé",
+      "title": "Compte supprimé avec succès",
+      "intro": "Votre demande de suppression a été traitée. Les éléments suivants ont été purgés :",
+      "l1": "Votre compte utilisateur et votre adresse email",
+      "l2": "L'ensemble de vos appareils synchronisés",
+      "l3": "L'intégralité de votre historique chiffré",
+      "l4": "Tous les fichiers et images téléchargés",
+      "retention": "Des journaux techniques minimaux peuvent être conservés pendant 30 jours maximum à des fins de sécurité, sans contenu identifiable.",
+      "thanks": "Merci d'avoir utilisé Echo. Vous pouvez recréer un compte à tout moment avec cette adresse email si vous changez d'avis.",
+      "footer": "{app} — Protection de votre vie privée"
     }
   }
 }

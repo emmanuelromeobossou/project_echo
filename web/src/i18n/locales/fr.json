@@ -13,7 +13,274 @@
     "status": "Tous les systèmes opérationnels",
     "security": "Sécurité",
     "privacy": "Confidentialité",
-    "terms": "Conditions"
+    "cookies": "Cookies",
+    "terms": "Conditions d'utilisation",
+    "legalNotice": "Mentions légales",
+    "deleteAccount": "Supprimer mon compte"
+  },
+  "legal": {
+    "lastUpdated": "Dernière mise à jour : {date}"
+  },
+  "cookieBanner": {
+    "title": "Cookies & vie privée",
+    "body": "Echo utilise uniquement des cookies strictement nécessaires au bon fonctionnement du site. Aucun traceur, aucune publicité, aucune analyse comportementale.",
+    "learnMore": "En savoir plus",
+    "accept": "Accepter",
+    "refuse": "Refuser"
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "lead": "Echo est conçu autour de la confidentialité. Cette page détaille quelles données sont collectées, pourquoi, et vos droits.",
+    "section1": {
+      "title": "1. Principe de chiffrement de bout en bout",
+      "p1": "Echo chiffre toutes les données du presse-papiers en AES-256-GCM sur votre appareil avant toute transmission. La clé de chiffrement est stockée exclusivement sur vos appareils (Keychain sur iOS/macOS, Keystore sur Android, DPAPI sur Windows, libsecret sur Linux).",
+      "p2": "Nos serveurs ne peuvent pas lire le contenu de vos éléments copiés, même techniquement. Nous ne possédons pas votre clé de chiffrement et ne pouvons pas la récupérer."
+    },
+    "section2": {
+      "title": "2. Données que nous collectons",
+      "intro": "Nous limitons strictement la collecte au minimum nécessaire pour faire fonctionner le service :",
+      "item1": {
+        "label": "Adresse email",
+        "body": "utilisée uniquement pour créer et identifier votre compte. Jamais partagée ni utilisée à des fins marketing."
+      },
+      "item2": {
+        "label": "Identifiant d'appareil",
+        "body": "une empreinte générée par le système (non réversible) qui permet d'associer vos sessions à chaque appareil et de les révoquer individuellement."
+      },
+      "item3": {
+        "label": "Contenu chiffré du presse-papiers",
+        "body": "stocké chiffré sur nos serveurs. Conservé 30 jours maximum, puis purgé automatiquement."
+      },
+      "item4": {
+        "label": "Métadonnées techniques",
+        "body": "type de fichier (texte, image, lien), taille, horodatage. Nécessaires pour afficher l'historique et appliquer les filtres, sans révéler le contenu."
+      }
+    },
+    "section3": {
+      "title": "3. Finalités du traitement",
+      "p1": "Vos données sont traitées exclusivement pour : authentifier votre compte, synchroniser vos éléments entre vos appareils, permettre la gestion de vos sessions, et assurer la sécurité du service.",
+      "p2": "Nous n'utilisons JAMAIS vos données pour : de la publicité ciblée, du profilage, de l'analyse comportementale, de la revente à des tiers, ou de l'entraînement de modèles d'IA."
+    },
+    "section4": {
+      "title": "4. Vos droits (RGPD)",
+      "l1": "Droit d'accès — obtenir une copie de toutes les données vous concernant",
+      "l2": "Droit de rectification — corriger toute information inexacte",
+      "l3": "Droit à l'effacement — supprimer votre compte et toutes vos données associées",
+      "l4": "Droit à la portabilité — récupérer vos données dans un format structuré",
+      "l5": "Droit d'opposition — vous opposer au traitement pour motif légitime",
+      "l6": "Droit de limitation — demander la suspension temporaire du traitement",
+      "contact": "Pour exercer ces droits, contactez-nous à",
+      "deleteTitle": "Supprimer votre compte immédiatement",
+      "deleteBody": "Vous pouvez exercer votre droit à l'effacement en ligne, sans nous contacter. La suppression est confirmée par un code envoyé sur votre email, et purge définitivement votre compte, vos appareils, votre historique chiffré et tous vos fichiers synchronisés.",
+      "deleteCta": "Supprimer mon compte"
+    },
+    "section5": {
+      "title": "5. Durée de conservation",
+      "p1": "Informations de compte : conservées tant que votre compte est actif, puis supprimées dans un délai de 30 jours après la clôture du compte.",
+      "p2": "Contenu du presse-papiers : purgé automatiquement après 30 jours, y compris sur les appareils encore connectés. Vous pouvez également supprimer l'intégralité de l'historique à tout moment depuis l'application (rotation de la clé de chiffrement)."
+    },
+    "section6": {
+      "title": "6. Sous-traitants et transferts",
+      "p1": "Notre infrastructure utilise un prestataire d'hébergement européen (OVH / Scaleway, selon la région). Les données ne sont pas transférées hors de l'UE. Aucun prestataire ne peut accéder au contenu en clair, le chiffrement de bout en bout nous en empêche techniquement."
+    },
+    "section7": {
+      "title": "7. Cookies",
+      "p1": "Le site echo.app utilise uniquement des cookies fonctionnels (préférences de langue, mémoire de consentement). Aucun traceur tiers, aucune analyse comportementale. Plus de détails sur notre page cookies."
+    },
+    "section8": {
+      "title": "8. Modifications de cette politique",
+      "p1": "Nous pouvons mettre à jour cette politique pour refléter des évolutions du service ou du cadre légal. Toute modification substantielle sera notifiée par email aux utilisateurs avec un compte actif, au moins 30 jours avant l'entrée en vigueur.",
+      "p2": "La date de dernière mise à jour est affichée en haut de cette page."
+    }
+  },
+  "cookies": {
+    "title": "Politique cookies",
+    "lead": "Echo n'utilise que des cookies strictement nécessaires. Aucun traceur publicitaire, aucun outil d'analyse comportementale.",
+    "section1": {
+      "title": "1. Qu'est-ce qu'un cookie ?",
+      "p1": "Un cookie est un petit fichier texte qu'un site stocke sur votre appareil lors de votre visite. Il permet au site de mémoriser certaines informations (préférences, état de session) entre deux visites. Echo utilise une technologie équivalente : le localStorage de votre navigateur."
+    },
+    "section2": {
+      "title": "2. Cookies que nous utilisons",
+      "intro": "Echo stocke uniquement ces éléments dans votre navigateur, tous strictement nécessaires :"
+    },
+    "section3": {
+      "title": "3. Cookies que nous n'utilisons PAS",
+      "p1": "Pour être parfaitement clair, Echo n'utilise AUCUN des éléments suivants :",
+      "l1": "Cookies de traçage publicitaire (Google Analytics, Meta Pixel, TikTok, etc.)",
+      "l2": "Outils d'analyse comportementale ou de heatmap (Hotjar, Mixpanel, Amplitude, etc.)",
+      "p2": "Aucune donnée de navigation n'est envoyée à des tiers. Le site peut fonctionner totalement hors ligne après le premier chargement."
+    },
+    "section4": {
+      "title": "4. Gérer les cookies dans votre navigateur",
+      "p1": "Vous pouvez supprimer ou bloquer les cookies à tout moment depuis les paramètres de votre navigateur. Notez que désactiver entièrement le localStorage empêchera le site de se souvenir de votre choix de langue."
+    },
+    "section5": {
+      "title": "5. Retirer votre consentement",
+      "p1": "Vous pouvez à tout moment réinitialiser votre choix de consentement cookies. La bannière réapparaîtra à votre prochaine interaction.",
+      "currentStatus": "Statut actuel",
+      "reset": "Réinitialiser mon consentement"
+    },
+    "status": {
+      "accepted": "Accepté",
+      "refused": "Refusé",
+      "unknown": "Non défini"
+    },
+    "table": {
+      "name": "Nom",
+      "purpose": "Finalité",
+      "duration": "Durée",
+      "category": "Catégorie",
+      "months": "mois",
+      "consentPurpose": "Mémorise votre choix concernant les cookies",
+      "langPurpose": "Mémorise votre langue d'interface préférée"
+    },
+    "categories": {
+      "essential": "Essentiel"
+    }
+  },
+  "terms": {
+    "title": "Conditions générales d'utilisation",
+    "lead": "En utilisant Echo, vous acceptez les conditions ci-dessous. Elles régissent l'ensemble des relations entre vous et Echo.",
+    "section1": {
+      "title": "1. Objet",
+      "p1": "Echo fournit un service de synchronisation chiffrée de presse-papiers entre plusieurs appareils. Les présentes conditions régissent l'utilisation du service, qu'il soit utilisé via l'application desktop, mobile, ou le site web associé."
+    },
+    "section2": {
+      "title": "2. Création de compte",
+      "p1": "L'utilisation complète du service nécessite un compte identifié par une adresse email valide. Vous vous engagez à :",
+      "l1": "Fournir une adresse email que vous contrôlez effectivement",
+      "l2": "Ne pas partager vos codes d'authentification avec des tiers",
+      "l3": "Nous informer immédiatement en cas d'accès non autorisé à votre compte"
+    },
+    "section3": {
+      "title": "3. Usages interdits",
+      "p1": "Vous vous engagez à ne pas utiliser Echo pour stocker, transmettre ou diffuser : du contenu illicite, des données de tiers collectées sans leur consentement, des logiciels malveillants, ou tout contenu violant les droits de propriété intellectuelle d'autrui.",
+      "p2": "Le chiffrement de bout en bout ne constitue pas une autorisation d'usage illégal. En cas de réquisition judiciaire valable, nous coopérerons dans la mesure où nous en avons techniquement la capacité (essentiellement : suppression de compte et métadonnées, sans accès au contenu chiffré que nous ne pouvons pas lire)."
+    },
+    "section4": {
+      "title": "4. Propriété du contenu",
+      "p1": "Vous conservez tous les droits sur le contenu que vous synchronisez via Echo. En utilisant le service, vous nous accordez uniquement la licence technique strictement nécessaire pour :",
+      "l1": "Transmettre vos données chiffrées entre vos appareils",
+      "l2": "Stocker temporairement (30 jours max) le contenu chiffré",
+      "l3": "Assurer la synchronisation en temps réel",
+      "l4": "Conserver les métadonnées techniques nécessaires au fonctionnement"
+    },
+    "section5": {
+      "title": "5. Disponibilité du service",
+      "p1": "Echo est fourni « tel quel » et « selon disponibilité ». Nous faisons de notre mieux pour maintenir un service fiable mais nous ne garantissons pas une disponibilité à 100 %. Des interruptions peuvent survenir pour maintenance, mise à jour ou incident technique."
+    },
+    "section6": {
+      "title": "6. Limitation de responsabilité",
+      "p1": "Dans la mesure permise par la loi applicable, Echo ne pourra être tenu responsable des dommages indirects résultant de l'utilisation ou de l'impossibilité d'utiliser le service. Vous êtes seul responsable de la sauvegarde des données critiques ; Echo est un service de synchronisation, pas de sauvegarde."
+    },
+    "section7": {
+      "title": "7. Résiliation",
+      "p1": "Vous pouvez supprimer votre compte à tout moment depuis l'application, ce qui entraîne la suppression de toutes vos données sous 30 jours. Nous nous réservons le droit de suspendre ou résilier un compte en cas de violation manifeste des présentes conditions, après notification quand cela est possible."
+    },
+    "section8": {
+      "title": "8. Modifications",
+      "p1": "Nous pouvons modifier ces conditions pour refléter des évolutions du service ou du cadre légal. Toute modification substantielle sera notifiée 30 jours avant son entrée en vigueur. La poursuite de l'utilisation du service vaut acceptation des nouvelles conditions."
+    },
+    "section9": {
+      "title": "9. Droit applicable",
+      "p1": "Les présentes conditions sont régies par le droit français. En cas de litige qui ne pourrait être résolu à l'amiable, les tribunaux français auront compétence exclusive, sans préjudice des règles impératives applicables aux consommateurs."
+    },
+    "section10": {
+      "title": "10. Contact",
+      "p1": "Pour toute question relative à ces conditions, vous pouvez nous contacter.",
+      "contact": "Email :"
+    }
+  },
+  "accountDelete": {
+    "badge": "SUPPRESSION DE COMPTE",
+    "title": "Supprimer définitivement mon compte",
+    "lead": "Cette page vous permet de supprimer votre compte Echo et l'ensemble des données associées. Une confirmation par email est requise.",
+    "warningTitle": "Ce qui va être supprimé définitivement",
+    "warn": {
+      "l1": "Votre adresse email et toutes vos préférences de compte",
+      "l2": "L'intégralité de votre historique de presse-papiers chiffré",
+      "l3": "Tous les fichiers et images synchronisés (purgés du stockage objet)",
+      "l4": "L'ensemble de vos appareils connectés et leurs sessions actives"
+    },
+    "emailLabel": "Adresse email du compte",
+    "emailPlaceholder": "vous{'@'}example.com",
+    "consent1": "Je comprends que cette action est irréversible et qu'aucune récupération ne sera possible.",
+    "consent2": "Je confirme être le propriétaire légitime de ce compte et vouloir le supprimer.",
+    "submit": "M'envoyer l'email de confirmation",
+    "sending": "Envoi en cours…",
+    "sentTitle": "Email envoyé",
+    "sentBody": "Si un compte Echo est associé à {email}, un email contenant un code à 6 chiffres vient d'être envoyé. Il expire dans 30 minutes.",
+    "nextTitle": "Prochaine étape",
+    "next": {
+      "l1": "Ouvrez l'email « Confirmez la suppression de votre compte Echo »",
+      "l2": "Relevez le code à 6 chiffres qu'il contient",
+      "l3": "Saisissez-le sur la page de confirmation pour finaliser la suppression"
+    },
+    "goConfirm": "Saisir le code maintenant",
+    "footer": "En savoir plus sur le traitement de vos données :",
+    "privacyLink": "Politique de confidentialité",
+    "errors": {
+      "generic": "Une erreur est survenue. Réessayez dans un instant.",
+      "network": "Impossible de contacter le serveur. Vérifiez votre connexion."
+    }
+  },
+  "accountDeleteConfirm": {
+    "badge": "CONFIRMATION FINALE",
+    "title": "Confirmer la suppression",
+    "lead": "Saisissez le code à 6 chiffres reçu par email pour purger définitivement votre compte.",
+    "codeLabel": "Code de confirmation",
+    "codeHint": "Le code expire 30 minutes après son envoi. Vous pouvez en redemander un nouveau si nécessaire.",
+    "submit": "Supprimer mon compte maintenant",
+    "deleting": "Suppression en cours…",
+    "resend": "Vous n'avez pas reçu le code ?",
+    "resendLink": "Renvoyer l'email",
+    "doneTitle": "Compte supprimé",
+    "doneBody": "Votre compte et l'ensemble des données associées ont été purgés définitivement. Un email de confirmation vient d'être envoyé à titre informatif.",
+    "deletedTitle": "Éléments supprimés",
+    "deleted": {
+      "l1": "Compte utilisateur et adresse email",
+      "l2": "Historique de presse-papiers chiffré (base de données + stockage objet)",
+      "l3": "Appareils synchronisés et sessions actives",
+      "l4": "Codes d'authentification et jetons pendants"
+    },
+    "home": "Retour à l'accueil"
+  },
+  "legalNotice": {
+    "title": "Mentions légales",
+    "lead": "Informations légales concernant l'éditeur et l'hébergeur du site echo.app, conformément à la loi française pour la confiance dans l'économie numérique.",
+    "publisher": {
+      "title": "Éditeur du site",
+      "name": "Nom",
+      "status": "Statut",
+      "statusValue": "Développeur indépendant",
+      "email": "Email",
+      "director": "Directeur de la publication"
+    },
+    "host": {
+      "title": "Hébergeur",
+      "p1": "Le site echo.app est hébergé par :",
+      "name": "Nom",
+      "address": "Adresse",
+      "website": "Site web"
+    },
+    "ip": {
+      "title": "Propriété intellectuelle",
+      "p1": "L'ensemble des éléments du site echo.app (textes, graphismes, logos, icônes, images, code source) est la propriété exclusive de l'éditeur, sauf mention contraire. Toute reproduction, représentation, diffusion ou exploitation sans autorisation écrite préalable est interdite.",
+      "p2": "La marque « Echo » et le logo associé sont la propriété de l'éditeur."
+    },
+    "liability": {
+      "title": "Limitation de responsabilité",
+      "p1": "Les informations diffusées sur le site sont fournies à titre informatif. L'éditeur s'efforce de maintenir des informations à jour mais ne saurait garantir l'exactitude, la complétude ou l'actualité des données du site. L'utilisateur est seul responsable de l'utilisation qu'il fait des informations fournies."
+    },
+    "law": {
+      "title": "Droit applicable",
+      "p1": "Le présent site et ses conditions d'utilisation sont régis par le droit français. Tout litige relatif à l'utilisation du site relève de la compétence exclusive des tribunaux français."
+    },
+    "contact": {
+      "title": "Contact",
+      "p1": "Pour toute question ou demande relative au site, contactez-nous à"
+    }
   },
   "home": {
     "badge": "Echo v1.0 est disponible",

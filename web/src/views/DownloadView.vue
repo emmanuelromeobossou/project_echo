@@ -118,41 +118,134 @@ const linuxAppImageUrl = computed(() => release.value?.assets?.linuxAppImage || 
           </div>
         </div>
 
-        <div class="flex-1 relative w-full aspect-square max-w-lg lg:max-w-none ml-auto">
-          <div class="absolute inset-0 bg-surface-container-highest rounded-full blur-[80px] opacity-50"></div>
-          <div class="relative w-full h-full bg-surface-container-low rounded-xl border border-outline-variant/15 overflow-hidden flex flex-col shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)]">
-            <div class="h-12 bg-surface-container border-b border-outline-variant/15 flex items-center px-4 gap-2">
-              <div class="w-3 h-3 rounded-full bg-error"></div>
-              <div class="w-3 h-3 rounded-full bg-tertiary"></div>
-              <div class="w-3 h-3 rounded-full bg-primary"></div>
+        <div class="flex-1 relative w-full max-w-xl lg:max-w-none ml-auto">
+          <div class="absolute inset-0 bg-surface-container-highest rounded-full blur-[100px] opacity-40"></div>
+          <div class="relative w-full bg-surface-container-lowest rounded-2xl border border-outline-variant/15 overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] flex flex-col aspect-[4/3]">
+            <!-- Title bar -->
+            <div class="h-9 bg-surface-container-low border-b border-outline-variant/10 flex items-center px-4 gap-2 shrink-0">
+              <div class="flex items-center gap-1.5">
+                <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f57]"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-[#febc2e]"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-[#28c840]"></div>
+              </div>
+              <div class="flex-1 flex items-center justify-center gap-2 text-xs text-on-surface-variant">
+                <span class="material-symbols-outlined text-[14px] text-primary">all_inclusive</span>
+                <span class="font-semibold tracking-wide">ECHO</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs text-on-surface-variant">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Connected
+              </div>
             </div>
-            <div class="flex-1 p-8 space-y-6 flex flex-col justify-center relative">
-              <div class="absolute inset-0 bg-[linear-gradient(135deg,rgba(185,195,255,0.05),rgba(0,27,114,0.05))] pointer-events-none"></div>
-              <div class="bg-surface-container-high rounded-xl p-6 transform -rotate-2 hover:rotate-0 transition-transform duration-500 shadow-xl border border-outline-variant/10">
-                <div class="flex items-center gap-4 mb-4">
-                  <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
-                    <span class="material-symbols-outlined">content_copy</span>
+
+            <!-- Body: sidebar + main -->
+            <div class="flex-1 flex min-h-0">
+              <!-- Sidebar -->
+              <aside class="w-[38%] max-w-[220px] bg-surface-container-low/60 border-r border-outline-variant/10 flex flex-col p-3 gap-1">
+                <div class="flex items-center gap-2 px-2 py-2 mb-2">
+                  <div class="w-7 h-7 rounded-lg bg-primary/20 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px] text-primary">all_inclusive</span>
                   </div>
-                  <div class="h-4 w-32 bg-surface-container-lowest rounded-full"></div>
-                </div>
-                <div class="space-y-2">
-                  <div class="h-3 w-full bg-surface-container-lowest rounded-full"></div>
-                  <div class="h-3 w-4/5 bg-surface-container-lowest rounded-full"></div>
-                </div>
-              </div>
-              <div class="w-12 h-12 mx-auto rounded-full bg-surface-container-lowest flex items-center justify-center border border-outline-variant/15 z-10">
-                <span class="material-symbols-outlined text-outline">arrow_downward</span>
-              </div>
-              <div class="bg-surface-container-highest rounded-xl p-6 transform rotate-2 hover:rotate-0 transition-transform duration-500 shadow-xl border border-outline-variant/10">
-                <div class="flex items-center gap-4 mb-4">
-                  <div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center text-tertiary">
-                    <span class="material-symbols-outlined">content_paste</span>
+                  <div class="flex flex-col leading-tight">
+                    <span class="text-xs font-bold text-on-surface">echo</span>
+                    <span class="text-[9px] uppercase tracking-wider text-tertiary">Connected</span>
                   </div>
-                  <div class="h-4 w-24 bg-surface rounded-full"></div>
                 </div>
-                <div class="space-y-2">
-                  <div class="h-3 w-full bg-surface rounded-full"></div>
-                  <div class="h-3 w-3/4 bg-surface rounded-full"></div>
+                <div class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-primary/15 text-primary">
+                  <span class="material-symbols-outlined text-[15px]">history</span>
+                  <span class="text-xs font-medium">History</span>
+                </div>
+                <div class="flex items-center gap-2 px-2.5 py-2 rounded-lg text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[15px]">devices</span>
+                  <span class="text-xs">Devices</span>
+                </div>
+                <div class="flex items-center gap-2 px-2.5 py-2 rounded-lg text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[15px]">star</span>
+                  <span class="text-xs">Favorites</span>
+                </div>
+                <div class="flex items-center gap-2 px-2.5 py-2 rounded-lg text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[15px]">settings</span>
+                  <span class="text-xs">Settings</span>
+                </div>
+                <div class="mt-auto flex flex-col gap-1.5 pt-3 border-t border-outline-variant/10">
+                  <div class="bg-gradient-to-br from-primary to-primary-container text-white text-[10px] font-semibold rounded-lg px-3 py-2 text-center">
+                    Upgrade to Pro
+                  </div>
+                  <div class="text-[9px] text-on-surface-variant text-center">Free plan</div>
+                </div>
+              </aside>
+
+              <!-- Main pane -->
+              <div class="flex-1 flex flex-col min-w-0">
+                <!-- Search + filters -->
+                <div class="p-3 space-y-2 border-b border-outline-variant/10">
+                  <div class="h-7 bg-surface-container rounded-lg flex items-center gap-2 px-2.5">
+                    <span class="material-symbols-outlined text-[14px] text-on-surface-variant">search</span>
+                    <span class="text-[10px] text-on-surface-variant">Search in history...</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 text-on-surface-variant">
+                    <span class="w-5 h-5 rounded-md bg-primary/20 text-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[12px]">apps</span>
+                    </span>
+                    <span class="w-5 h-5 flex items-center justify-center"><span class="material-symbols-outlined text-[12px]">notes</span></span>
+                    <span class="w-5 h-5 flex items-center justify-center"><span class="material-symbols-outlined text-[12px]">link</span></span>
+                    <span class="w-5 h-5 flex items-center justify-center"><span class="material-symbols-outlined text-[12px]">image</span></span>
+                    <span class="w-5 h-5 flex items-center justify-center"><span class="material-symbols-outlined text-[12px]">folder</span></span>
+                  </div>
+                </div>
+
+                <!-- History list -->
+                <div class="flex-1 overflow-hidden flex flex-col">
+                  <div class="flex items-center gap-2.5 px-3 py-2.5 border-b border-outline-variant/5 bg-primary/[0.04]">
+                    <div class="w-6 h-6 rounded-md bg-surface-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[13px] text-on-surface-variant">drag_indicator</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-[10px] font-medium text-on-surface truncate">npm version --prefix desktop 0.2.1</div>
+                      <div class="text-[9px] text-on-surface-variant truncate">Command line</div>
+                    </div>
+                    <div class="text-[9px] text-on-surface-variant shrink-0">just now</div>
+                  </div>
+                  <div class="flex items-center gap-2.5 px-3 py-2.5 border-b border-outline-variant/5">
+                    <div class="w-6 h-6 rounded-md bg-tertiary/20 flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[13px] text-tertiary">link</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-[10px] font-medium text-on-surface truncate">https://echo.app/download</div>
+                      <div class="text-[9px] text-on-surface-variant truncate">Shared from MacBook Pro</div>
+                    </div>
+                    <div class="text-[9px] text-on-surface-variant shrink-0">2m</div>
+                  </div>
+                  <div class="flex items-center gap-2.5 px-3 py-2.5 border-b border-outline-variant/5">
+                    <div class="w-6 h-6 rounded-md bg-primary/20 flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[13px] text-primary">image</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-[10px] font-medium text-on-surface truncate">Screenshot 2026-04-23.png</div>
+                      <div class="text-[9px] text-on-surface-variant truncate">1920 × 1200 · iPhone 15</div>
+                    </div>
+                    <div class="text-[9px] text-on-surface-variant shrink-0">18m</div>
+                  </div>
+                  <div class="flex items-center gap-2.5 px-3 py-2.5">
+                    <div class="w-6 h-6 rounded-md bg-surface-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[13px] text-on-surface-variant">notes</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="text-[10px] font-medium text-on-surface truncate">emmanuelromeobossou@gmail.com</div>
+                      <div class="text-[9px] text-on-surface-variant truncate">Text · encrypted</div>
+                    </div>
+                    <div class="text-[9px] text-on-surface-variant shrink-0">2h</div>
+                  </div>
+                </div>
+
+                <!-- Status bar -->
+                <div class="h-6 border-t border-outline-variant/10 flex items-center justify-between px-3 text-[9px] text-on-surface-variant shrink-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Connected
+                  </div>
+                  <div>93 items</div>
+                  <div class="text-primary font-semibold">FREE</div>
                 </div>
               </div>
             </div>

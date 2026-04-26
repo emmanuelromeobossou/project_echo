@@ -1,5 +1,6 @@
 {
   "errors": {
+    "internal": "Internal server error.",
     "internal_error": "Internal server error.",
     "validation_failed": "The provided data is invalid.",
     "invalid_credentials": "Incorrect email or password.",
@@ -25,6 +26,10 @@
     "code_sent_new": "A 6-digit code was sent to your inbox. Enter it to finish creating your account.",
     "code_sent_existing": "A 6-digit code was sent to your inbox."
   },
+  "account": {
+    "deletion_requested": "If an account exists for this email, a confirmation message has been sent. Follow the instructions inside to complete the deletion.",
+    "deletion_done": "Your account and all associated data have been permanently deleted."
+  },
   "mail": {
     "code": {
       "subject": "Your {app} sign-in code",
@@ -33,6 +38,31 @@
       "ttl": "This code expires in {minutes} minutes.",
       "ignore": "Didn't request this? You can safely ignore this email.",
       "footer": "{app} — Universal clipboard sync"
+    },
+    "deletion": {
+      "badge": "ACCOUNT DELETION",
+      "subject": "Confirm your {app} account deletion",
+      "title": "Confirm account deletion",
+      "intro": "We received a request to permanently delete the Echo account tied to this email. To confirm, enter the 6-digit code below on the confirmation page.",
+      "warningTitle": "This action is irreversible",
+      "warningBody": "Once confirmed, all your data (encrypted history, devices, preferences) will be permanently deleted. Recovery will not be possible.",
+      "ttl": "This code expires in {minutes} minutes.",
+      "alt": "Or open directly:",
+      "notYou": "Didn't request this? You can safely ignore this email — nothing happens until the code is entered.",
+      "footer": "{app} — Protecting your privacy"
+    },
+    "deletionDone": {
+      "badge": "ACCOUNT DELETED",
+      "subject": "Your {app} account has been deleted",
+      "title": "Account deleted successfully",
+      "intro": "Your deletion request has been processed. The following was purged:",
+      "l1": "Your user account and email address",
+      "l2": "All your synced devices",
+      "l3": "Your entire encrypted history",
+      "l4": "All uploaded files and images",
+      "retention": "Minimal technical logs may be retained for up to 30 days for security purposes, without any identifiable content.",
+      "thanks": "Thank you for using Echo. You can create a new account with this email any time if you change your mind.",
+      "footer": "{app} — Protecting your privacy"
     }
   }
 }

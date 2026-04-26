@@ -11,6 +11,7 @@ const authRoutes = require('./api/routes/auth.routes')
 const clipboardRoutes = require('./api/routes/clipboard.routes')
 const deviceRoutes = require('./api/routes/device.routes')
 const uploadRoutes = require('./api/routes/upload.routes')
+const accountRoutes = require('./api/routes/account.routes')
 const errorHandler = require('./api/middleware/error.middleware')
 const localeMiddleware = require('./api/middleware/locale.middleware')
 
@@ -36,6 +37,7 @@ app.use('/api/auth', authRoutes)
 app.use('/api/clipboard', clipboardRoutes)
 app.use('/api/devices', deviceRoutes)
 app.use('/api/upload', uploadRoutes)
+app.use('/api/account', accountRoutes)
 
 app.use(errorHandler)
 

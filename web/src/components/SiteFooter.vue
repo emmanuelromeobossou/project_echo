@@ -26,9 +26,11 @@ const year = new Date().getFullYear()
       </div>
 
       <div class="flex flex-col gap-3">
-        <a class="text-sm text-zinc-500 hover:text-white transition-colors" href="#">{{ $t('footer.security') }}</a>
-        <a class="text-sm text-zinc-500 hover:text-white transition-colors" href="#">{{ $t('footer.privacy') }}</a>
-        <a class="text-sm text-zinc-500 hover:text-white transition-colors" href="#">{{ $t('footer.terms') }}</a>
+        <RouterLink class="text-sm text-zinc-500 hover:text-white transition-colors" to="/privacy">{{ $t('footer.privacy') }}</RouterLink>
+        <RouterLink class="text-sm text-zinc-500 hover:text-white transition-colors" to="/cookies">{{ $t('footer.cookies') }}</RouterLink>
+        <RouterLink class="text-sm text-zinc-500 hover:text-white transition-colors" to="/terms">{{ $t('footer.terms') }}</RouterLink>
+        <RouterLink class="text-sm text-zinc-500 hover:text-white transition-colors" to="/legal">{{ $t('footer.legalNotice') }}</RouterLink>
+        <RouterLink class="text-sm text-zinc-500 hover:text-white transition-colors" to="/account/delete">{{ $t('footer.deleteAccount') }}</RouterLink>
       </div>
 
       <div class="flex flex-col gap-4 items-start lg:items-end">
