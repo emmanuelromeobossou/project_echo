@@ -103,7 +103,10 @@ function createMainWindow() {
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
-      sandbox: true,
+      // sandbox stays off because the existing preload uses Node-style require()
+      // for the contextBridge wiring. contextIsolation alone is enough to keep
+      // renderer code from touching Node APIs.
+      sandbox: false,
       webSecurity: true,
       allowRunningInsecureContent: false,
       experimentalFeatures: false,

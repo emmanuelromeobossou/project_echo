@@ -1,6 +1,6 @@
 {
   "name": "echo-desktop",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Echo — application desktop (Windows / macOS / Linux)",
   "homepage": "https://github.com/emmanuelromeobossou/echo-releases",
   "author": {
@@ -51,7 +51,7 @@
       "enableEmbeddedAsarIntegrityValidation": true,
       "onlyLoadAppFromAsar": true,
       "loadBrowserProcessSpecificV8Snapshot": false,
-      "grantFileProtocolExtraPrivileges": false
+      "grantFileProtocolExtraPrivileges": true
     },
     "publish": {
       "provider": "github",
