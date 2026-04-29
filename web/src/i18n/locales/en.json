@@ -207,7 +207,7 @@
     "lead": "Drop your email and we'll let you know as soon as your invite is ready. No ads, no tracking.",
     "androidTitle": "Android beta available",
     "androidLead": "Echo is coming to Android. Join the waitlist and we'll email you a Play Store install link as soon as a slot is reserved for you.",
-    "emailPlaceholder": "you@example.com",
+    "emailPlaceholder": "you{'@'}example.com",
     "submit": "Join the waitlist",
     "submitAndroid": "Join the Android beta",
     "sending": "Sending…",

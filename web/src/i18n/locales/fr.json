@@ -207,7 +207,7 @@
     "lead": "Laissez votre email et nous vous prévenons dès que votre invitation est prête. Aucune publicité, aucun pistage.",
     "androidTitle": "Bêta Android disponible",
     "androidLead": "Echo arrive sur Android. Inscrivez-vous à la liste d'attente et nous vous enverrons un lien d'installation Play Store dès que votre place sera réservée.",
-    "emailPlaceholder": "vous@example.com",
+    "emailPlaceholder": "vous{'@'}example.com",
     "submit": "Rejoindre la liste d'attente",
     "submitAndroid": "Rejoindre la bêta Android",
     "sending": "Envoi…",
