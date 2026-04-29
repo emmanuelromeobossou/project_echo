@@ -210,8 +210,13 @@ function itemHtml(item, { withRemove = true } = {}) {
   const content = escapeHtml(item.preview || t('history.encrypted'))
   const time = relativeTime(item.timestamp)
   const selected = item.id === selectedId ? ' selected' : ''
+  // Use a 1×1 transparent placeholder + data-src so the IntersectionObserver
+  // (setupLazyThumbs) can swap the real thumbnail in only when the row is
+  // actually visible. Without this, every item's full base64 image lives in
+  // the DOM at all times — blowing up renderer RAM on long histories.
+  const placeholder = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
   const bodyHtml = isImage
-    ? `<div class="item-thumb"><img src="${item.thumbnail}" alt="${name}" /></div>`
+    ? `<div class="item-thumb"><img src="${placeholder}" data-src="${item.thumbnail}" alt="${name}" loading="lazy" /></div>`
     : `<div class="item-content">${content}</div>`
   return `
   <div class="item${selected}" data-id="${item.id}">
@@ -247,6 +252,7 @@ function render() {
   }
 
   historyEl.innerHTML = filtered.map((it) => itemHtml(it)).join('')
+  setupLazyThumbs(historyEl)
 }
 
 function renderFavorites() {
@@ -256,6 +262,51 @@ function renderFavorites() {
     return
   }
   favoritesEl.innerHTML = favs.map((it) => itemHtml(it, { withRemove: false })).join('')
+  setupLazyThumbs(favoritesEl)
+}
+
+// One observer per call: each render() rebuilds the DOM via innerHTML, which
+// detaches any previously-observed nodes. Observers tied to detached nodes
+// are GC'd, so creating a new one is fine — and simpler than tracking which
+// nodes are still live.
+function setupLazyThumbs(root) {
+  if (!('IntersectionObserver' in window)) {
+    // Fallback: load everything immediately. Worst case is the pre-fix
+    // behavior, but at least nothing breaks on ancient runtimes.
+    root.querySelectorAll('img[data-src]').forEach((img) => {
+      img.src = img.dataset.src
+      img.removeAttribute('data-src')
+    })
+    return
+  }
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      const img = entry.target
+      const src = img.dataset.src
+      if (src) {
+        img.src = src
+        img.removeAttribute('data-src')
+      }
+      io.unobserve(img)
+    }
+  }, { root: root, rootMargin: '200px 0px', threshold: 0.01 })
+
+  root.querySelectorAll('img[data-src]').forEach((img) => io.observe(img))
+}
+
+// Drop heavy thumbnails on items that are unlikely to be viewed soon, to keep
+// the JS heap bounded even with 200 items in history. The first 60 keep their
+// full thumbnail; older ones are stripped to a placeholder. The full image
+// can still be re-fetched on demand via getItemPlain(id) when the user
+// actually opens that item.
+const KEEP_FULL_THUMBNAILS = 60
+function trimDistantThumbnails() {
+  for (let i = KEEP_FULL_THUMBNAILS; i < items.length; i++) {
+    if (items[i] && items[i].thumbnail && items[i].thumbnail.length > 200) {
+      items[i].thumbnail = null
+    }
+  }
 }
 
 async function renderDevices() {
@@ -355,6 +406,7 @@ function relativeTime(ts) {
 
 async function refresh() {
   items = (await window.echo.getHistory()) || []
+  trimDistantThumbnails()
   render()
   if (currentRoute === 'favorites') renderFavorites()
 }
@@ -399,6 +451,7 @@ attachItemClicks(favoritesEl)
 window.echo.onNewItem((item) => {
   items.unshift(item)
   if (items.length > 200) items.pop()
+  trimDistantThumbnails()
   render()
   if (currentRoute === 'favorites') renderFavorites()
 })

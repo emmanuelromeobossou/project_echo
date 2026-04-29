@@ -34,6 +34,13 @@
     "productName": "Echo",
     "asar": true,
     "asarUnpack": [],
+    "compression": "maximum",
+    "electronLanguages": [
+      "en",
+      "en-US",
+      "fr",
+      "fr-FR"
+    ],
     "files": [
       "src/**/*",
       "assets/**/*",
@@ -66,18 +73,10 @@
       "gatekeeperAssess": false,
       "identity": "-",
       "target": [
-        {
-          "target": "dmg",
-          "arch": [
-            "universal"
-          ]
-        },
-        {
-          "target": "zip",
-          "arch": [
-            "universal"
-          ]
-        }
+        { "target": "dmg", "arch": ["arm64"] },
+        { "target": "dmg", "arch": ["x64"] },
+        { "target": "zip", "arch": ["arm64"] },
+        { "target": "zip", "arch": ["x64"] }
       ]
     },
     "dmg": {

@@ -13,6 +13,7 @@ const deviceRoutes = require('./api/routes/device.routes')
 const uploadRoutes = require('./api/routes/upload.routes')
 const accountRoutes = require('./api/routes/account.routes')
 const adminRoutes = require('./api/routes/admin.routes')
+const diagnosticsRoutes = require('./api/routes/diagnostics.routes')
 const errorHandler = require('./api/middleware/error.middleware')
 const localeMiddleware = require('./api/middleware/locale.middleware')
 
@@ -44,6 +45,7 @@ app.use('/api/devices', deviceRoutes)
 app.use('/api/upload', uploadRoutes)
 app.use('/api/account', accountRoutes)
 app.use('/api/admin', adminRoutes)
+app.use('/api/diagnostics', diagnosticsRoutes)
 
 app.use(errorHandler)
 

@@ -1,6 +1,7 @@
-const { app, BrowserWindow, Menu, clipboard, nativeImage, ipcMain, globalShortcut, nativeTheme, shell, session } = require('electron')
+const { app, BrowserWindow, Menu, clipboard, nativeImage, ipcMain, globalShortcut, nativeTheme, shell, session, crashReporter } = require('electron')
 const path = require('node:path')
 const os = require('node:os')
+const fs = require('node:fs')
 const { machineIdSync } = require('node-machine-id')
 
 // Load .env from the desktop/ project root so ECHO_API_URL / ECHO_WS_URL are
@@ -10,11 +11,82 @@ try {
 } catch { /* dotenv optional in packaged builds */ }
 
 const { setupTray, refreshTray } = require('./tray')
-const { startClipboardWatcher, stopClipboardWatcher, onClipboardReceived, fetchAndDecryptBlob } = require('./clipboard')
+const { startClipboardWatcher, stopClipboardWatcher, onClipboardReceived, fetchAndDecryptBlob, suppressNextWrite } = require('./clipboard')
 const { connectWebSocket, disconnectWebSocket, getSocket } = require('./websocket')
 const store = require('./store')
 const i18n = require('./i18n')
 const { decrypt, rotateKey, keyFingerprint, setActiveToken, clearActiveToken } = require('./encryption')
+
+// ── Crash reporter & error logging ──────────────────────────────────────────
+// Crashpad collects native minidumps for renderer/GPU crashes. uploadToServer
+// stays false because we route reports through our own Express endpoint
+// (rate-limited, GDPR-friendly) instead of leaking to a third party.
+crashReporter.start({
+  productName: 'Echo',
+  submitURL: '',
+  uploadToServer: false,
+  ignoreSystemCrashHandler: false
+})
+
+// Persistent error log + ring buffer in memory so the crash dialog can show
+// the user (and optionally upload) the most recent failures even if they
+// don't bubble up to a Crashpad-level crash.
+let crashLogPath = null
+const recentErrors = []
+const MAX_RECENT = 20
+
+function ensureCrashLog() {
+  if (crashLogPath) return crashLogPath
+  try {
+    crashLogPath = path.join(app.getPath('userData'), 'echo-errors.log')
+  } catch {
+    crashLogPath = path.join(os.tmpdir(), 'echo-errors.log')
+  }
+  return crashLogPath
+}
+
+function logFailure(kind, payload) {
+  const entry = {
+    // Unique id so the dialog can deduplicate entries that arrive both via
+    // crash:append (live event) and crash:list (initial snapshot from the
+    // in-memory ring buffer). Without this, the same crash renders twice
+    // when the dialog opens for the first time.
+    id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+    kind,
+    ts: new Date().toISOString(),
+    message: payload?.message || String(payload),
+    stack: payload?.stack || null,
+    extra: payload?.extra || null,
+    appVersion: app.getVersion(),
+    platform: `${process.platform} ${os.release()} ${process.arch}`,
+    electron: process.versions.electron,
+    node: process.versions.node
+  }
+  recentErrors.push(entry)
+  if (recentErrors.length > MAX_RECENT) recentErrors.shift()
+  try {
+    fs.appendFileSync(
+      ensureCrashLog(),
+      `[${entry.ts}] ${kind}: ${entry.message}${entry.stack ? '\n' + entry.stack : ''}\n`
+    )
+  } catch { /* disk full, no permission, etc. — keep going */ }
+  // Surface a dialog window once the main window exists; if not, defer until
+  // it does. Ignore if we're already in shutdown to avoid recursive crashes.
+  if (!app.isQuiting) showCrashDialog(entry)
+  console.error(`[${kind}]`, entry.message)
+}
+
+process.on('uncaughtException', (err) => logFailure('uncaughtException', err))
+process.on('unhandledRejection', (err) => logFailure('unhandledRejection', err))
+app.on('render-process-gone', (_e, _wc, details) => {
+  // Skip "clean-exit" reasons (when we close the window normally).
+  if (details.reason === 'clean-exit') return
+  logFailure('renderProcessGone', { message: details.reason, extra: details })
+})
+app.on('child-process-gone', (_e, details) => {
+  if (details.reason === 'clean-exit') return
+  logFailure('childProcessGone', { message: details.reason, extra: details })
+})
 
 app.setName('Echo')
 // Force process title so the dev menu bar / ps output show "Echo"
@@ -24,8 +96,47 @@ if (process.platform === 'darwin') {
 process.title = 'Echo'
 
 let mainWindow
+let crashWindow = null
 let syncRunning = false
 let syncToken = null
+
+function showCrashDialog(entry) {
+  // Avoid spawning a second dialog if one is already open — append the new
+  // entry to the same window via IPC instead.
+  if (crashWindow && !crashWindow.isDestroyed()) {
+    crashWindow.webContents.send('crash:append', entry)
+    crashWindow.show()
+    crashWindow.focus()
+    return
+  }
+  try {
+    crashWindow = new BrowserWindow({
+      width: 560,
+      height: 520,
+      resizable: true,
+      minimizable: false,
+      maximizable: false,
+      title: 'Echo — diagnostic',
+      backgroundColor: '#131318',
+      webPreferences: {
+        nodeIntegration: false,
+        contextIsolation: true,
+        sandbox: false,
+        preload: path.join(__dirname, '..', 'preload', 'crash-preload.js')
+      }
+    })
+    crashWindow.loadFile(path.join(__dirname, '..', 'renderer', 'crash-dialog.html'))
+    // No crash:append push here on first open: the dialog's bootstrap calls
+    // crash.list() which already returns the full ring buffer including the
+    // entry that triggered this window. Pushing here too would duplicate it.
+    crashWindow.once('ready-to-show', () => crashWindow.show())
+    crashWindow.on('closed', () => { crashWindow = null })
+  } catch (e) {
+    // Last-ditch fallback so the user gets *something* even if window
+    // creation itself is what crashed.
+    console.error('[crashDialog] failed to open:', e.message)
+  }
+}
 
 function buildAppMenu() {
   const isMac = process.platform === 'darwin'
@@ -409,22 +520,53 @@ ipcMain.handle('clipboard:get-plain', async (_e, id) => {
   }
 })
 
+// Re-paste a previously synced item to the OS clipboard. Two non-obvious
+// requirements:
+//   1. Validate the decrypted buffer/string is non-empty BEFORE handing it to
+//      Electron's native APIs — `nativeImage.createFromBuffer(emptyBuf)` and
+//      `writeImage(emptyImage)` can segfault the main process on some
+//      platforms instead of throwing a JS error we could catch.
+//   2. Tell the watcher to ignore the *next* tick so it doesn't see the
+//      bytes we just wrote, treat them as a fresh user copy, and re-trigger
+//      an upload — that's the loop that crashed when copying from an image
+//      detail view.
 ipcMain.handle('clipboard:copy-item', async (_e, id) => {
   const it = store.get('history', []).find((x) => x.id === id)
   if (!it) return false
   try {
     if (it.type === 'image') {
+      let buf
       if (it.fileUrl) {
-        const buf = await fetchAndDecryptBlob(it.fileUrl)
-        clipboard.writeImage(nativeImage.createFromBuffer(buf))
+        buf = await fetchAndDecryptBlob(it.fileUrl)
+        if (!Buffer.isBuffer(buf) || buf.length === 0) {
+          throw new Error('decrypted image buffer is empty')
+        }
+        const img = nativeImage.createFromBuffer(buf)
+        if (img.isEmpty()) throw new Error('nativeImage came back empty')
+        suppressNextWrite({ imageBytes: buf })
+        clipboard.writeImage(img)
       } else {
-        clipboard.writeImage(nativeImage.createFromDataURL(decrypt(it.content)))
+        const dataUrl = decrypt(it.content)
+        if (!dataUrl || !dataUrl.startsWith('data:')) {
+          throw new Error('invalid image data URL')
+        }
+        const img = nativeImage.createFromDataURL(dataUrl)
+        if (img.isEmpty()) throw new Error('nativeImage came back empty (dataURL)')
+        const png = img.toPNG()
+        suppressNextWrite({ imageBytes: png })
+        clipboard.writeImage(img)
       }
     } else {
-      clipboard.writeText(decrypt(it.content))
+      const text = decrypt(it.content)
+      if (typeof text !== 'string' || text.length === 0) {
+        throw new Error('decrypted text is empty')
+      }
+      suppressNextWrite({ text })
+      clipboard.writeText(text)
     }
     return true
-  } catch {
+  } catch (err) {
+    logFailure('clipboardCopy', { message: err.message, stack: err.stack, extra: { itemId: id, itemType: it?.type } })
     return false
   }
 })
@@ -502,6 +644,64 @@ ipcMain.handle('security:rotate-key', async () => {
   store.set('history', [])
   mainWindow?.webContents.send('history:cleared')
   return keyFingerprint()
+})
+
+// Crash dialog IPC. The dialog is a separate BrowserWindow loaded from
+// crash-dialog.html with a dedicated preload (crash-preload.js).
+ipcMain.handle('crash:list', async () => recentErrors.slice())
+
+ipcMain.handle('crash:dismiss', async () => {
+  if (crashWindow && !crashWindow.isDestroyed()) crashWindow.close()
+  return true
+})
+
+ipcMain.handle('crash:open-log', async () => {
+  const p = ensureCrashLog()
+  try { await shell.openPath(p) } catch {}
+  return p
+})
+
+function sanitizeEntry(entry) {
+  // Strip the local-only id before posting — the backend assigns its own.
+  return {
+    kind: entry.kind,
+    message: entry.message,
+    stack: entry.stack,
+    appVersion: entry.appVersion,
+    platform: entry.platform,
+    electron: entry.electron,
+    node: entry.node,
+    ts: entry.ts,
+    extra: entry.extra
+  }
+}
+
+// Posts the whole list of crashes in one batch — single rate-limit hit on
+// the backend regardless of how many stacked errors the user is sending.
+// Returns { ok, results: [{ id, kind, ok, message? }], counts } so the
+// dialog can mark each row sent / failed individually.
+ipcMain.handle('crash:send-all', async (_e, entries) => {
+  if (!Array.isArray(entries) || entries.length === 0) {
+    return { ok: false, status: 0, message: 'no_entries' }
+  }
+  // Match the backend's per-batch cap so the request can't be rejected for
+  // size. If the user has more, the dialog can chunk multiple calls.
+  const batch = entries.slice(0, 20).map(sanitizeEntry)
+  try {
+    const res = await fetch(backendBaseUrl() + '/api/diagnostics/crash-batch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ entries: batch })
+    })
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}))
+      return { ok: false, status: res.status, message: body.message || 'send_failed' }
+    }
+    const data = await res.json().catch(() => ({}))
+    return { ok: true, results: data.results || [], counts: data.counts || null }
+  } catch (err) {
+    return { ok: false, status: 0, message: err.message }
+  }
 })
 
 ipcMain.handle('app:info', async () => ({

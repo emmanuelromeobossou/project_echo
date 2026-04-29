@@ -278,9 +278,20 @@ async function onClipboardReceived(item) {
   return enriched
 }
 
+// Tells the watcher that the *next* clipboard content it observes is one we
+// just wrote ourselves (e.g. when the renderer triggers `clipboard:copy-item`
+// to re-paste a previously synced item). Without this, the 500 ms polling
+// tick re-detects the bytes as a "new" copy event, re-uploads them, and can
+// crash the main process if the buffer was already consumed by writeImage.
+function suppressNextWrite({ text, imageBytes }) {
+  if (typeof text === 'string') lastText = text
+  if (imageBytes && imageBytes.length > 0) lastImageHash = hashBuffer(imageBytes)
+}
+
 module.exports = {
   startClipboardWatcher,
   stopClipboardWatcher,
   onClipboardReceived,
-  fetchAndDecryptBlob
+  fetchAndDecryptBlob,
+  suppressNextWrite
 }
