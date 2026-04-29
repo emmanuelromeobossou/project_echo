@@ -75,8 +75,12 @@ function toggleSelect(id) {
   selected.value = next
 }
 
+// Any row that hasn't been notified yet is selectable. The "added to Play
+// Console" toggle is now informational only — the notify action will mark it
+// as added automatically, since by definition you only notify a tester after
+// adding them to the Play Console testers list.
 const selectableIds = computed(() =>
-  rows.value.filter((r) => r.added_to_play_console && !r.notified_at).map((r) => r.id)
+  rows.value.filter((r) => !r.notified_at).map((r) => r.id)
 )
 
 const allSelectableSelected = computed(() =>
@@ -123,14 +127,29 @@ async function notifySelected() {
       throw new Error(body.message || `Backend ${res.status}`)
     }
 
-    // Update notified_at in Supabase for emails that succeeded.
+    // Mark every successfully-emailed row as both "added to Play Console"
+    // and "notified". The two flags now move together — the dashboard no
+    // longer requires manually toggling "added" before being able to send.
     const sentEmails = new Set(body.sent || [])
-    const sentIds = selectedRows.value.filter((r) => sentEmails.has(r.email)).map((r) => r.id)
+    const sentIds = selectedRows.value
+      .filter((r) => sentEmails.has(r.email))
+      .map((r) => r.id)
     if (sentIds.length > 0) {
-      await supabase
+      const now = new Date().toISOString()
+      const { error: updateErr } = await supabase
         .from('waitlist')
-        .update({ notified_at: new Date().toISOString() })
+        .update({
+          notified_at: now,
+          added_to_play_console: true,
+          added_to_play_console_at: now
+        })
         .in('id', sentIds)
+      if (updateErr) {
+        // Don't fail the whole flow — the email is already sent. Just
+        // surface the warning so the admin knows the dashboard might be
+        // out of sync until the next reload.
+        error.value = `Mail envoyé mais mise à jour Supabase échouée : ${updateErr.message}`
+      }
     }
 
     notifyResult.value = body
@@ -233,14 +252,10 @@ onMounted(async () => {
                   <input
                     type="checkbox"
                     :checked="selected.has(row.id)"
-                    :disabled="!row.added_to_play_console || !!row.notified_at"
+                    :disabled="!!row.notified_at"
                     @change="toggleSelect(row.id)"
                     class="accent-primary cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-                    :title="!row.added_to_play_console
-                      ? $t('admin.list.tipMustAdd')
-                      : row.notified_at
-                        ? $t('admin.list.tipAlreadyNotified')
-                        : ''"
+                    :title="row.notified_at ? $t('admin.list.tipAlreadyNotified') : ''"
                   />
                 </td>
                 <td class="px-3 py-3 text-on-surface font-mono text-xs">{{ row.email }}</td>
