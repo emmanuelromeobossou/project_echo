@@ -23,7 +23,7 @@
   },
   "cookieBanner": {
     "title": "Cookies & vie privée",
-    "body": "Echo utilise uniquement des cookies strictement nécessaires au bon fonctionnement du site. Aucun traceur, aucune publicité, aucune analyse comportementale.",
+    "body": "Echo utilise uniquement des cookies strictement nécessaires au site. Une mesure d'audience cookieless (Vercel Analytics) compte les visites par page sans aucun traceur ni donnée personnelle.",
     "learnMore": "En savoir plus",
     "accept": "Accepter",
     "refuse": "Refuser"
@@ -59,7 +59,9 @@
     "section3": {
       "title": "3. Finalités du traitement",
       "p1": "Vos données sont traitées exclusivement pour : authentifier votre compte, synchroniser vos éléments entre vos appareils, permettre la gestion de vos sessions, et assurer la sécurité du service.",
-      "p2": "Nous n'utilisons JAMAIS vos données pour : de la publicité ciblée, du profilage, de l'analyse comportementale, de la revente à des tiers, ou de l'entraînement de modèles d'IA."
+      "p2": "Nous n'utilisons JAMAIS vos données pour : de la publicité ciblée, du profilage individuel, de l'analyse comportementale par utilisateur, de la revente à des tiers, ou de l'entraînement de modèles d'IA.",
+      "analyticsTitle": "Mesure d'audience agrégée (Vercel Analytics)",
+      "analyticsBody": "Nous utilisons Vercel Analytics pour compter le nombre de visites par page de notre site marketing. Cet outil est cookieless (aucun cookie ni stockage local), n'utilise pas d'empreinte de navigateur (fingerprint), et ne collecte aucune donnée permettant de vous identifier individuellement. Les seules informations agrégées sont : URL visitée, URL référente, type d'appareil (mobile/desktop), navigateur, et pays au niveau pays uniquement (jamais d'adresse IP stockée). Ces métriques nous servent uniquement à comprendre quelles pages intéressent les visiteurs."
     },
     "section4": {
       "title": "4. Vos droits (RGPD)",
@@ -81,7 +83,8 @@
     },
     "section6": {
       "title": "6. Sous-traitants et transferts",
-      "p1": "Notre infrastructure utilise un prestataire d'hébergement européen (OVH / Scaleway, selon la région). Les données ne sont pas transférées hors de l'UE. Aucun prestataire ne peut accéder au contenu en clair, le chiffrement de bout en bout nous en empêche techniquement."
+      "p1": "Notre infrastructure utilise un prestataire d'hébergement européen (OVH / Scaleway, selon la région). Les données chiffrées de presse-papiers ne sont pas transférées hors de l'UE. Aucun prestataire ne peut accéder au contenu en clair, le chiffrement de bout en bout nous en empêche techniquement.",
+      "p2": "Le site web marketing (echo.app) est hébergé par Vercel (États-Unis). Vercel traite les requêtes HTTP et applique sa propre politique de confidentialité pour les données techniques nécessaires au routage (adresses IP, headers HTTP). Les visites sont mesurées via Vercel Analytics en mode cookieless et agrégé — voir section 3."
     },
     "section7": {
       "title": "7. Cookies",
@@ -105,11 +108,18 @@
       "intro": "Echo stocke uniquement ces éléments dans votre navigateur, tous strictement nécessaires :"
     },
     "section3": {
-      "title": "3. Cookies que nous n'utilisons PAS",
-      "p1": "Pour être parfaitement clair, Echo n'utilise AUCUN des éléments suivants :",
-      "l1": "Cookies de traçage publicitaire (Google Analytics, Meta Pixel, TikTok, etc.)",
-      "l2": "Outils d'analyse comportementale ou de heatmap (Hotjar, Mixpanel, Amplitude, etc.)",
-      "p2": "Aucune donnée de navigation n'est envoyée à des tiers. Le site peut fonctionner totalement hors ligne après le premier chargement."
+      "title": "3. Mesure d'audience cookieless",
+      "p1": "Pour comprendre quelles pages intéressent les visiteurs, nous utilisons Vercel Analytics. Cet outil est délibérément choisi pour son approche respectueuse de la vie privée :",
+      "l1": "Aucun cookie déposé sur votre navigateur",
+      "l2": "Aucun stockage local (localStorage, sessionStorage, IndexedDB)",
+      "l3": "Aucune empreinte de navigateur (fingerprint)",
+      "l4": "Aucune adresse IP stockée — la géolocalisation se limite au pays",
+      "l5": "Aucune donnée permettant de vous identifier individuellement",
+      "p2": "Les seules données agrégées sont : URL visitée, URL référente, type d'appareil (mobile/desktop), navigateur et pays. Ces informations ne nécessitent légalement pas de consentement (pas de cookie, pas de PII), mais nous tenons à les déclarer en toute transparence.",
+      "notUsedTitle": "Ce que nous n'utilisons PAS",
+      "notUsed1": "Cookies de traçage publicitaire (Google Analytics, Meta Pixel, TikTok, etc.)",
+      "notUsed2": "Outils d'analyse comportementale ou de heatmap (Hotjar, Mixpanel, Amplitude, etc.)",
+      "p3": "Aucune donnée de navigation n'est partagée avec des annonceurs ou des courtiers en données."
     },
     "section4": {
       "title": "4. Gérer les cookies dans votre navigateur",

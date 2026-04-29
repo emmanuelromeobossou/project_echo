@@ -35,6 +35,14 @@ const lastUpdated = '2026-04-23'
         <h2>{{ $t('privacy.section3.title') }}</h2>
         <p>{{ $t('privacy.section3.p1') }}</p>
         <p>{{ $t('privacy.section3.p2') }}</p>
+
+        <div class="mt-5 bg-surface-container-low border border-outline-variant/15 rounded-xl p-5">
+          <p class="font-semibold text-on-surface mb-2">
+            <span class="material-symbols-outlined text-[18px] align-[-4px] mr-1 text-tertiary">analytics</span>
+            {{ $t('privacy.section3.analyticsTitle') }}
+          </p>
+          <p class="text-sm text-on-surface-variant">{{ $t('privacy.section3.analyticsBody') }}</p>
+        </div>
       </section>
 
       <section>
@@ -74,6 +82,7 @@ const lastUpdated = '2026-04-23'
       <section>
         <h2>{{ $t('privacy.section6.title') }}</h2>
         <p>{{ $t('privacy.section6.p1') }}</p>
+        <p>{{ $t('privacy.section6.p2') }}</p>
       </section>
 
       <section>

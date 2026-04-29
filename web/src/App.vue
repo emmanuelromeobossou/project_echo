@@ -2,6 +2,7 @@
 import TopNav from '@/components/TopNav.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import CookieBanner from '@/components/CookieBanner.vue'
+import { Analytics } from '@vercel/analytics/vue'
 </script>
 
 <template>
@@ -12,6 +13,9 @@ import CookieBanner from '@/components/CookieBanner.vue'
     </div>
     <SiteFooter />
     <CookieBanner />
+    <!-- Vercel Web Analytics: cookieless, aggregate page-view counts only.
+         Disclosed in /privacy §3 and /cookies §3. No PII, no fingerprint. -->
+    <Analytics />
   </div>
 </template>
 

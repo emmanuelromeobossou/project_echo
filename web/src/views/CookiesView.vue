@@ -77,8 +77,23 @@ onMounted(() => { consentStatus.value = readConsent() })
         <ul>
           <li>{{ $t('cookies.section3.l1') }}</li>
           <li>{{ $t('cookies.section3.l2') }}</li>
+          <li>{{ $t('cookies.section3.l3') }}</li>
+          <li>{{ $t('cookies.section3.l4') }}</li>
+          <li>{{ $t('cookies.section3.l5') }}</li>
         </ul>
         <p class="mt-4">{{ $t('cookies.section3.p2') }}</p>
+
+        <div class="mt-6 bg-surface-container-low border border-outline-variant/15 rounded-xl p-5">
+          <p class="font-semibold text-on-surface mb-3">
+            <span class="material-symbols-outlined text-[18px] align-[-4px] mr-1 text-error">do_not_disturb_on</span>
+            {{ $t('cookies.section3.notUsedTitle') }}
+          </p>
+          <ul class="text-sm text-on-surface-variant space-y-1.5 pl-5 list-disc">
+            <li>{{ $t('cookies.section3.notUsed1') }}</li>
+            <li>{{ $t('cookies.section3.notUsed2') }}</li>
+          </ul>
+          <p class="text-sm text-on-surface-variant mt-3">{{ $t('cookies.section3.p3') }}</p>
+        </div>
       </section>
 
       <section>

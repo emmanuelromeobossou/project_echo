@@ -23,7 +23,7 @@
   },
   "cookieBanner": {
     "title": "Cookies & privacy",
-    "body": "Echo uses only strictly necessary cookies to operate the site. No trackers, no advertising, no behavioral analytics.",
+    "body": "Echo only uses strictly necessary cookies. A cookieless audience tool (Vercel Analytics) counts page views with no trackers and no personal data.",
     "learnMore": "Learn more",
     "accept": "Accept",
     "refuse": "Refuse"
@@ -59,7 +59,9 @@
     "section3": {
       "title": "3. Processing purposes",
       "p1": "Your data is processed only to: authenticate your account, synchronize items across your devices, manage your sessions, and secure the service.",
-      "p2": "We NEVER use your data for: targeted advertising, profiling, behavioral analytics, resale to third parties, or AI model training."
+      "p2": "We NEVER use your data for: targeted advertising, individual profiling, per-user behavioral analytics, resale to third parties, or AI model training.",
+      "analyticsTitle": "Aggregate audience metrics (Vercel Analytics)",
+      "analyticsBody": "We use Vercel Analytics to count page views on our marketing site. The tool is cookieless (no cookies, no local storage), uses no browser fingerprinting, and collects nothing that can identify you individually. The only aggregate data captured is: visited URL, referring URL, device type (mobile/desktop), browser, and country (country-level only — IP addresses are never stored). These metrics help us understand which pages interest visitors."
     },
     "section4": {
       "title": "4. Your rights (GDPR)",
@@ -81,7 +83,8 @@
     },
     "section6": {
       "title": "6. Sub-processors and transfers",
-      "p1": "Our infrastructure uses a European hosting provider (OVH / Scaleway, by region). Data is not transferred outside the EU. No provider can access content in plaintext — end-to-end encryption technically prevents it."
+      "p1": "Our infrastructure uses a European hosting provider (OVH / Scaleway, by region). Encrypted clipboard data is not transferred outside the EU. No provider can access content in plaintext — end-to-end encryption technically prevents it.",
+      "p2": "The marketing website (echo.app) is hosted by Vercel (United States). Vercel processes HTTP requests and applies its own privacy policy to the technical data required for routing (IP addresses, HTTP headers). Visits are measured via Vercel Analytics in cookieless and aggregated mode — see section 3."
     },
     "section7": {
       "title": "7. Cookies",
@@ -105,11 +108,18 @@
       "intro": "Echo stores only these items in your browser, all strictly necessary:"
     },
     "section3": {
-      "title": "3. Cookies we DO NOT use",
-      "p1": "To be perfectly clear, Echo uses NONE of the following:",
-      "l1": "Advertising trackers (Google Analytics, Meta Pixel, TikTok, etc.)",
-      "l2": "Behavioral analytics or heatmap tools (Hotjar, Mixpanel, Amplitude, etc.)",
-      "p2": "No browsing data is sent to third parties. The site can work fully offline after first load."
+      "title": "3. Cookieless audience metrics",
+      "p1": "To understand which pages interest visitors, we use Vercel Analytics. We deliberately picked this tool because of its privacy-first design:",
+      "l1": "No cookies set on your browser",
+      "l2": "No local storage (localStorage, sessionStorage, IndexedDB)",
+      "l3": "No browser fingerprint",
+      "l4": "No IP addresses stored — geolocation is country-level only",
+      "l5": "No data that can identify you individually",
+      "p2": "The only aggregate signals captured are: visited URL, referring URL, device type (mobile/desktop), browser, and country. These metrics legally don't require consent (no cookies, no PII), but we disclose them here in full transparency.",
+      "notUsedTitle": "What we DO NOT use",
+      "notUsed1": "Advertising trackers (Google Analytics, Meta Pixel, TikTok, etc.)",
+      "notUsed2": "Behavioral analytics or heatmap tools (Hotjar, Mixpanel, Amplitude, etc.)",
+      "p3": "No browsing data is shared with advertisers or data brokers."
     },
     "section4": {
       "title": "4. Managing cookies in your browser",
