@@ -30,6 +30,7 @@ function pickAssets(assets) {
   return out
 }
 
+
 function mapRelease(r) {
   return {
     version: r.tag_name || r.name || '',
