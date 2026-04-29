@@ -12,6 +12,7 @@ const clipboardRoutes = require('./api/routes/clipboard.routes')
 const deviceRoutes = require('./api/routes/device.routes')
 const uploadRoutes = require('./api/routes/upload.routes')
 const accountRoutes = require('./api/routes/account.routes')
+const adminRoutes = require('./api/routes/admin.routes')
 const errorHandler = require('./api/middleware/error.middleware')
 const localeMiddleware = require('./api/middleware/locale.middleware')
 
@@ -26,7 +27,11 @@ app.set('trust proxy', trustProxy === 'true' ? true : trustProxy === 'false' ? f
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean)
 
 app.use(helmet())
-app.use(cors({ origin: allowedOrigins.length ? allowedOrigins : true, credentials: true }))
+app.use(cors({
+  origin: allowedOrigins.length ? allowedOrigins : true,
+  credentials: true,
+  allowedHeaders: ['Content-Type', 'Authorization', 'Accept-Language']
+}))
 app.use(express.json({ limit: '10mb' }))
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'))
 app.use(localeMiddleware)
@@ -38,6 +43,7 @@ app.use('/api/clipboard', clipboardRoutes)
 app.use('/api/devices', deviceRoutes)
 app.use('/api/upload', uploadRoutes)
 app.use('/api/account', accountRoutes)
+app.use('/api/admin', adminRoutes)
 
 app.use(errorHandler)
 

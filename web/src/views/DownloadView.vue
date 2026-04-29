@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { marked } from 'marked'
 import { useLatestRelease, useAllReleases } from '@/composables/useLatestRelease.js'
+import WaitlistSignup from '@/components/WaitlistSignup.vue'
 
 const { t, locale } = useI18n()
 const { release, loading, fallbackUrl } = useLatestRelease()
@@ -317,6 +318,10 @@ const linuxAppImageUrl = computed(() => release.value?.assets?.linuxAppImage || 
             </button>
           </div>
         </div>
+      </div>
+
+      <div class="mt-12">
+        <WaitlistSignup variant="android" />
       </div>
     </section>
 

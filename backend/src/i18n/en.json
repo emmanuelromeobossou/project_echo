@@ -63,6 +63,17 @@
       "retention": "Minimal technical logs may be retained for up to 30 days for security purposes, without any identifiable content.",
       "thanks": "Thank you for using Echo. You can create a new account with this email any time if you change your mind.",
       "footer": "{app} — Protecting your privacy"
+    },
+    "beta": {
+      "badge": "BETA ACCESS",
+      "subject": "Welcome to the {app} Android beta",
+      "title": "You're in the beta!",
+      "intro": "Good news — you're now one of the early testers for the {app} Android beta. You can install the app directly from the Play Store using the button below.",
+      "body": "The link adds you as a tester on Play Store and takes you to the install page. Sync between your devices kicks in as soon as you sign in.",
+      "ctaLabel": "Join the beta on Play Store",
+      "fallback": "If the button doesn't work, copy and paste this link into your browser:",
+      "unsub": "You're receiving this email because you joined the Echo waitlist. To stop receiving these, just reply to this message with \"stop\".",
+      "footer": "{app} — Thanks for testing the beta with us"
     }
   }
 }

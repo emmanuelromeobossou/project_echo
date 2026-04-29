@@ -192,6 +192,74 @@
       "contact": "Email :"
     }
   },
+  "waitlist": {
+    "title": "Rejoignez la bêta Echo",
+    "lead": "Laissez votre email et nous vous prévenons dès que votre invitation est prête. Aucune publicité, aucun pistage.",
+    "androidTitle": "Bêta Android disponible",
+    "androidLead": "Echo arrive sur Android. Inscrivez-vous à la liste d'attente et nous vous enverrons un lien d'installation Play Store dès que votre place sera réservée.",
+    "emailPlaceholder": "vous@example.com",
+    "submit": "Rejoindre la liste d'attente",
+    "submitAndroid": "Rejoindre la bêta Android",
+    "sending": "Envoi…",
+    "successTitle": "Inscription confirmée",
+    "successBody": "Vous êtes sur la liste. Nous vous enverrons un email avec un lien Play Store dès que votre invitation est prête.",
+    "alreadyTitle": "Vous êtes déjà inscrit",
+    "alreadyBody": "Cette adresse est déjà sur la liste d'attente. Vous recevrez un email dès que votre invitation est prête.",
+    "useDifferent": "Utiliser une autre adresse",
+    "disclaimer": "En vous inscrivant, vous acceptez la conservation de votre email pour vous notifier. Détails dans la",
+    "privacyLink": "politique de confidentialité.",
+    "error": {
+      "invalid": "Adresse email invalide.",
+      "network": "Erreur réseau. Réessayez dans un instant.",
+      "config": "La liste d'attente n'est pas disponible pour le moment."
+    }
+  },
+  "admin": {
+    "signOut": "Déconnexion",
+    "login": {
+      "title": "Connexion administrateur",
+      "lead": "Saisissez votre email administrateur pour recevoir un lien magique de connexion sans mot de passe.",
+      "emailLabel": "Adresse email",
+      "submit": "Recevoir le lien",
+      "sending": "Envoi…",
+      "sentTitle": "Lien envoyé",
+      "sentBody": "Vérifiez la boîte de réception de {email}. Cliquez sur le lien pour vous connecter au tableau de bord.",
+      "resend": "Renvoyer le lien",
+      "panel": {
+        "title": "Tableau de bord Echo",
+        "f1Title": "Liste d'attente",
+        "f1Body": "Visualise et trie tous les emails recueillis depuis le site.",
+        "f2Title": "Statut Play Console",
+        "f2Body": "Marque manuellement chaque testeur ajouté au programme bêta.",
+        "f3Title": "Notifications batch",
+        "f3Body": "Envoie l'invitation Play Store à plusieurs testeurs en un clic.",
+        "f4Title": "Sécurisé par défaut",
+        "f4Body": "Authentification magic-link, allowlist d'emails, JWT vérifié serveur.",
+        "security": "Allowlist d'emails + RLS Supabase + vérification JWT serveur"
+      }
+    },
+    "list": {
+      "title": "Liste d'attente bêta",
+      "signups": "inscrits",
+      "loading": "Chargement…",
+      "empty": "Aucune inscription pour le moment.",
+      "notifySelected": "Notifier ({n}) sélectionné(s)",
+      "notifying": "Envoi en cours…",
+      "notifyDone": "{sent} email(s) envoyé(s), {failed} échec(s).",
+      "failedList": "Échecs :",
+      "tipMustAdd": "Marquez d'abord cet email comme ajouté à Play Console",
+      "tipAlreadyNotified": "Cet email a déjà été notifié",
+      "toggleAdd": "Marquer ajouté",
+      "added": "Ajouté Play Console",
+      "col": {
+        "email": "Email",
+        "lang": "Langue",
+        "signedUp": "Inscrit le",
+        "added": "Play Console",
+        "notified": "Notifié"
+      }
+    }
+  },
   "accountDelete": {
     "badge": "SUPPRESSION DE COMPTE",
     "title": "Supprimer définitivement mon compte",

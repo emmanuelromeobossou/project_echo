@@ -192,6 +192,74 @@
       "contact": "Email:"
     }
   },
+  "waitlist": {
+    "title": "Join the Echo beta",
+    "lead": "Drop your email and we'll let you know as soon as your invite is ready. No ads, no tracking.",
+    "androidTitle": "Android beta available",
+    "androidLead": "Echo is coming to Android. Join the waitlist and we'll email you a Play Store install link as soon as a slot is reserved for you.",
+    "emailPlaceholder": "you@example.com",
+    "submit": "Join the waitlist",
+    "submitAndroid": "Join the Android beta",
+    "sending": "Sending…",
+    "successTitle": "You're on the list",
+    "successBody": "We'll email you a Play Store link as soon as your invite is ready.",
+    "alreadyTitle": "You're already on the list",
+    "alreadyBody": "This email is already in the waitlist. You'll get an email the moment your invite is ready.",
+    "useDifferent": "Use another email",
+    "disclaimer": "By signing up, you allow us to store your email to notify you. Details in the",
+    "privacyLink": "privacy policy.",
+    "error": {
+      "invalid": "Invalid email address.",
+      "network": "Network error. Please try again shortly.",
+      "config": "The waitlist is unavailable right now."
+    }
+  },
+  "admin": {
+    "signOut": "Sign out",
+    "login": {
+      "title": "Admin sign-in",
+      "lead": "Enter your admin email to receive a passwordless magic link to sign in.",
+      "emailLabel": "Email address",
+      "submit": "Send me the link",
+      "sending": "Sending…",
+      "sentTitle": "Link sent",
+      "sentBody": "Check the inbox of {email}. Click the link to sign in to the dashboard.",
+      "resend": "Send again",
+      "panel": {
+        "title": "Echo dashboard",
+        "f1Title": "Beta waitlist",
+        "f1Body": "View and sort every email collected from the website.",
+        "f2Title": "Play Console status",
+        "f2Body": "Manually mark each tester you've added to the beta program.",
+        "f3Title": "Batch notifications",
+        "f3Body": "Send the Play Store invite to multiple testers in one click.",
+        "f4Title": "Secure by default",
+        "f4Body": "Magic-link auth, email allowlist, JWT verified server-side.",
+        "security": "Email allowlist + Supabase RLS + server-side JWT verification"
+      }
+    },
+    "list": {
+      "title": "Beta waitlist",
+      "signups": "signups",
+      "loading": "Loading…",
+      "empty": "No signups yet.",
+      "notifySelected": "Notify {n} selected",
+      "notifying": "Sending…",
+      "notifyDone": "{sent} email(s) sent, {failed} failed.",
+      "failedList": "Failures:",
+      "tipMustAdd": "Mark this email as added to Play Console first",
+      "tipAlreadyNotified": "This email has already been notified",
+      "toggleAdd": "Mark as added",
+      "added": "Added to Play Console",
+      "col": {
+        "email": "Email",
+        "lang": "Lang",
+        "signedUp": "Signed up",
+        "added": "Play Console",
+        "notified": "Notified"
+      }
+    }
+  },
   "accountDelete": {
     "badge": "ACCOUNT DELETION",
     "title": "Permanently delete my account",

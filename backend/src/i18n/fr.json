@@ -63,6 +63,17 @@
       "retention": "Des journaux techniques minimaux peuvent être conservés pendant 30 jours maximum à des fins de sécurité, sans contenu identifiable.",
       "thanks": "Merci d'avoir utilisé Echo. Vous pouvez recréer un compte à tout moment avec cette adresse email si vous changez d'avis.",
       "footer": "{app} — Protection de votre vie privée"
+    },
+    "beta": {
+      "badge": "ACCÈS BÊTA",
+      "subject": "Bienvenue dans la bêta {app} Android",
+      "title": "Tu es dans la bêta !",
+      "intro": "Bonne nouvelle : tu fais désormais partie des testeurs privilégiés de la bêta {app} sur Android. Tu peux installer l'application directement depuis le Play Store en cliquant sur le bouton ci-dessous.",
+      "body": "Le lien t'inscrit comme testeur dans le Play Store, puis te redirige vers la fiche d'installation. La synchronisation entre tes appareils est active dès que tu te connectes.",
+      "ctaLabel": "Rejoindre la bêta sur Play Store",
+      "fallback": "Si le bouton ne fonctionne pas, copie-colle ce lien dans ton navigateur :",
+      "unsub": "Tu reçois cet email parce que tu t'es inscrit sur la liste d'attente Echo. Pour ne plus en recevoir, réponds simplement à ce message avec « stop ».",
+      "footer": "{app} — Merci de tester la bêta avec nous"
     }
   }
 }

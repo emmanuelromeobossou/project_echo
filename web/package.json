@@ -11,6 +11,7 @@
     "lint": "eslint . --ext .vue,.js,.ts --fix"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
     "marked": "^12.0.2",
     "pinia": "^2.2.2",
     "vue": "^3.5.12",

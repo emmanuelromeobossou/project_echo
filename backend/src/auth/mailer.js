@@ -217,9 +217,56 @@ async function sendDeletionCompleted({ to, locale, t }) {
   })
 }
 
+async function sendBetaInvitation({ to, optInUrl, locale, t }) {
+  const appName = 'Echo'
+  const appUrl = process.env.APP_PUBLIC_URL || 'https://echo.app'
+  const from = process.env.SMTP_FROM || `${appName} <no-reply@echo.app>`
+  const cta = optInUrl || process.env.BETA_OPT_IN_URL || `${appUrl}/download`
+
+  const transporter = await getTransporter()
+  const subject = t('mail.beta.subject', { app: appName })
+
+  const bodyHtml = `
+    <p style="margin:0 0 16px 0;font-size:15px;line-height:1.6;color:#3b4d6b">${t('mail.beta.intro')}</p>
+    <p style="margin:0 0 24px 0;font-size:15px;line-height:1.6;color:#3b4d6b">${t('mail.beta.body')}</p>
+    <div style="text-align:center;margin:0 0 24px 0">
+      <a href="${cta}" style="display:inline-block;background:linear-gradient(135deg,#1a2b4d 0%,#2a75bb 55%,#5cb4e6 100%);color:#ffffff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:10px;font-size:15px">${t('mail.beta.ctaLabel')}</a>
+    </div>
+    <p style="margin:0 0 12px 0;font-size:13px;color:#6b7a95">${t('mail.beta.fallback')} <a href="${cta}" style="color:#2a75bb;text-decoration:none;word-break:break-all">${cta}</a></p>
+    <p style="margin:0;font-size:13px;color:#6b7a95">${t('mail.beta.unsub')}</p>
+  `
+
+  const html = buildShell({
+    appName,
+    headerBadge: t('mail.beta.badge'),
+    title: t('mail.beta.title'),
+    bodyHtml,
+    footerText: t('mail.beta.footer', { app: appName }),
+    appUrl
+  }).replace('color:#b33636', 'color:#2a75bb') // primary instead of red
+
+  const text =
+    `${t('mail.beta.title')}\n\n` +
+    `${t('mail.beta.intro')}\n\n` +
+    `${t('mail.beta.body')}\n\n` +
+    `${cta}\n\n` +
+    `${t('mail.beta.unsub')}\n\n` +
+    `-- ${appName}`
+
+  return transporter.sendMail({
+    from,
+    to,
+    subject,
+    text,
+    html,
+    headers: { 'Content-Language': locale }
+  })
+}
+
 module.exports = {
   sendVerificationCode,
   sendDeletionConfirmation,
   sendDeletionCompleted,
+  sendBetaInvitation,
   getTransporter
 }
